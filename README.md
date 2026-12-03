@@ -34,6 +34,9 @@ En el entorno de desarrollo (Python 3.13, numpy 2.5, pandas 3.0, scipy 1.18, mat
 ```bash
 python -m pytest -q tests                 # 26 pruebas del modelo de planta (guía §3.5)
 python -m src.analisis.verificar_planta   # corrida de verificación -> results/B22_verificacion_planta_*/
+python -m src.analisis.generar_supuestos  # regenera docs/SUPUESTOS.md desde config/
 ```
+
+En CODESYS V3.5 SP9 (equipo Windows de la autora): proyecto `codesys/B23_logica_plc.project` en modo Simulación, `PRG_Pruebas.xIniciar := TRUE` ejecuta la matriz §5.3 (ver `docs/pruebas/B23_matriz_pruebas_plc.md`).
 
 Pendiente de verificar en el equipo Windows de la autora: `py -m pip install asyncua` y `py src/adaptadores/prueba_conectividad_opcua.py`.

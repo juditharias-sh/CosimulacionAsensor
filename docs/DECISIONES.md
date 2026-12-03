@@ -35,3 +35,9 @@ Proceso gamma por mecanismo sobre su reloj de exposición (horas de motor, manio
 
 ## D-09 · 2026-12-03 · FluidSIM en espera
 La integración con FluidSIM queda en espera hasta disponer de una licencia válida (solicitud de prueba de FluidSIM 365 bloqueada por un error del formulario de Festo Colombia: falta el campo de código postal; caso reportado a Festo por la autora). El servidor OPC DA de CODESYS no está licenciado y no se usará. Las señales del circuito quedan definidas en `config/contrato_senales.yaml`.
+
+## D-10 · 2026-12-03 · Estructura del PLC y pruebas de lógica
+Organización según guía §5.1: `E_Estado` (10 estados), GVL de parámetros, de planta (entradas), de órdenes (salidas) y de HMI; FB de adquisición (caducidad por lote), puertas (permisos, supervisión de tiempo, conflicto de finales), tracción (permiso, exclusión de sentidos, supervisión de contactores) y alarmas (enclavamiento; reconocer no borra causas presentes). Coordinador en `PLC_PRG` con enclavamientos calculados fuera de la máquina de estados y un monitor de invariantes. Para probar la lógica sin depender de la integración se usa `FB_PlantaEmulada` (activada por `GVL_HMI.xModoPrueba`) y la secuencia automática `PRG_Pruebas`; sus resultados se rotulan "prueba de lógica" y no sustituyen las pruebas integradas. Lenguaje: ST (la representación LD/FBD de enclavamientos para el documento queda pendiente).
+
+## D-11 · 2026-12-03 · Versiones combinadas de CODESYS
+El entorno de programación es SP9 Patch 1 y el runtime instalado como servicio es Control Win 3.5.15.40 (de la instalación SP15). La descarga y ejecución del proyecto B21 funcionó con esta combinación; se registra como condición del entorno.
