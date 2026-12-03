@@ -12,7 +12,7 @@ Estados: **Instalado** / **Licencia** / **Probado** se registran por separado.
 | CODESYS Control Win V3 (runtime en uso) | 3.5.15.40 (dispositivo SOLECITO) | Sí | Por verificar (licenciado o modo demo) | Sí: aplicación B21 descargada y en ejecución con IDE SP9 (2026-12-03) | `codesys/capturas/B21_*.jpg` |
 | CODESYS OPC Server V3 (WinCoDeSysOPC.exe) / OPC Configurator | Por verificar | Sí (carpeta de SP15) | **No**: al arrancar exige licencia CodeMeter 101597:8772 o CodeMeterAct 5000304:8772 ("CmContainer Entry not found, Error 200") | Falla al iniciar (2026-12-03) | Captura del mensaje "Start Error" |
 | FluidSIM Pneumatics | 4.2p/1.67 (inglés) | Sí | Declarada autorizada por la autora (2026-12-03); falta captura | No | Ventana "About FluidSIM" |
-| Python | 3.14 (64 bits) | Sí | Libre | No | Listado de aplicaciones |
+| Python | 3.14.7 (64 bits) + asyncua 2.1.0 | Sí | Libre | Sí: cliente OPC UA contra Control Win (2026-12-03) | `results/B21_20261203_180503/` |
 | Git | Git Bash / CMD / GUI | Sí | Libre | No | Listado de aplicaciones |
 
 ## Capacidades observadas en FluidSIM 4.2

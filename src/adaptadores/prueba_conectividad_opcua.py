@@ -110,7 +110,10 @@ async def escribir_bool(nodo, valor: bool):
     await nodo.write_value(ua.DataValue(ua.Variant(valor, ua.VariantType.Boolean)))
 
 
-async def fase_eco(nodos: dict, log: Registro, timeout_s: float, repeticiones: int):
+async def fase_eco(nodos: dict, log: Registro, timeout_s: float, repeticiones: int,
+                   sin_fluidsim: bool = False):
+    """Con sin_fluidsim=True la confirmación es el bit de salida del PLC (eco Python->PLC->Python),
+    porque el lazo por el relé K1 de FluidSIM está en espera de licencia."""
     resultados = []
     for i in range(repeticiones):
         for valor in (True, False):
@@ -120,7 +123,10 @@ async def fase_eco(nodos: dict, log: Registro, timeout_s: float, repeticiones: i
             log("comando_escrito", repeticion=i, xCmdPython=valor, diContador_antes=antes)
             ok = False
             while time.monotonic() - t0 < timeout_s:
-                conf = (await leer(nodos["xConfK1"]))["valor"]
+                if sin_fluidsim:
+                    conf = bool(int((await leer(nodos["bSalidasFS"]))["valor"]) & 1)
+                else:
+                    conf = (await leer(nodos["xConfK1"]))["valor"]
                 if conf == valor:
                     ok = True
                     break
@@ -129,13 +135,13 @@ async def fase_eco(nodos: dict, log: Registro, timeout_s: float, repeticiones: i
             despues = await leer(nodos["diContador"])
             salida = (await leer(nodos["bSalidasFS"]))["valor"]
             entrada = (await leer(nodos["bEntradasFS"]))["valor"]
-            esperado = antes + 1 if valor else antes
+            esperado = antes + 1 if (valor and not sin_fluidsim) else antes
             r = {
                 "repeticion": i, "xCmdPython": valor, "confirmado": ok,
                 "latencia_ms": latencia_ms, "bSalidasFS": salida, "bEntradasFS": entrada,
                 "diContador": despues["valor"], "diContador_esperado": esperado,
                 "contador_correcto": despues["valor"] == esperado,
-                "calidad": despues["calidad"],
+                "calidad": despues["calidad"], "modo": "sin_fluidsim" if sin_fluidsim else "lazo_K1",
             }
             log("eco_resultado", **r)
             resultados.append(r)
@@ -205,7 +211,7 @@ async def principal(args):
         nodos = await descubrir(cliente, log)
         for nombre, nodo in nodos.items():
             log("lectura_inicial", variable=nombre, **(await leer(nodo)))
-        eco = await fase_eco(nodos, log, args.timeout_eco, args.repeticiones)
+        eco = await fase_eco(nodos, log, args.timeout_eco, args.repeticiones, args.sin_fluidsim)
         await escribir_bool(nodos["xCmdPython"], False)
 
     aprobado_eco = all(r["confirmado"] and r["contador_correcto"] for r in eco)
@@ -229,4 +235,6 @@ if __name__ == "__main__":
     p.add_argument("--duracion-perdida", type=float, default=90.0)
     p.add_argument("--caducidad", type=float, default=1.0, help="s sin cambio de udiLatido = dato caducado")
     p.add_argument("--periodo", type=float, default=0.1)
+    p.add_argument("--sin-fluidsim", action="store_true",
+                   help="Eco solo Python-PLC (confirmación = bit de salida), sin el relé K1 de FluidSIM")
     asyncio.run(principal(p.parse_args()))
