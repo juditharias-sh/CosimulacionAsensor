@@ -1,0 +1,9 @@
+# Versiones con las que se ejecutaron las pruebas del Bloque 2.2 (2026-12-03)
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+matplotlib==3.11.2
+pyyaml
+pytest==9.1.1
+# Integración OPC UA (equipo Windows; versión a fijar tras la prueba del Bloque 2.1)
+asyncua

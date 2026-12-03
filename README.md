@@ -29,4 +29,11 @@ Supervisión no invasiva para mantenimiento predictivo de un ascensor residencia
 
 ## Comandos verificados
 
-_Ninguno todavía._
+En el entorno de desarrollo (Python 3.13, numpy 2.5, pandas 3.0, scipy 1.18, matplotlib 3.11, pyyaml), 2026-12-03:
+
+```bash
+python -m pytest -q tests                 # 26 pruebas del modelo de planta (guía §3.5)
+python -m src.analisis.verificar_planta   # corrida de verificación -> results/B22_verificacion_planta_*/
+```
+
+Pendiente de verificar en el equipo Windows de la autora: `py -m pip install asyncua` y `py src/adaptadores/prueba_conectividad_opcua.py`.

@@ -26,3 +26,12 @@ Consecuencia: Python no lee FluidSIM directamente; los estados del circuito lleg
 
 ## D-06 · 2026-12-03 · Pronóstico también para contactores y contacto de puerta
 Se incluye pronóstico de desgaste de contactores (T-05) y contacto de enclavamiento de puerta (P-04), estimado solo con señales externas (pinza de corriente en la alimentación, conteo óptico de ciclos, paradas observables). El monitor no se conecta ni escribe en la cadena de seguridad (restricciones R-04, R-11).
+
+## D-07 · 2026-12-03 · Fidelidad del modelo de planta (guía §3.1)
+Tracción: aproximación de par y eficiencia (no modelo electromagnético de inducción). Puertas: cinemática prescrita con jerk limitado y dinámica inversa de un motor DC con reducción. Reproduce fuerzas, pares, velocidades, potencia y energía por viaje según carga, sentido y degradación. No reproduce armónicos de corriente ni firmas espectrales: la vibración y la corriente externas se sintetizan en `src/sensores/virtuales.py` con amplitudes que dependen del daño. Desbalance de cables despreciado. Accionamiento no regenerativo (energía de frenado disipada en resistencia).
+
+## D-08 · 2026-12-03 · Generador de degradación
+Proceso gamma por mecanismo sobre su reloj de exposición (horas de motor, maniobras de contactor, ciclos de puerta), con flujos aleatorios separados por mecanismo e instancia. Vidas medias y efectos son supuestos de escenario (`config/degradacion.yaml`) hasta vincularlos a fichas de evidencia. El generador es independiente de las políticas (guía §8.3).
+
+## D-09 · 2026-12-03 · FluidSIM en espera
+La integración con FluidSIM queda en espera hasta disponer de una licencia válida (solicitud de prueba de FluidSIM 365 bloqueada por un error del formulario de Festo Colombia: falta el campo de código postal; caso reportado a Festo por la autora). El servidor OPC DA de CODESYS no está licenciado y no se usará. Las señales del circuito quedan definidas en `config/contrato_senales.yaml`.
