@@ -53,3 +53,8 @@ puertas:
 
 logistica:
   plazo_repuesto:     {valor: 90,    unidad: dias,    origen: supuesto, nota: "Referencia de escenario (guía §1.3); se somete a sensibilidad"}
+
+uso:
+  viajes_dia:         {valor: 400,   unidad: viajes/dia, origen: supuesto, nota: "Edificio residencial de 6 paradas; reloj calendario = viajes / viajes_dia (guía §7.5). Se somete a sensibilidad"}
+  maniobras_por_viaje: {valor: 2.0,  unidad: "-",     origen: supuesto, nota: "Cierre de contactor de dirección + freno por viaje"}
+  ciclos_puerta_por_viaje: {valor: 1.0, unidad: "-",  origen: supuesto}

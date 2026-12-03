@@ -78,7 +78,13 @@ class EstadoDegradacion:
             de_eq = de * s
             c = float(p["regularidad"])
             forma = c * de_eq / float(p["vida_media"])
-            incremento = self._rng(nombre, comp.instancia).gamma(forma, 1.0 / c) if forma > 0 else 0.0
+            rng = self._rng(nombre, comp.instancia)
+            incremento = rng.gamma(forma, 1.0 / c) if forma > 0 else 0.0
+            ch = p.get("choques")
+            if ch:  # choques aleatorios superpuestos (proceso de Poisson compuesto)
+                n = rng.poisson(float(ch["tasa_por_unidad"]) * de_eq)
+                if n:
+                    incremento += float(rng.uniform(*ch["magnitud"], size=n).sum())
             comp.danio += incremento
             comp.exposicion += de
             if not comp.fallado and comp.danio >= 1.0:

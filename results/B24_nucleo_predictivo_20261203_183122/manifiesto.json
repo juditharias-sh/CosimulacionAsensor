@@ -1,0 +1,158 @@
+{
+  "bloque": "2.4",
+  "etiqueta_evidencia": "salida de cosimulación reducida + resultado de campaña",
+  "fecha": "20261203_183122",
+  "argumentos": {
+    "entrenamiento": 30,
+    "prueba": 10,
+    "anios": 30,
+    "procesos": 2,
+    "semilla": 20261203,
+    "min_vidas": 10,
+    "reusar": "datos/ de la corrida 20261203_182431 (misma semilla y argumentos; simulación determinista, regenerable sin --reusar). Las corridas 182431 y 183002 (modelos preliminares) se reemplazaron por esta."
+  },
+  "viajes_por_paso": 4000.0,
+  "viajes_dia": 400.0,
+  "unidades_entrenamiento": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "unidades_prueba": [
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+  ],
+  "semillas_unidad": "20261203 + id_unidad",
+  "sha256_config": {
+    "degradacion.yaml": "bc1d439ae3f888cd",
+    "parametros_caso.yaml": "2ecffb9fc5a81e57"
+  },
+  "versiones": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1"
+  },
+  "segundos_simulacion": 1.3,
+  "segundos_total": 94.8,
+  "fallos_por_mecanismo": {
+    "P01_motor_puerta": 93,
+    "P02_correa": 170,
+    "P03_rodillos": 209,
+    "P04_contacto_enclavamiento": 66,
+    "T01_engranajes": 42,
+    "T02_aceite": 243,
+    "T03_rodamientos": 95,
+    "T04_devanado": 30,
+    "T05_contactores": 298
+  },
+  "importancias_bosque_top6": {
+    "T01_engranajes": {
+      "edad_viajes": 0.382,
+      "s_vib_p90": 0.234,
+      "s_retardo_km_ms": 0.098,
+      "s_temp_reductor_C": 0.076,
+      "d_vib_p90": 0.065,
+      "d_retardo_km_ms": 0.055
+    },
+    "T02_aceite": {
+      "s_temp_reductor_C": 0.421,
+      "edad_viajes": 0.301,
+      "s_vib_p90": 0.061,
+      "d_temp_reductor_C": 0.049,
+      "s_retardo_km_ms": 0.042,
+      "s_i_trac_crucero_A": 0.041
+    },
+    "T03_rodamientos": {
+      "s_vib_p90": 0.488,
+      "edad_viajes": 0.209,
+      "s_retardo_km_ms": 0.074,
+      "d_vib_p90": 0.063,
+      "s_temp_reductor_C": 0.053,
+      "d_retardo_km_ms": 0.042
+    },
+    "T04_devanado": {
+      "edad_viajes": 0.636,
+      "s_vib_p90": 0.147,
+      "s_retardo_km_ms": 0.047,
+      "s_temp_reductor_C": 0.044,
+      "s_i_trac_crucero_A": 0.042,
+      "d_vib_p90": 0.036
+    },
+    "T05_contactores": {
+      "s_retardo_km_ms": 0.388,
+      "edad_viajes": 0.203,
+      "s_vib_p90": 0.112,
+      "d_retardo_km_ms": 0.093,
+      "d_vib_p90": 0.054,
+      "s_temp_reductor_C": 0.052
+    },
+    "P01_motor_puerta": {
+      "edad_viajes": 0.434,
+      "s_i_puerta_rms_A": 0.222,
+      "d_i_puerta_rms_A": 0.111,
+      "s_t_apertura_s": 0.109,
+      "s_paradas_espurias": 0.065,
+      "d_t_apertura_s": 0.038
+    },
+    "P02_correa": {
+      "s_t_apertura_s": 0.42,
+      "edad_viajes": 0.229,
+      "s_i_puerta_rms_A": 0.16,
+      "d_i_puerta_rms_A": 0.088,
+      "s_paradas_espurias": 0.046,
+      "d_t_apertura_s": 0.041
+    },
+    "P03_rodillos": {
+      "s_i_puerta_rms_A": 0.46,
+      "edad_viajes": 0.251,
+      "d_i_puerta_rms_A": 0.11,
+      "s_t_apertura_s": 0.078,
+      "s_paradas_espurias": 0.044,
+      "d_t_apertura_s": 0.035
+    },
+    "P04_contacto_enclavamiento": {
+      "s_paradas_espurias": 0.374,
+      "edad_viajes": 0.231,
+      "s_i_puerta_rms_A": 0.153,
+      "s_t_apertura_s": 0.084,
+      "d_i_puerta_rms_A": 0.084,
+      "d_paradas_espurias": 0.043
+    }
+  }
+}

@@ -8,17 +8,23 @@
 # TODOS los valores son "supuesto de escenario" hasta vincularlos a una ficha de evidencia.
 # El generador de degradación es independiente de las políticas de mantenimiento (guía §8.3).
 
-version: "0.1-supuestos-2026-12-03"
+version: "0.2-supuestos-2026-12-03"
+# 0.2: vidas en horas de motor recalibradas al ciclo de trabajo residencial (≈400 viajes/día ≈ 0.8 h de
+#      motor/día). Vidas calendario equivalentes: aceite ≈ 5 a, rodamientos ≈ 12 a, engranajes ≈ 20 a,
+#      devanado ≈ 27 a; contactores ≈ 3.4 a; puertas 5–14 a. Ver D-13.
 
 mecanismos:
-  T01_engranajes:   {conjunto: traccion, reloj: horas_motor,   vida_media: 15000, regularidad: 8.0,  acelerador: 1.5, origen: supuesto}
-  T02_aceite:       {conjunto: traccion, reloj: horas_motor,   vida_media: 5000,  regularidad: 15.0, acelerador: 1.0, origen: supuesto, nota: "D=1: aceite fuera de especificación; no es falla del reductor"}
-  T03_rodamientos:  {conjunto: traccion, reloj: horas_motor,   vida_media: 12000, regularidad: 5.0,  acelerador: 3.0, origen: supuesto, nota: "Exponente 3: forma de la ley de vida de rodamientos"}
-  T04_devanado:     {conjunto: traccion, reloj: horas_motor,   vida_media: 25000, regularidad: 10.0, acelerador: 2.0, origen: supuesto}
+  T01_engranajes:   {conjunto: traccion, reloj: horas_motor,   vida_media: 6000, regularidad: 8.0,  acelerador: 1.5, origen: supuesto}
+  T02_aceite:       {conjunto: traccion, reloj: horas_motor,   vida_media: 1500,  regularidad: 15.0, acelerador: 1.0, origen: supuesto, nota: "D=1: aceite fuera de especificación; no es falla del reductor"}
+  T03_rodamientos:  {conjunto: traccion, reloj: horas_motor,   vida_media: 3500, regularidad: 5.0,  acelerador: 3.0, origen: supuesto, nota: "Exponente 3: forma de la ley de vida de rodamientos"}
+  T04_devanado:     {conjunto: traccion, reloj: horas_motor,   vida_media: 8000, regularidad: 10.0, acelerador: 2.0, origen: supuesto}
   T05_contactores:  {conjunto: traccion, reloj: maniobras,     vida_media: 1.0e6, regularidad: 6.0,  acelerador: 1.0, origen: supuesto, nota: "Referenciar vida eléctrica AC-3 de hoja técnica"}
   P01_motor_puerta: {conjunto: puertas,  reloj: ciclos_puerta, vida_media: 1.5e6, regularidad: 8.0,  acelerador: 1.0, origen: supuesto}
-  P02_correa:       {conjunto: puertas,  reloj: ciclos_puerta, vida_media: 1.0e6, regularidad: 6.0,  acelerador: 1.0, origen: supuesto}
-  P03_rodillos:     {conjunto: puertas,  reloj: ciclos_puerta, vida_media: 8.0e5, regularidad: 5.0,  acelerador: 1.5, origen: supuesto}
+  P02_correa:       {conjunto: puertas,  reloj: ciclos_puerta, vida_media: 1.0e6, regularidad: 6.0,  acelerador: 1.0, origen: supuesto,
+                     choques: {tasa_por_unidad: 2.0e-6, magnitud: [0.02, 0.14]},
+                     nota: "Choques aleatorios con magnitud 2-14 %, forma tomada de la descripción del reto PHM Europe 2026 (degradación de posición de puerta); sin datos de ese reto"}
+  P03_rodillos:     {conjunto: puertas,  reloj: ciclos_puerta, vida_media: 8.0e5, regularidad: 5.0,  acelerador: 1.5, origen: supuesto,
+                     choques: {tasa_por_unidad: 2.0e-6, magnitud: [0.02, 0.14]}}
   P04_contacto_enclavamiento: {conjunto: puertas, reloj: ciclos_puerta, vida_media: 2.0e6, regularidad: 6.0, acelerador: 1.0, origen: supuesto}
 
 # Efecto del daño sobre parámetros físicos (supuestos de escenario)

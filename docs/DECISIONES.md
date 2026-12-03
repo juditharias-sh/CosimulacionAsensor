@@ -41,3 +41,17 @@ Organización según guía §5.1: `E_Estado` (10 estados), GVL de parámetros, d
 
 ## D-11 · 2026-12-03 · Versiones combinadas de CODESYS
 El entorno de programación es SP9 Patch 1 y el runtime instalado como servicio es Control Win 3.5.15.40 (de la instalación SP15). La descarga y ejecución del proyecto B21 funcionó con esta combinación; se registra como condición del entorno.
+
+## D-12 · 2026-12-03 · Puertas: degradación simulada con choques (sin dataset de puertas)
+El conjunto de datos del reto PHM Europe 2026 (puertas) no es descargable (enlace S3 responde 403) y no hay plazo para solicitarlo por correo. Por decisión de la autora (opción 2) las puertas se representan solo con degradación simulada. A la correa (P02) y los rodillos (P03) se les superpone un proceso de Poisson compuesto de choques (tasa 2·10⁻⁶ por ciclo, magnitud uniforme 2–14 % del daño de fallo) sobre el proceso gamma. Solo se toma la *forma* descrita en el reto (saltos de 2–14 %); no se usa ningún dato de él. Todos los valores son supuestos de escenario.
+
+## D-13 · 2026-12-03 · Recalibración de vidas en horas de motor al ciclo residencial
+Con 400 viajes/día (supuesto, `uso.viajes_dia`) el motor trabaja ≈ 0,7 h/día. Las vidas en horas de la versión 0.1 (5 000–25 000 h, típicas de servicio continuo) daban vidas calendario de 20–100 años, sin fallos de tracción en los horizontes de 5 y 10 años del OE4. Se recalibran (versión 0.2 de `config/degradacion.yaml`) para vidas calendario típicas del escenario: aceite 1 500 h (≈ 5 a), rodamientos 3 500 h (≈ 9–12 a), engranajes 6 000 h (≈ 17–20 a), devanado 8 000 h (≈ 28 a). Contactores y puertas no cambian. Son supuestos; se someten a sensibilidad en la Etapa 4.
+
+## D-14 · 2026-12-03 · Diseño del núcleo predictivo (Bloque 2.4)
+* Simulación reducida de vidas: 40 unidades × 30 años, paso de 4 000 viajes (≈ 10 días); en cada paso se observan 3 viajes aleatorios y una apertura de puerta con la física reducida y los sensores externos virtuales. Sustitución al llegar a D ≥ 1 (instancia nueva).
+* Entradas de los modelos: 8 observables externos suavizados con mediana móvil causal (9 pasos), sus pendientes (18 pasos) y la edad de la instancia (registro de mantenimiento). Las columnas `verdad_*` solo se usan para evaluar.
+* Referencia "sano": primer año de las unidades de entrenamiento. Anomalía global: distancia de Mahalanobis (umbral percentil 99,5). Alarma por mecanismo: indicador principal > 4 desviaciones de referencia durante 2 pasos.
+* RUL: (1) vida típica sin señales, (2) extrapolación de tendencia del indicador hasta su nivel típico de fallo, (3) bosque aleatorio de RUL directo con intervalo 10–90 % calibrado por predicción conformal (ajuste en 24 unidades, calibración en 6), (4) híbrido estado + proceso: un bosque estima el daño D y el RUL es (1 − D̂) × vida media. Los bosques solo reciben señales del conjunto del mecanismo (tracción o puertas) para no aprender correlaciones espurias entre conjuntos.
+* Partición por unidades: 30 de entrenamiento, 10 de prueba. Vidas censuradas al final de la simulación se excluyen del entrenamiento y la evaluación de RUL (se reportan).
+* Aviso de pedido: primera vez que el p10 del RUL cae bajo plazo de repuesto + 30 días; se mide si llega a tiempo (RUL real ≥ plazo) y si es prematuro (> 3 × plazo).

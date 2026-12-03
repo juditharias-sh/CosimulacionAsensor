@@ -135,15 +135,16 @@ def test_degradacion_reproducible_con_semilla():
 
 def test_vida_media_coincide_con_parametro():
     cfg = cargar_config()
+    l = cfg["mecanismos"]["T01_engranajes"]["vida_media"]
+    paso = l / 60.0  # paso pequeño frente a la vida para acotar el sobrepaso de primer cruce
     vidas = []
     for s in range(300):
         e = EstadoDegradacion(cfg, s)
         h = 0.0
         while not e.componentes["T01_engranajes"].fallado:
-            e.avanzar({"horas_motor": 250.0})
-            h += 250.0
+            e.avanzar({"horas_motor": paso})
+            h += paso
         vidas.append(h)
-    l = cfg["mecanismos"]["T01_engranajes"]["vida_media"]
     assert np.mean(vidas) == pytest.approx(l, rel=0.08)
 
 

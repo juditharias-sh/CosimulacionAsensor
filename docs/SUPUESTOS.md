@@ -44,18 +44,21 @@ Generado automáticamente desde `config/parametros_caso.yaml` y `config/degradac
 | puertas | tension_operador | 24.0 | V | supuesto |  |
 | puertas | tiempo_espera_abierta | 4.0 | s | supuesto |  |
 | logistica | plazo_repuesto | 90 | dias | supuesto | Referencia de escenario (guía §1.3); se somete a sensibilidad |
+| uso | viajes_dia | 400 | viajes/dia | supuesto | Edificio residencial de 6 paradas; reloj calendario = viajes / viajes_dia (guía §7.5). Se somete a sensibilidad |
+| uso | maniobras_por_viaje | 2.0 | - | supuesto | Cierre de contactor de dirección + freno por viaje |
+| uso | ciclos_puerta_por_viaje | 1.0 | - | supuesto |  |
 
 ## Mecanismos de degradación (proceso gamma)
 
 | Mecanismo | Conjunto | Reloj | Vida media | Regularidad | Acelerador | Efectos en la planta | Origen | Nota |
 |---|---|---|---|---|---|---|---|---|
-| T01_engranajes | traccion | horas_motor | 15000 | 8.0 | 1.5 | perdida_eficiencia=0.08, vibracion_engrane=4.0 | supuesto |  |
-| T02_aceite | traccion | horas_motor | 5000 | 15.0 | 1.0 | perdida_eficiencia=0.03, aumento_temperatura=15.0 | supuesto | D=1: aceite fuera de especificación; no es falla del reductor |
-| T03_rodamientos | traccion | horas_motor | 12000 | 5.0 | 3.0 | vibracion_defecto=6.0 | supuesto | Exponente 3: forma de la ley de vida de rodamientos |
-| T04_devanado | traccion | horas_motor | 25000 | 10.0 | 2.0 | perdida_eficiencia_motor=0.05, desbalance_corriente=0.1 | supuesto |  |
+| T01_engranajes | traccion | horas_motor | 6000 | 8.0 | 1.5 | perdida_eficiencia=0.08, vibracion_engrane=4.0 | supuesto |  |
+| T02_aceite | traccion | horas_motor | 1500 | 15.0 | 1.0 | perdida_eficiencia=0.03, aumento_temperatura=15.0 | supuesto | D=1: aceite fuera de especificación; no es falla del reductor |
+| T03_rodamientos | traccion | horas_motor | 3500 | 5.0 | 3.0 | vibracion_defecto=6.0 | supuesto | Exponente 3: forma de la ley de vida de rodamientos |
+| T04_devanado | traccion | horas_motor | 8000 | 10.0 | 2.0 | perdida_eficiencia_motor=0.05, desbalance_corriente=0.1 | supuesto |  |
 | T05_contactores | traccion | maniobras | 1.0e6 | 6.0 | 1.0 | retardo_cierre_base_s=0.03, retardo_cierre_extra_s=0.06 | supuesto | Referenciar vida eléctrica AC-3 de hoja técnica |
 | P01_motor_puerta | puertas | ciclos_puerta | 1.5e6 | 8.0 | 1.0 | perdida_kt=0.25 | supuesto |  |
-| P02_correa | puertas | ciclos_puerta | 1.0e6 | 6.0 | 1.0 | aumento_tiempo_ciclo=0.25 | supuesto |  |
+| P02_correa | puertas | ciclos_puerta | 1.0e6 | 6.0 | 1.0 | aumento_tiempo_ciclo=0.25 | supuesto | Choques aleatorios con magnitud 2-14 %, forma tomada de la descripción del reto PHM Europe 2026 (degradación de posición de puerta); sin datos de ese reto |
 | P03_rodillos | puertas | ciclos_puerta | 8.0e5 | 5.0 | 1.5 | aumento_friccion=3.0 | supuesto |  |
 | P04_contacto_enclavamiento | puertas | ciclos_puerta | 2.0e6 | 6.0 | 1.0 | prob_apertura_espuria_base=1e-06, prob_apertura_espuria_max=0.002 | supuesto |  |
 

@@ -40,3 +40,8 @@ python -m src.analisis.generar_supuestos  # regenera docs/SUPUESTOS.md desde con
 En CODESYS V3.5 SP9 (equipo Windows de la autora): proyecto `codesys/B23_logica_plc.project` en modo Simulación, `PRG_Pruebas.xIniciar := TRUE` ejecuta la matriz §5.3 (ver `docs/pruebas/B23_matriz_pruebas_plc.md`).
 
 Pendiente de verificar en el equipo Windows de la autora: `py -m pip install asyncua` y `py src/adaptadores/prueba_conectividad_opcua.py`.
+
+### Bloque 2.4 — núcleo predictivo
+```
+python -m src.pronostico.ejecutar_B24            # ≈ 5 min, escribe results/B24_nucleo_predictivo_<marca>/
+```
