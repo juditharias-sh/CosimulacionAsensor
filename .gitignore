@@ -1,0 +1,12 @@
+# Datos originales grandes: no se versionan (guía §12.2)
+data/originales/*
+!data/originales/.gitkeep
+# Entornos y temporales
+.venv/
+__pycache__/
+*.pyc
+# Secretos, licencias y certificados (guía §12.3)
+*.key
+*.pem
+*.lic
+.env
