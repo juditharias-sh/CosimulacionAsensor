@@ -66,3 +66,23 @@ Prueba B21c aprobada (10/10, 110–326 ms): Python (OPC UA) ⇄ CODESYS SP9 (run
 * Orden de arranque fijo: PLC descargado y en Run → FluidSIM abierto → simulación en marcha ≈10 s → Python. Tras cada descarga del PLC se reinicia FluidSIM (el servidor OPC DA invalida los ítems al reconectar).
 * FluidSIM: *OPC mode* sin *event buffer*, con *Save Settings on Exit* activado.
 * La latencia medida (≤ 0,33 s) es compatible con el reloj rápido de supervisión pero no con lazos de control rápidos a través de FluidSIM: los enclavamientos de seguridad se mantienen dentro del PLC (D-10) y FluidSIM representa el circuito, no cierra lazos críticos.
+
+## D-17 · 2026-12-04 · Simulación animada 3D con MuJoCo (B26)
+* **Motor.** Se elige MuJoCo (4.1.0, licencia Apache 2.0, sin costo) sobre PyBullet por tres razones: tiene ruedas binarias para Windows y Python 3.14, sus restricciones de igualdad son exactas (contrapeso y polea acoplados a la cabina), modela la fricción seca por articulación (`frictionloss`) y renderiza fuera de pantalla sin ventana.
+* **Modelo MJCF generado desde `config/`.**
+  * Cabina, contrapeso y polea, con la inercia del motor reflejada.
+  * Dos hojas de puerta.
+  * Fricción de guías y de rodillos tomada del estado de degradación.
+  * Límite de fuerza de la puerta derivado de kt degradado (se satura si el motor se debilita).
+* **MuJoCo no reemplaza al modelo de planta del OE2.** Sigue la referencia del modelo Python con control de posición y prealimentación, y sirve para dos cosas:
+  1. Visualizar.
+  2. Verificar de forma cruzada la dinámica: se reportan el error de seguimiento y la diferencia del tiempo de apertura.
+* **Escala temporal.** Cada ciclo animado representa 4 000 viajes reales. La degradación avanza con `EstadoDegradacion` (D-12, D-13).
+* **D̂.** Se obtiene con un estimador cuadrático ajustado sobre la flota de B24, usando los observables suavizados más la edad. R² en las unidades de prueba: 0,70–0,90.
+* **RUL.** Se calcula como (1 − D̂) × vida (media y p10).
+* **Política mostrada: predictiva con inventario.**
+  * Pedido cuando el RUL p10 es ≤ plazo + 30 d.
+  * Stock mínimo de 1 para mecanismos de vida media < 6 años.
+  * Cambio preventivo con RUL p10 ≤ 30 d o D̂ ≥ 0,8.
+  * Es una ilustración: la comparación formal de políticas es la del OE4.
+* **Etiqueta.** Todo el material lleva "datos simulados, parámetros de escenario".

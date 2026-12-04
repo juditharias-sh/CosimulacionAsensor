@@ -1,0 +1,10 @@
+Matplotlib is building the font cache; this may take a moment.
+200 cuadros, ciclo 2/36, 57 s
+400 cuadros, ciclo 6/36, 118 s
+600 cuadros, ciclo 11/36, 173 s
+800 cuadros, ciclo 16/36, 228 s
+1000 cuadros, ciclo 20/36, 285 s
+1200 cuadros, ciclo 25/36, 371 s
+1400 cuadros, ciclo 30/36, 438 s
+Video: C:\Users\sh110\OneDrive\Documentos\TESIS\results\B26_simulacion_3d\B26_prueba_1anio.mp4  (1597 cuadros)
+Resumen: C:\Users\sh110\OneDrive\Documentos\TESIS\results\B26_simulacion_3d\B26_prueba_1anio.json

@@ -45,3 +45,11 @@ Pendiente de verificar en el equipo Windows de la autora: `py -m pip install asy
 ```
 python -m src.pronostico.ejecutar_B24            # ≈ 5 min, escribe results/B24_nucleo_predictivo_<marca>/
 ```
+
+### B26 — simulación animada 3D (MuJoCo)
+```
+pip install mujoco imageio imageio-ffmpeg
+python -m src.visualizacion.simulacion_3d --anios 10            # ventana interactiva
+python -m src.visualizacion.simulacion_3d --anios 1 --video results/B26_simulacion_3d/prueba.mp4
+```
+En Windows: `src/visualizacion/instalar_y_probar_B26.bat`, `ver_simulacion_3d.bat`, `grabar_video_B26.bat`. Ver D-17.
