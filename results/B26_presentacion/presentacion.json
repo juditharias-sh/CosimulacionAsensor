@@ -1,0 +1,26 @@
+{
+  "etiqueta_evidencia": "material de presentación con datos simulados (parámetros de escenario)",
+  "argumentos": {
+    "solo": "fotos",
+    "clips": "viaje,maquinas,puertas,multicamara,obstaculo",
+    "ancho": 1920,
+    "alto": 1080,
+    "fps": 30,
+    "edad_gastada": 9.0,
+    "sin_rotulo": false,
+    "salida": "results/B26_presentacion"
+  },
+  "archivos": {
+    "fotos": [
+      "results\\B26_presentacion\\foto_general.png",
+      "results\\B26_presentacion\\foto_seguimiento.png",
+      "results\\B26_presentacion\\foto_puertas.png",
+      "results\\B26_presentacion\\foto_interior.png",
+      "results\\B26_presentacion\\foto_maquinas.png",
+      "results\\B26_presentacion\\foto_contrapeso.png"
+    ]
+  },
+  "tiempos_s": {
+    "fotos": 17.5
+  }
+}

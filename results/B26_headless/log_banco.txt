@@ -1,0 +1,20 @@
+{
+  "escenario": {
+    "ciclos": 18,
+    "s_por_ciclo": 0.03978,
+    "s_por_historia_10_anios": 14.5,
+    "t_inicializacion_s": 0.938
+  },
+  "fisica": {
+    "ciclos": 3,
+    "s_por_ciclo": 0.4213,
+    "error_max_mm": 3.472
+  },
+  "tiempo_real": {
+    "segundos_simulados": 60.0,
+    "segundos_reloj": 6.159,
+    "veces_tiempo_real": 9.7,
+    "pasos_fisica_por_s": 4871
+  }
+}
+Resultado: C:\Users\sh110\OneDrive\Documentos\TESIS\results\B26_headless\20261204_113103.json

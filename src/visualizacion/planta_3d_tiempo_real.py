@@ -312,6 +312,7 @@ async def ejecutar(a):
                     fd = op.paso(DT_FIS, mundo.x_puerta, float(mundo.d.qvel[mundo.va["j_hoja_izq"]]), abrir, cerrar, obstaculo)
                     mundo.paso_fuerzas(f, fd)
                     sat |= mundo.saturada()
+                mundo.actualizar_visual()
                 mundo.llamadas(list(o["GVL_HMI.aSolicitud"]))
                 mundo.lamparas(k1=bool(o["GVL_Planta.xConfKMSubir"]), k2=bool(o["GVL_Planta.xConfKMBajar"]),
                                cadena=bool(o["GVL_Planta.xCadenaSeguridad"]), fallo=est == 8)

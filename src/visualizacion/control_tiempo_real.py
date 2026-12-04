@@ -62,10 +62,11 @@ class Accionamiento:
                 return 0.0, True                  # ya nivelado
             self.perfil = perfil.construir(destino_z - z, self.v_max, self.a_max, self.j_perfil)
             self.z0, self.t_viaje, self.estado = z, 0.0, "MARCHA"
+            self._lim = [float(x) for x in np.cumsum([d for d, _ in self.perfil.tramos])]
         if self.estado == "MARCHA":
             self.t_viaje += dt
-            x, vv, aa = self.perfil.evaluar(np.array([min(self.t_viaje, self.perfil.duracion)]))
-            self.z_cmd, self.v_cmd, self.a_cmd = self.z0 + float(x[0]), float(vv[0]), float(aa[0])
+            x, vv, aa = self._evaluar(min(self.t_viaje, self.perfil.duracion))
+            self.z_cmd, self.v_cmd, self.a_cmd = self.z0 + x, vv, aa
             if self.t_viaje >= self.perfil.duracion:
                 self.estado, self.z_cmd, self.v_cmd, self.a_cmd = "NIVELANDO", destino_z, 0.0, 0.0
         if self.estado == "NIVELANDO" and abs(destino_z - z) < 0.002 and abs(v) < 0.005:
@@ -75,6 +76,18 @@ class Accionamiento:
         f = (self.m_eq * self.a_cmd + self.desbalance + self.fric * sv
              + self.kp * (self.z_cmd - z) + self.kd * (self.v_cmd - v))
         return _sat(f, -40000.0, 40000.0), False
+
+
+    def _evaluar(self, t):
+        """Evaluación escalar del perfil (la versión vectorial de perfil.py es lenta paso a paso)."""
+        import bisect
+        k = min(bisect.bisect_right(self._lim, t), len(self._lim) - 1)
+        tau = t - (self._lim[k - 1] if k > 0 else 0.0)
+        j = self.perfil.tramos[k][1]
+        x0, v0, a0 = self.perfil.estados[k]
+        s = self.perfil.signo
+        return (s * (x0 + v0 * tau + 0.5 * a0 * tau ** 2 + j * tau ** 3 / 6.0),
+                s * (v0 + a0 * tau + 0.5 * j * tau ** 2), s * (a0 + j * tau))
 
 
 class OperadorPuertas:

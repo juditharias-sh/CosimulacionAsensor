@@ -55,7 +55,7 @@ def construir_mjcf(p: dict, max_ancho: int = 1920, max_alto: int = 1440) -> str:
     for k in range(n):
         z = k * h
         pisos.append(f"""
-    <geom type="box" pos="{_fmt(0, yl - 1.05, z - 0.1)}" size="1.9 1.0 0.1" material="losa"/>
+    <geom type="box" pos="{_fmt(0, yl - 1.05, z - 0.06)}" size="1.9 1.0 0.06" material="losa"/>
     <geom type="box" pos="{_fmt(-0.62, yl - 0.03, z + 1.12)}" size="0.12 0.06 1.12" material="marco"/>
     <geom type="box" pos="{_fmt(0.62, yl - 0.03, z + 1.12)}" size="0.12 0.06 1.12" material="marco"/>
     <geom type="box" pos="{_fmt(0, yl - 0.03, z + 2.3)}" size="0.74 0.06 0.08" material="marco"/>
@@ -69,6 +69,10 @@ def construir_mjcf(p: dict, max_ancho: int = 1920, max_alto: int = 1440) -> str:
         f'size="0.12" rgba="{0.25 + 0.12 * (k % 3):.2f} {0.42 + 0.06 * (k % 2):.2f} .72 0"/>'
         f'<geom name="cab{k}" type="sphere" pos="{_fmt(-0.33 + 0.22 * (k % 4), 0.18 - 0.36 * (k // 4), 1.58)}" size="0.11" rgba=".93 .78 .64 0"/>'
         for k in range(6))
+    col_z = (top + ALTURA_CABINA + 0.8 - 1.4) / 2
+    columnas = "\n".join(
+        f'<geom type="box" pos="{_fmt(cx, cy, col_z - 0.0)}" size="{_fmt(0.09, 0.09, col_z + 1.4)}" material="columna"/>'
+        for cx in (-1.85, 1.85) for cy in (yl - 0.1, yl - 2.0))
     bloques = "\n".join(f'<geom type="box" pos="{_fmt(0, 0, -0.6 + 0.24 * b)}" size="0.33 0.07 0.11" material="fundicion"/>'
                         for b in range(6))
     return f"""
@@ -91,7 +95,9 @@ def construir_mjcf(p: dict, max_ancho: int = 1920, max_alto: int = 1440) -> str:
     <texture name="losa" type="2d" builtin="flat" rgb1=".86 .85 .82" rgb2=".86 .85 .82" mark="random" random="0.08" markrgb=".80 .79 .76" width="256" height="256"/>
     <texture name="concreto" type="2d" builtin="flat" rgb1=".74 .73 .70" rgb2=".74 .73 .70" mark="random" random="0.15" markrgb=".66 .65 .62" width="256" height="256"/>
     <material name="suelo" texture="suelo" texrepeat="8 8" reflectance=".12"/>
-    <material name="losa" texture="losa" texrepeat="3 2"/>
+    <material name="losa" texture="losa" texrepeat="3 2" rgba="1 1 1 .55"/>
+    <material name="losa_maq" texture="losa" texrepeat="3 2"/>
+    <material name="columna" rgba=".62 .62 .60 1" specular=".2"/>
     <material name="pared" texture="concreto" texrepeat="2 2" rgba="1 1 1 .28"/>
     <material name="muro_pozo" texture="concreto" texrepeat="1 4" rgba="1 1 1 .22"/>
     <material name="vidrio" rgba=".62 .76 .90 .10" specular=".9" shininess=".9"/>
@@ -127,7 +133,8 @@ def construir_mjcf(p: dict, max_ancho: int = 1920, max_alto: int = 1440) -> str:
     <geom type="cylinder" pos="{_fmt(0, 0.6 + r, -1.05)}" size="0.08 0.25" material="seguridad"/>
     {''.join(pisos)}
     <!-- sala de máquinas -->
-    <geom type="box" pos="{_fmt(0, 0.45, z_maq - 0.48)}" size="1.25 1.0 0.06" material="losa"/>
+    <geom type="box" pos="{_fmt(0, 0.45, z_maq - 0.48)}" size="1.25 1.0 0.06" material="losa_maq"/>
+    {columnas}
     <geom type="box" pos="{_fmt(0.62, 0.6, z_maq - 0.24)}" size="0.30 0.22 0.18" material="seguridad"/>
     <geom name="motor" type="cylinder" pos="{_fmt(0.62, 0.6, z_maq + 0.12)}" euler="0 1.5708 0" size="0.17 0.22" material="motor"/>
     <geom type="box" pos="{_fmt(0.30, 0.6, z_maq)}" size="0.13 0.20 0.22" material="reductor"/>
@@ -147,7 +154,7 @@ def construir_mjcf(p: dict, max_ancho: int = 1920, max_alto: int = 1440) -> str:
       <geom type="cylinder" euler="0 1.5708 0" size="{r * 0.35:.3f} 0.075" material="marco"/>
       <geom type="box" size="{_fmt(0.076, r * 0.85, 0.022)}" material="seguridad"/>
     </body>
-    <camera name="general" pos="{_fmt(7.5, -10.5, top * 0.55 + 1.5)}" mode="targetbody" target="cabina" fovy="38"/>
+    <camera name="general" pos="{_fmt(10.5, -15.5, top * 0.55 + 3.0)}" mode="targetbody" target="cabina" fovy="52"/>
     <camera name="maquinas" pos="{_fmt(2.4, -2.2, z_maq + 1.5)}" mode="targetbody" target="polea" fovy="50"/>
     <!-- cabina -->
     <body name="cabina" pos="0 0 0">
@@ -167,9 +174,9 @@ def construir_mjcf(p: dict, max_ancho: int = 1920, max_alto: int = 1440) -> str:
       <light name="luz_cabina" pos="{_fmt(0, 0, ALTURA_CABINA - 0.15)}" dir="0 0 -1" diffuse=".55 .52 .45" castshadow="false" attenuation="1 0.25 0" cutoff="80"/>
       {pasajeros}
       <site name="s_cab" pos="{_fmt(0, 0.6 - r, ALTURA_CABINA + 0.23)}" size="0.03"/>
-      <camera name="seguimiento" pos="{_fmt(3.2, -5.6, 2.6)}" mode="targetbody" target="cabina" fovy="45"/>
+      <camera name="seguimiento" pos="{_fmt(3.0, -4.6, 1.7)}" mode="targetbody" target="cabina" fovy="50"/>
       <camera name="puertas" pos="{_fmt(0.9, -3.4, 1.55)}" mode="targetbody" target="cabina" fovy="42"/>
-      <camera name="interior" pos="{_fmt(0.35, FONDO_Y / 2 - 0.15, 1.85)}" xyaxes="-1 0 0 0 -0.3 0.95" fovy="75"/>
+      <camera name="interior" pos="{_fmt(0.42, FONDO_Y / 2 - 0.08, 2.08)}" xyaxes="-0.964 0.268 0 -0.101 -0.363 0.926" fovy="72"/>
       <body name="hoja_izq" pos="{_fmt(-carrera / 2, Y_FRENTE - 0.03, 1.06)}">
         <joint name="j_hoja_izq" type="slide" axis="-1 0 0" range="{_fmt(-0.01, carrera + 0.02)}" frictionloss="7.5"/>
         <inertial pos="0 0 0" mass="{m_hoja:.1f}" diaginertia="5 5 1"/>
@@ -340,8 +347,6 @@ class Mundo3D:
             x, vx = d.qpos[self.qa[n]], d.qvel[self.va[n]]
             d.ctrl[1 + k] = f_hoja_ff / 2 + 4000 * (x_hoja_ref - x) + 300 * (v_hoja_ref - vx)
         self.mj.mj_step(self.m, d)
-        if self.renderizar:
-            self._puertas_piso()
         return (float(d.qpos[self.qa["j_cabina"]]), float(d.qvel[self.va["j_cabina"]]),
                 float(d.qpos[self.qa["j_hoja_izq"]]), float(d.actuator_force[0]),
                 abs(float(d.actuator_force[1])) >= self.f_max_hoja * 0.999)
@@ -351,6 +356,9 @@ class Mundo3D:
         self.d.ctrl[0] = f_traccion
         self.d.ctrl[1] = self.d.ctrl[2] = f_hoja / 2
         self.mj.mj_step(self.m, self.d)
+
+    def actualizar_visual(self):
+        """Elementos solo visuales (puertas de piso, indicador de piso): una vez por cuadro, no por paso."""
         self._puertas_piso()
 
     def saturada(self):
@@ -366,6 +374,7 @@ class Mundo3D:
 
     def imagen(self, camara=None, ancho=None, alto=None):
         ren = self._renderer(ancho or self.ancho, alto or self.alto)
+        self._puertas_piso()
         cam = camara or self.camara
         if cam is None:
             self.cam.lookat[:] = (0.0, 0.0, self.d.qpos[self.qa["j_cabina"]] + 1.3)
