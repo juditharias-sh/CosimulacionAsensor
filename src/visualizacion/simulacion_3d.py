@@ -26,7 +26,8 @@ Física en MuJoCo
 Uso
   py -m src.visualizacion.simulacion_3d                      # ventana interactiva
   py -m src.visualizacion.simulacion_3d --video results\\B26.mp4 --anios 10
-Opciones: --anios, --acelerar (veces tiempo real), --semilla, --edad-inicial (años), --sin-3d (prueba).
+Opciones: --anios, --acelerar (veces tiempo real), --semilla, --edad-inicial (años), --camara, --sin-3d (prueba).
+Ver también: render_presentacion.py (imágenes y clips), headless.py (sin render), planta_3d_tiempo_real.py.
 
 Etiqueta de evidencia: demostración visual con modelos de escenario; no sustituye la campaña del OE4.
 """
@@ -43,215 +44,12 @@ import matplotlib
 import numpy as np
 
 from src.visualizacion.escenario import MECANISMOS, NOMBRE_CORTO, Escenario
+from src.visualizacion.mundo3d import CAMARAS, Mundo2D, Mundo3D  # noqa: F401  (construir_mjcf vive en mundo3d)
 
 # ------------------------------------------------------------------ estilo (paleta validada del proyecto)
 AZUL, NARANJA, AGUA, VIOLETA = "#257de0", "#f47230", "#00b894", "#6a4ce2"
 TEXTO, TEXTO2, REJILLA = "#191919", "#666666", "#e6e6e6"
 OK, AVISO, CRITICO = "#2e9d5b", "#e0a400", "#d64545"
-ALTURA_CABINA, ANCHO_X, FONDO_Y = 2.2, 1.1, 1.3
-
-
-# ------------------------------------------------------------------ modelo MJCF
-def construir_mjcf(p: dict) -> str:
-    n = int(p["edificio.n_paradas"])
-    h = p["edificio.altura_piso"]
-    r = p["traccion.radio_polea"]
-    i = p["traccion.relacion_reductor"]
-    j_polea = p["traccion.inercia_polea"] + p["traccion.inercia_motor"] * i ** 2
-    top = (n - 1) * h
-    z_maq = top + ALTURA_CABINA + 1.2
-    carrera = p["puertas.ancho_paso"] / 2.0
-    m_hoja = p["puertas.masa_hojas"] / 2.0
-    losas = "\n".join(
-        f'<geom type="box" pos="0 {-FONDO_Y/2-0.9:.3f} {k*h-0.1:.3f}" size="1.6 0.8 0.1" rgba=".82 .82 .80 1"/>'
-        f'<geom type="box" pos="{-0.95:.3f} {-FONDO_Y/2-0.15:.3f} {k*h+1.05:.3f}" size="0.15 0.05 1.05" rgba=".55 .55 .58 1"/>'
-        f'<geom type="box" pos="{0.95:.3f} {-FONDO_Y/2-0.15:.3f} {k*h+1.05:.3f}" size="0.15 0.05 1.05" rgba=".55 .55 .58 1"/>'
-        f'<geom name="boton{k}" type="sphere" pos="1.25 {-FONDO_Y/2-0.2:.3f} {k*h+1.1:.3f}" size="0.06" rgba=".3 .3 .3 1"/>'
-        for k in range(n))
-    pasajeros = "\n".join(
-        f'<geom name="pax{k}" type="capsule" fromto="{-0.35+0.23*(k%4):.2f} {0.15-0.35*(k//4):.2f} 0.25 '
-        f'{-0.35+0.23*(k%4):.2f} {0.15-0.35*(k//4):.2f} 1.45" size="0.11" rgba="{0.25+0.1*(k%3):.2f} .45 .75 0"/>'
-        for k in range(6))
-    return f"""
-<mujoco model="ascensor_B26">
-  <compiler angle="radian" autolimits="true"/>
-  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81"/>
-  <visual>
-    <global offwidth="1280" offheight="1280"/>
-    <quality shadowsize="2048"/>
-    <headlight ambient=".45 .45 .45" diffuse=".55 .55 .55"/>
-  </visual>
-  <default>
-    <geom contype="0" conaffinity="0"/>
-  </default>
-  <asset>
-    <texture name="cielo" type="skybox" builtin="gradient" rgb1=".93 .95 .98" rgb2=".75 .80 .88" width="256" height="256"/>
-    <texture name="suelo" type="2d" builtin="checker" rgb1=".78 .78 .76" rgb2=".70 .70 .68" width="256" height="256"/>
-    <material name="suelo" texture="suelo" texrepeat="6 6"/>
-    <material name="acero" rgba=".72 .74 .78 1" specular=".5" shininess=".6"/>
-    <material name="vidrio" rgba=".6 .75 .9 .12"/>
-  </asset>
-  <worldbody>
-    <light pos="3 -6 {z_maq+3:.2f}" dir="-0.3 0.6 -1" diffuse=".6 .6 .6"/>
-    <geom type="plane" pos="0 0 -1.2" size="8 8 0.1" material="suelo"/>
-    <!-- pozo: pared trasera de vidrio y guías -->
-    <geom type="box" pos="0 {FONDO_Y/2+0.55:.3f} {top/2+1.5:.2f}" size="1.6 0.02 {top/2+3:.2f}" material="vidrio"/>
-    <geom type="box" pos="{-ANCHO_X/2-0.06:.3f} 0 {top/2+1.5:.2f}" size="0.02 0.04 {top/2+3:.2f}" rgba=".35 .35 .38 1"/>
-    <geom type="box" pos="{ANCHO_X/2+0.06:.3f} 0 {top/2+1.5:.2f}" size="0.02 0.04 {top/2+3:.2f}" rgba=".35 .35 .38 1"/>
-    {losas}
-    <!-- sala de máquinas -->
-    <geom type="box" pos="0 0.55 {z_maq-0.45:.2f}" size="0.9 0.6 0.05" rgba=".45 .45 .48 1"/>
-    <geom name="motor" type="cylinder" pos="0.55 0.55 {z_maq:.2f}" euler="0 1.5708 0" size="0.18 0.25" rgba=".20 .35 .60 1"/>
-    <site name="t_cab" pos="0 {0.6-r:.3f} {z_maq:.2f}" size="0.02"/>
-    <site name="t_cw" pos="0 {0.6+r:.3f} {z_maq:.2f}" size="0.02"/>
-    <body name="polea" pos="0 0.6 {z_maq:.2f}">
-      <joint name="j_polea" type="hinge" axis="1 0 0" damping="0"/>
-      <inertial pos="0 0 0" mass="80" diaginertia="{j_polea:.3f} {j_polea/2:.3f} {j_polea/2:.3f}"/>
-      <geom type="cylinder" euler="0 1.5708 0" size="{r:.3f} 0.07" rgba=".55 .55 .58 1"/>
-      <geom type="box" size="0.075 {r*0.9:.3f} 0.025" rgba=".95 .55 .15 1"/>
-    </body>
-    <!-- cabina -->
-    <body name="cabina" pos="0 0 0">
-      <joint name="j_cabina" type="slide" axis="0 0 1" range="-0.3 {top+0.3:.2f}" frictionloss="{p['cabina.friccion_guias']:.1f}"/>
-      <inertial pos="0 0 1.1" mass="{p['cabina.masa_cabina']:.1f}" diaginertia="300 300 200"/>
-      <geom name="cab_piso" type="box" pos="0 0 0.05" size="{ANCHO_X/2} {FONDO_Y/2} 0.05" material="acero"/>
-      <geom name="cab_techo" type="box" pos="0 0 {ALTURA_CABINA:.2f}" size="{ANCHO_X/2} {FONDO_Y/2} 0.05" material="acero"/>
-      <geom name="cab_fondo" type="box" pos="0 {FONDO_Y/2-0.02:.3f} 1.1" size="{ANCHO_X/2} 0.02 1.1" material="acero"/>
-      <geom name="cab_izq" type="box" pos="{-ANCHO_X/2+0.02:.3f} 0 1.1" size="0.02 {FONDO_Y/2} 1.1" material="acero"/>
-      <geom name="cab_der" type="box" pos="{ANCHO_X/2-0.02:.3f} 0 1.1" size="0.02 {FONDO_Y/2} 1.1" rgba=".72 .74 .78 .35"/>
-      <geom name="luz" type="box" pos="0 0 {ALTURA_CABINA-0.06:.2f}" size="0.3 0.3 0.01" rgba="1 .95 .7 1"/>
-      {pasajeros}
-      <site name="s_cab" pos="0 {0.6-r:.3f} {ALTURA_CABINA+0.05:.2f}" size="0.03"/>
-      <body name="hoja_izq" pos="{-carrera/2:.3f} {-FONDO_Y/2-0.03:.3f} 1.05">
-        <joint name="j_hoja_izq" type="slide" axis="-1 0 0" range="-0.01 {carrera+0.02:.3f}" frictionloss="7.5"/>
-        <inertial pos="0 0 0" mass="{m_hoja:.1f}" diaginertia="5 5 1"/>
-        <geom type="box" size="{carrera/2:.3f} 0.015 1.0" rgba=".80 .82 .86 1"/>
-      </body>
-      <body name="hoja_der" pos="{carrera/2:.3f} {-FONDO_Y/2-0.03:.3f} 1.05">
-        <joint name="j_hoja_der" type="slide" axis="1 0 0" range="-0.01 {carrera+0.02:.3f}" frictionloss="7.5"/>
-        <inertial pos="0 0 0" mass="{m_hoja:.1f}" diaginertia="5 5 1"/>
-        <geom type="box" size="{carrera/2:.3f} 0.015 1.0" rgba=".80 .82 .86 1"/>
-      </body>
-    </body>
-    <!-- contrapeso -->
-    <body name="contrapeso" pos="0 {0.6+r:.3f} {top+0.6:.2f}">
-      <joint name="j_cw" type="slide" axis="0 0 1"/>
-      <inertial pos="0 0 0" mass="{p['cabina.masa_contrapeso']:.1f}" diaginertia="50 50 10"/>
-      <geom type="box" size="0.35 0.08 0.7" rgba=".30 .30 .33 1"/>
-      <site name="s_cw" pos="0 0 0.72" size="0.03"/>
-    </body>
-  </worldbody>
-  <equality>
-    <joint joint1="j_cw" joint2="j_cabina" polycoef="0 -1 0 0 0" solref="0.002 1"/>
-    <joint joint1="j_polea" joint2="j_cabina" polycoef="0 {-1.0/r:.4f} 0 0 0" solref="0.002 1"/>
-  </equality>
-  <tendon>
-    <spatial name="cable_cab" width="0.012" rgba=".15 .15 .15 1"><site site="s_cab"/><site site="t_cab"/></spatial>
-    <spatial name="cable_cw" width="0.012" rgba=".15 .15 .15 1"><site site="t_cw"/><site site="s_cw"/></spatial>
-  </tendon>
-  <actuator>
-    <motor name="traccion" joint="j_cabina" ctrlrange="-40000 40000"/>
-    <motor name="m_izq" joint="j_hoja_izq" ctrlrange="-400 400"/>
-    <motor name="m_der" joint="j_hoja_der" ctrlrange="-400 400"/>
-  </actuator>
-</mujoco>"""
-
-
-# ------------------------------------------------------------------ motor 3D
-class Mundo3D:
-    def __init__(self, p, ancho=560, alto=720):
-        import mujoco
-        self.mj = mujoco
-        self.p = p
-        self.m = mujoco.MjModel.from_xml_string(construir_mjcf(p))
-        self.d = mujoco.MjData(self.m)
-        self.ren = mujoco.Renderer(self.m, height=alto, width=ancho)
-        self.cam = mujoco.MjvCamera()
-        self.cam.type = mujoco.mjtCamera.mjCAMERA_FREE
-        self.cam.distance, self.cam.azimuth, self.cam.elevation = 8.5, 235.0, -14.0
-        J = lambda n: mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_JOINT, n)
-        G = lambda n: mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_GEOM, n)
-        self.qa = {n: self.m.jnt_qposadr[J(n)] for n in ("j_cabina", "j_hoja_izq", "j_hoja_der", "j_cw", "j_polea")}
-        self.va = {n: self.m.jnt_dofadr[J(n)] for n in ("j_cabina", "j_hoja_izq", "j_hoja_der")}
-        self.dof_hojas = [self.m.jnt_dofadr[J("j_hoja_izq")], self.m.jnt_dofadr[J("j_hoja_der")]]
-        self.g_pax = [G(f"pax{k}") for k in range(6)]
-        self.g_boton = [G(f"boton{k}") for k in range(int(p["edificio.n_paradas"]))]
-        self.g_cab = [G(n) for n in ("cab_piso", "cab_techo", "cab_fondo", "cab_izq")]
-        self.b_cab = mujoco.mj_name2id(self.m, mujoco.mjtObj.mjOBJ_BODY, "cabina")
-        self.m_cab0 = float(self.m.body_mass[self.b_cab])
-        r = p["traccion.radio_polea"]
-        red, rp = p["puertas.reduccion_operador"], p["puertas.radio_polea_operador"]
-        self.f_por_amp = red / rp * 0.8          # N por (A·Nm/A) en la hoja: F = kt·I·red/r_p·η
-        self.i_max_puerta = 3.0                  # A, límite de corriente del operador (supuesto)
-        self.dt = self.m.opt.timestep
-        self.colocar(0.0)
-
-    def colocar(self, z):
-        self.d.qpos[:] = 0
-        self.d.qpos[self.qa["j_cabina"]] = z
-        self.d.qpos[self.qa["j_cw"]] = -z
-        self.d.qpos[self.qa["j_polea"]] = -z / self.p["traccion.radio_polea"]
-        self.d.qpos[self.qa["j_hoja_izq"]] = self.d.qpos[self.qa["j_hoja_der"]] = self.p["puertas.ancho_paso"] / 2
-        self.d.qvel[:] = 0
-        self.mj.mj_forward(self.m, self.d)
-
-    def preparar_ciclo(self, c):
-        self.m.body_mass[self.b_cab] = self.m_cab0 + c.carga_kg
-        for k, g in enumerate(self.g_pax):
-            self.m.geom_rgba[g, 3] = 1.0 if k < round(c.carga_kg / 75) else 0.0
-        for k, g in enumerate(self.g_boton):
-            self.m.geom_rgba[g, :3] = (1.0, 0.55, 0.1) if k == c.piso_destino else (0.3, 0.3, 0.3)
-        for dof in self.dof_hojas:   # fricción de rodillos degradada, repartida entre las dos hojas
-            self.m.dof_frictionloss[dof] = c.friccion_puerta_N / 2
-        self.f_max_hoja = c.kt_puerta * self.i_max_puerta * self.f_por_amp / 2
-        self.m.actuator_ctrlrange[1:3] = [[-self.f_max_hoja, self.f_max_hoja]] * 2
-
-    def color_cabina(self, estado):
-        rgba = {"EN SERVICIO": (.72, .74, .78, 1), "MANTENIMIENTO": (.95, .70, .20, 1), "FALLO": (.85, .25, .25, 1)}[estado]
-        for g in self.g_cab:
-            self.m.geom_rgba[g] = rgba
-
-    def paso(self, z_ref, v_ref, f_ff, x_hoja_ref, v_hoja_ref, f_hoja_ff):
-        d = self.d
-        z, v = d.qpos[self.qa["j_cabina"]], d.qvel[self.va["j_cabina"]]
-        d.ctrl[0] = f_ff + 4.0e5 * (z_ref - z) + 6.0e4 * (v_ref - v)
-        for k, n in enumerate(("j_hoja_izq", "j_hoja_der")):
-            x, vx = d.qpos[self.qa[n]], d.qvel[self.va[n]]
-            d.ctrl[1 + k] = f_hoja_ff / 2 + 4000 * (x_hoja_ref - x) + 300 * (v_hoja_ref - vx)
-        self.mj.mj_step(self.m, d)
-        return (float(d.qpos[self.qa["j_cabina"]]), float(d.qvel[self.va["j_cabina"]]),
-                float(d.qpos[self.qa["j_hoja_izq"]]), float(d.actuator_force[0]),
-                abs(float(d.actuator_force[1])) >= self.f_max_hoja * 0.999)
-
-    def imagen(self):
-        self.cam.lookat[:] = (0.0, 0.0, self.d.qpos[self.qa["j_cabina"]] + 1.3)
-        self.ren.update_scene(self.d, camera=self.cam)
-        return self.ren.render()
-
-
-class Mundo2D:
-    """Sustituto sin motor 3D, solo para pruebas del tablero (--sin-3d). Misma interfaz que Mundo3D."""
-
-    def __init__(self, p, ancho=560, alto=720):
-        self.p, self.z, self.v, self.xh, self.f = p, 0.0, 0.0, 0.0, 0.0
-        self.dt, self.ancho, self.alto, self.estado = 0.002, ancho, alto, "EN SERVICIO"
-        self.f_max_hoja = 1e9
-
-    def colocar(self, z): self.z, self.xh = z, self.p["puertas.ancho_paso"] / 2
-    def preparar_ciclo(self, c): self.c = c
-    def color_cabina(self, estado): self.estado = estado
-
-    def paso(self, z_ref, v_ref, f_ff, x_hoja_ref, v_hoja_ref, f_hoja_ff):
-        self.z, self.v, self.xh, self.f = z_ref, v_ref, x_hoja_ref, f_ff
-        return self.z, self.v, self.xh, self.f, False
-
-    def imagen(self):
-        img = np.full((self.alto, self.ancho, 3), 235, np.uint8)
-        top = (self.p["edificio.n_paradas"] - 1) * self.p["edificio.altura_piso"] + 3
-        y = int(self.alto * (1 - (self.z + 2.2) / top))
-        col = {"EN SERVICIO": (150, 155, 165), "MANTENIMIENTO": (240, 180, 50), "FALLO": (215, 70, 70)}[self.estado]
-        img[max(y, 0):max(y, 0) + 90, self.ancho // 2 - 60:self.ancho // 2 + 60] = col
-        return img
 
 
 # ------------------------------------------------------------------ tablero
@@ -480,13 +278,14 @@ def main():
     ap.add_argument("--edad-inicial", type=float, default=0.0, help="años de servicio antes de empezar a animar")
     ap.add_argument("--video", help="ruta .mp4 (o .gif) para grabar en lugar de mostrar la ventana")
     ap.add_argument("--sin-3d", action="store_true", help="prueba del tablero sin MuJoCo")
+    ap.add_argument("--camara", choices=list(CAMARAS), help="cámara del modelo (por defecto: libre siguiendo la cabina)")
     a = ap.parse_args()
     if a.video:
         matplotlib.use("Agg")
     esc = Escenario(semilla=a.semilla, edad_inicial_anios=a.edad_inicial)
     n_ciclos = int(a.anios * 365 * esc.vpd / esc.vpc)
     try:
-        mundo = Mundo2D(esc.p) if a.sin_3d else Mundo3D(esc.p)
+        mundo = Mundo2D(esc.p) if a.sin_3d else Mundo3D(esc.p, camara=a.camara)
     except ImportError:
         sys.exit("Falta MuJoCo: ejecute  py -m pip install mujoco  (o use --sin-3d para probar el tablero)")
     mundo.colocar(0.0)
