@@ -10,7 +10,7 @@
 | Bloque | Estado |
 |---|---|
 | Etapa 1 / OE1 matriz | Cerrado |
-| 2.1 Conectividad | Python ⇄ CODESYS por OPC UA verificado (6/6, runtime 3.5.15.40; repetir en 3.5.9.10). **FluidSIM ⇄ CODESYS por OPC DA verificado** (B21b, 23:39, tras reinstalar SP9) |
+| 2.1 Conectividad | Python ⇄ CODESYS por OPC UA verificado (6/6, runtime 3.5.15.40; repetir en 3.5.9.10). **FluidSIM ⇄ CODESYS por OPC DA verificado** (B21b) y **lazo completo de las tres aplicaciones aprobado** (B21c, 2026-12-04 00:09, 10/10, 110–326 ms). Procedimiento de arranque en `docs/pruebas/B21c_lazo_tres_apps.md` |
 | 2.2 Modelo de planta | Cerrado, pendiente supervisión |
 | 2.3 Lógica PLC (B23) | 8/8 pruebas en simulación, pendiente supervisión |
 | 2.4 Núcleo predictivo | Cerrado, pendiente supervisión (`results\B24_nucleo_predictivo_20261203_183122\LEEME.md`) |
