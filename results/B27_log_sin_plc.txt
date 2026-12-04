@@ -1,0 +1,40 @@
+    0.05s  inicio: {'enlace': 'PLC emulado en Python (demostración, sin CODESYS/FluidSIM)', 'edad_anios': 0.0, 'friccion_puerta_N': 15.0, 'kt': 0.06, 'carga_kg': 150.0, 'salud_estimada': None}
+    1.10s  estado: {'estado': 'CIERRE', 'z': 0.0, 'alarmas': 0}
+    5.76s  estado: {'estado': 'REPOSO', 'z': 0.0006, 'alarmas': 0}
+    5.76s  llamada_secuencia: {'piso': 3}
+    5.82s  estado: {'estado': 'CIERRE', 'z': 0.0006, 'alarmas': 0}
+    5.88s  estado: {'estado': 'PREPARACION_VIAJE', 'z': 0.0007, 'alarmas': 0}
+    6.20s  confirmacion_contactor: {'contactor': 'K1_subir', 'latencia_ms': 0.0}
+    6.20s  estado: {'estado': 'MARCHA', 'z': 0.0006, 'alarmas': 0}
+   18.78s  estado: {'estado': 'LLEGADA', 'z': 8.0984, 'alarmas': 0}
+   18.84s  estado: {'estado': 'APERTURA', 'z': 8.0985, 'alarmas': 0}
+   21.53s  estado: {'estado': 'PUERTA_ABIERTA', 'z': 8.099, 'alarmas': 0}
+   21.53s  llegada: {'piso': 3, 'error_nivel_mm': -1.04}
+   26.58s  estado: {'estado': 'CIERRE', 'z': 8.0999, 'alarmas': 0}
+   29.89s  estado: {'estado': 'REPOSO', 'z': 8.1005, 'alarmas': 0}
+   29.89s  llamada_secuencia: {'piso': 0}
+   29.95s  estado: {'estado': 'CIERRE', 'z': 8.1006, 'alarmas': 0}
+   30.02s  estado: {'estado': 'PREPARACION_VIAJE', 'z': 8.1006, 'alarmas': 0}
+   30.33s  confirmacion_contactor: {'contactor': 'K2_bajar', 'latencia_ms': 0.0}
+   30.33s  estado: {'estado': 'MARCHA', 'z': 8.1004, 'alarmas': 0}
+   42.90s  estado: {'estado': 'LLEGADA', 'z': -0.0014, 'alarmas': 0}
+   42.97s  estado: {'estado': 'APERTURA', 'z': -0.0014, 'alarmas': 0}
+   45.65s  estado: {'estado': 'PUERTA_ABIERTA', 'z': -0.0008, 'alarmas': 0}
+   45.65s  llegada: {'piso': 0, 'error_nivel_mm': -0.85}
+   50.72s  estado: {'estado': 'CIERRE', 'z': 0.0001, 'alarmas': 0}
+   54.03s  estado: {'estado': 'REPOSO', 'z': 0.0007, 'alarmas': 0}
+   54.03s  llamada_secuencia: {'piso': 5}
+   54.09s  estado: {'estado': 'CIERRE', 'z': 0.0007, 'alarmas': 0}
+   54.15s  estado: {'estado': 'PREPARACION_VIAJE', 'z': 0.0008, 'alarmas': 0}
+   54.47s  confirmacion_contactor: {'contactor': 'K1_subir', 'latencia_ms': 0.0}
+   54.47s  estado: {'estado': 'MARCHA', 'z': 0.0007, 'alarmas': 0}
+   73.89s  estado: {'estado': 'LLEGADA', 'z': 13.4984, 'alarmas': 0}
+   73.95s  estado: {'estado': 'APERTURA', 'z': 13.4985, 'alarmas': 0}
+   76.64s  estado: {'estado': 'PUERTA_ABIERTA', 'z': 13.499, 'alarmas': 0}
+   76.64s  llegada: {'piso': 5, 'error_nivel_mm': -1.04}
+   81.70s  estado: {'estado': 'CIERRE', 'z': 13.4999, 'alarmas': 0}
+   85.01s  estado: {'estado': 'REPOSO', 'z': 13.5005, 'alarmas': 0}
+   85.01s  fin_secuencia: {}
+   85.01s  resumen: {'enlace': 'PLC emulado en Python (demostración, sin CODESYS/FluidSIM)', 'viajes_pedidos': '3,0,5', 'llegadas': [{'piso': 3, 'error_nivel_mm': -1.04, 't_s': 21.52}, {'piso': 0, 'error_nivel_mm': -0.85, 't_s': 45.65}, {'piso': 5, 'error_nivel_mm': -1.04, 't_s': 76.64}], 'viajes_completos': 3, 'error_nivel_mm_max': 1.04, 'latencia_contactor_ms': {'n': 3, 'min': 0.0, 'max': 0.0}, 'violacion_invariante': False, 'alarmas_final': 0, 'aprobado': True}
+
+Registro guardado en: C:\Users\sh110\OneDrive\Documentos\TESIS\results\B27_planta3d_20261204_112937

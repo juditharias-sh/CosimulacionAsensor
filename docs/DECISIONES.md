@@ -86,3 +86,11 @@ Prueba B21c aprobada (10/10, 110–326 ms): Python (OPC UA) ⇄ CODESYS SP9 (run
   * Cambio preventivo con RUL p10 ≤ 30 d o D̂ ≥ 0,8.
   * Es una ilustración: la comparación formal de políticas es la del OE4.
 * **Etiqueta.** Todo el material lleva "datos simulados, parámetros de escenario".
+
+## D-18 · 2026-12-04 · HMI móvil por WebVisu con ingreso de usuario (OE3, en curso)
+* La HMI de operación/mantenimiento se sirve desde el runtime por **WebVisu** (puerto 8080) y se diseña para celular (ancho 360 px, escalado isotrópico, estilo *Flat 3.5.9.0*). Dirección en la red del laboratorio: `http://<IP Wi-Fi del PC>:8080/webvisu.htm` (`src/visualizacion/mostrar_direccion_hmi.bat` la calcula).
+* Cuatro capas de uso: **VIS_Inicio** (ingreso con nombre), **VIS_Operacion** (estado, piso, posición, llamadas por piso), **VIS_Mantenimiento** (K1, K2, cadena de seguridad, alarmas, reconocer, modo y fin de mantenimiento) y **VIS_Registro** (últimos 10 ingresos). La navegación la decide el PLC con `VisuElems.CURRENTVISU`; sin sesión activa siempre vuelve a Inicio.
+* Registro de accesos en `GVL_HMI.aRegistro` con hora local (biblioteca SysTimeRtc 3.5.5.0, UTC−5) y contador `udiIngresos`. El registro vive en memoria del PLC (se pierde al reiniciar el runtime); su persistencia queda pendiente.
+* Entrada de texto por el teclado nativo del navegador (*Visualización Web → Default text input → Keyboard*).
+* Limitación conocida: el runtime Control Win en modo demo se detiene a las ≈2 h ("license expired" en el celular); se reinicia con *Stop/Start PLC* desde la bandeja. No afecta los resultados.
+* Pendiente: colores y estética, campo de texto dedicado, verificación de escritura FluidSIM → `GVL_FS.iEntradasFS` (DINT) tras reiniciar FluidSIM según D-16.
