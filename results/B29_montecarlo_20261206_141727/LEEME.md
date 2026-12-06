@@ -42,3 +42,6 @@ Diferencias pareadas frente a la correctiva (IC 95 %): la predictiva reduce las 
 * La indisponibilidad suma las paradas de cada mecanismo, sin solapes.
 * El error de D̂ se modela como ruido con la magnitud de B24. No se reentrena el modelo dentro de cada réplica.
 * Las reparaciones son perfectas: el daño vuelve a 0.
+
+## Reproducibilidad
+Repetida en el equipo de la autora (Windows 11, Python 3.14, numpy 2.5.5) con `src\politicas\ejecutar_montecarlo.bat`: `results/B29_montecarlo_20261206_143632/` (116 s). Diferencia máxima con esta corrida en `resumen.csv` y `sensibilidad.csv`: **0** (misma semilla, resultados idénticos).
