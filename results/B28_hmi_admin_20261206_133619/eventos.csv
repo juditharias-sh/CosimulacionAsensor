@@ -1,0 +1,17 @@
+hora,t_s,tipo,detalle
+13:36:23,3.12,estado,FALLO
+13:36:23,3.12,alarma,Dato de planta caducado
+13:49:35,795.79,estado,INICIALIZACION
+13:49:35,795.79,alarmas,reconocidas (0x0000)
+13:49:39,799.06,estado,FALLO
+13:49:39,799.06,alarma,Dato de planta caducado
+13:55:15,1135.46,sesion,iniciada
+13:56:24,1203.95,estado,MANTENIMIENTO
+14:01:18,1498.6,acceso,2026-12-06-14:01:18  Maria
+14:01:29,1509.37,estado,INICIALIZACION
+14:01:32,1512.88,estado,REPOSO
+14:01:33,1513.76,alarmas,reconocidas (0x0000)
+14:01:55,1535.33,estado,MARCHA
+14:02:04,1544.17,estado,FALLO
+14:02:04,1544.17,alarma,Dato de planta caducado
+14:02:05,1545.19,alarma,Contactor sin confirmación

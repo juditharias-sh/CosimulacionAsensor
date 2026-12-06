@@ -1,0 +1,8 @@
+{"t": 3.163, "evento": "inicio", "enlace": "CODESYS por OPC UA", "edad_anios": 0.0, "friccion_puerta_N": 15.0, "kt": 0.06, "carga_kg": 150.0, "salud_estimada": null}
+{"t": 4.018, "evento": "estado", "estado": "MANTENIMIENTO", "z": 0.0, "alarmas": 4}
+{"t": 131.284, "evento": "estado", "estado": "INICIALIZACION", "z": 0.0219, "alarmas": 4}
+{"t": 134.656, "evento": "estado", "estado": "REPOSO", "z": 0.0226, "alarmas": 4}
+{"t": 157.276, "evento": "estado", "estado": "PREPARACION_VIAJE", "z": 0.0268, "alarmas": 0}
+{"t": 157.34, "evento": "estado", "estado": "MARCHA", "z": 0.0269, "alarmas": 0}
+{"t": 157.402, "evento": "confirmacion_contactor", "contactor": "K1_subir", "latencia_ms": 61.6}
+{"t": 168.158, "evento": "estado", "estado": "FALLO", "z": 5.4409, "alarmas": 12}

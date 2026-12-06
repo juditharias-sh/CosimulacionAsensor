@@ -1,0 +1,12 @@
+{
+  "fuente": "CODESYS por OPC UA (opc.tcp://localhost:4840)",
+  "duracion_s": 678.8,
+  "eventos": 8,
+  "estados_observados": {
+    "FALLO": 2770,
+    "INICIALIZACION": 14,
+    "REPOSO": 2
+  },
+  "edad_instalacion_anios": 3.0,
+  "solo_lectura": true
+}

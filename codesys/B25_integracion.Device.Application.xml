@@ -28,6 +28,8 @@
         <Node name="iEntradasFS" type="T_INT" access="ReadWrite" />
       </Node>
       <Node name="GVL_HMI">
+        <Node name="aLlamadaBajar" type="T_ARRAY__0__5__OF_BOOL" access="ReadWrite" />
+        <Node name="aLlamadaSubir" type="T_ARRAY__0__5__OF_BOOL" access="ReadWrite" />
         <Node name="aRegistro" type="T_ARRAY__0__9__OF_STRING_48_" access="ReadWrite" />
         <Node name="aSolicitud" type="T_ARRAY__0__5__OF_BOOL" access="ReadWrite" />
         <Node name="dwAlarmas" type="T_DWORD" access="ReadWrite" />
@@ -42,14 +44,31 @@
         <Node name="udiManiobrasKM" type="T_UDINT" access="ReadWrite" />
         <Node name="udiViajes" type="T_UDINT" access="ReadWrite" />
         <Node name="xAvisoMarchaRechazada" type="T_BOOL" access="ReadWrite" />
+        <Node name="xBotonAbrir" type="T_BOOL" access="ReadWrite" />
+        <Node name="xBotonCerrar" type="T_BOOL" access="ReadWrite" />
         <Node name="xFinMantenimiento" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlCadena" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlContactor" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlDatoPlanta" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlFinalesPuerta" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlObstaculo" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlPuertaTiempo" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlSobrerrecorrido" type="T_BOOL" access="ReadWrite" />
         <Node name="xIngresar" type="T_BOOL" access="ReadWrite" />
         <Node name="xIrAdmin" type="T_BOOL" access="ReadWrite" />
+        <Node name="xIrFallas" type="T_BOOL" access="ReadWrite" />
         <Node name="xIrMantenimiento" type="T_BOOL" access="ReadWrite" />
         <Node name="xIrOperacion" type="T_BOOL" access="ReadWrite" />
         <Node name="xIrRegistro" type="T_BOOL" access="ReadWrite" />
         <Node name="xModoMantenimiento" type="T_BOOL" access="ReadWrite" />
         <Node name="xModoPrueba" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilBajando" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilFalla" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilMant" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilPuertas" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilReposo" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilSubiendo" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilViaje" type="T_BOOL" access="ReadWrite" />
         <Node name="xReconocer" type="T_BOOL" access="ReadWrite" />
         <Node name="xSalir" type="T_BOOL" access="ReadWrite" />
         <Node name="xSesionActiva" type="T_BOOL" access="ReadWrite" />

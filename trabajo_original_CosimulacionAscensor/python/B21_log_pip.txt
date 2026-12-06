@@ -1,0 +1,15 @@
+Requirement already satisfied: asyncua in C:\Users\sh110\AppData\Local\Programs\Python\Python314\Lib\site-packages (2.1.0)
+Requirement already satisfied: aiosqlite in C:\Users\sh110\AppData\Local\Programs\Python\Python314\Lib\site-packages (from asyncua) (0.22.1)
+Requirement already satisfied: anyio in C:\Users\sh110\AppData\Local\Programs\Python\Python314\Lib\site-packages (from asyncua) (4.16.0)
+Requirement already satisfied: cryptography>=45.0.0 in C:\Users\sh110\AppData\Local\Programs\Python\Python314\Lib\site-packages (from asyncua) (50.0.2)
+Requirement already satisfied: python-dateutil in C:\Users\sh110\AppData\Roaming\Python\Python314\site-packages (from asyncua) (2.9.0.post0)
+Requirement already satisfied: pytz in C:\Users\sh110\AppData\Local\Programs\Python\Python314\Lib\site-packages (from asyncua) (2026.6)
+Requirement already satisfied: sortedcontainers in C:\Users\sh110\AppData\Local\Programs\Python\Python314\Lib\site-packages (from asyncua) (2.4.0)
+Requirement already satisfied: typing-extensions in C:\Users\sh110\AppData\Roaming\Python\Python314\site-packages (from asyncua) (4.16.0)
+Requirement already satisfied: cffi>=2.0.0 in C:\Users\sh110\AppData\Local\Programs\Python\Python314\Lib\site-packages (from cryptography>=45.0.0->asyncua) (2.1.1)
+Requirement already satisfied: pycparser in C:\Users\sh110\AppData\Local\Programs\Python\Python314\Lib\site-packages (from cffi>=2.0.0->cryptography>=45.0.0->asyncua) (3.12)
+Requirement already satisfied: idna>=2.8 in C:\Users\sh110\AppData\Local\Programs\Python\Python314\Lib\site-packages (from anyio->asyncua) (3.20)
+Requirement already satisfied: six>=1.5 in C:\Users\sh110\AppData\Roaming\Python\Python314\site-packages (from python-dateutil->asyncua) (1.17.0)
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: python.exe -m pip install --upgrade pip

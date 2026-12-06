@@ -1,0 +1,24 @@
+[0001] inicio: {'run_id': 'B21_20261203_180503', 'objetivo': 'Bloque 2.1 - conectividad Python-CODESYS-FluidSIM', 'etiqueta_evidencia': 'salida de cosimulación integrada', 'url': 'opc.tcp://localhost:4840', 'python': '3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]', 'so': 'Windows-11-10.0.26200-SP0', 'asyncua': '2.1.0', 'parametros': {'url': 'opc.tcp://localhost:4840', 'salida': 'results', 'repeticiones': 3, 'timeout_eco': 3.0, 'duracion_perdida': 0.0, 'caducidad': 1.0, 'periodo': 0.1, 'sin_fluidsim': True}}
+[0002] descubrimiento: {'gvl_nodeid': 'ns=4;s=|var|CODESYS Control Win V3.Application.GVL_IO', 'nodos': {'bEntradasFS': 'ns=4;s=|var|CODESYS Control Win V3.Application.GVL_IO.bEntradasFS', 'bSalidasFS': 'ns=4;s=|var|CODESYS Control Win V3.Application.GVL_IO.bSalidasFS', 'diContador': 'ns=4;s=|var|CODESYS Control Win V3.Application.GVL_IO.diContador', 'udiLatido': 'ns=4;s=|var|CODESYS Control Win V3.Application.GVL_IO.udiLatido', 'xCmdPython': 'ns=4;s=|var|CODESYS Control Win V3.Application.GVL_IO.xCmdPython', 'xConfK1': 'ns=4;s=|var|CODESYS Control Win V3.Application.GVL_IO.xConfK1'}, 'faltan': []}
+[0003] lectura_inicial: {'variable': 'bEntradasFS', 'valor': 0, 'tipo': 'Byte', 'calidad': 'Good', 't_fuente': datetime.datetime(2026, 12, 3, 23, 5, 6, 326000, tzinfo=datetime.timezone.utc), 't_servidor': None}
+[0004] lectura_inicial: {'variable': 'bSalidasFS', 'valor': 0, 'tipo': 'Byte', 'calidad': 'Good', 't_fuente': datetime.datetime(2026, 12, 3, 23, 5, 6, 328000, tzinfo=datetime.timezone.utc), 't_servidor': None}
+[0005] lectura_inicial: {'variable': 'diContador', 'valor': 0, 'tipo': 'Int32', 'calidad': 'Good', 't_fuente': datetime.datetime(2026, 12, 3, 23, 5, 6, 329000, tzinfo=datetime.timezone.utc), 't_servidor': None}
+[0006] lectura_inicial: {'variable': 'udiLatido', 'valor': 90781, 'tipo': 'UInt32', 'calidad': 'Good', 't_fuente': datetime.datetime(2026, 12, 3, 23, 5, 6, 331000, tzinfo=datetime.timezone.utc), 't_servidor': None}
+[0007] lectura_inicial: {'variable': 'xCmdPython', 'valor': False, 'tipo': 'Boolean', 'calidad': 'Good', 't_fuente': datetime.datetime(2026, 12, 3, 23, 5, 6, 333000, tzinfo=datetime.timezone.utc), 't_servidor': None}
+[0008] lectura_inicial: {'variable': 'xConfK1', 'valor': False, 'tipo': 'Boolean', 'calidad': 'Good', 't_fuente': datetime.datetime(2026, 12, 3, 23, 5, 6, 335000, tzinfo=datetime.timezone.utc), 't_servidor': None}
+[0009] comando_escrito: {'repeticion': 0, 'xCmdPython': True, 'diContador_antes': 0}
+[0010] eco_resultado: {'repeticion': 0, 'xCmdPython': True, 'confirmado': True, 'latencia_ms': 32.8, 'bSalidasFS': 1, 'bEntradasFS': 0, 'diContador': 0, 'diContador_esperado': 0, 'contador_correcto': True, 'calidad': 'Good', 'modo': 'sin_fluidsim'}
+[0011] comando_escrito: {'repeticion': 0, 'xCmdPython': False, 'diContador_antes': 0}
+[0012] eco_resultado: {'repeticion': 0, 'xCmdPython': False, 'confirmado': True, 'latencia_ms': 15.8, 'bSalidasFS': 0, 'bEntradasFS': 0, 'diContador': 0, 'diContador_esperado': 0, 'contador_correcto': True, 'calidad': 'Good', 'modo': 'sin_fluidsim'}
+[0013] comando_escrito: {'repeticion': 1, 'xCmdPython': True, 'diContador_antes': 0}
+[0014] eco_resultado: {'repeticion': 1, 'xCmdPython': True, 'confirmado': True, 'latencia_ms': 15.9, 'bSalidasFS': 1, 'bEntradasFS': 0, 'diContador': 0, 'diContador_esperado': 0, 'contador_correcto': True, 'calidad': 'Good', 'modo': 'sin_fluidsim'}
+[0015] comando_escrito: {'repeticion': 1, 'xCmdPython': False, 'diContador_antes': 0}
+[0016] eco_resultado: {'repeticion': 1, 'xCmdPython': False, 'confirmado': True, 'latencia_ms': 16.1, 'bSalidasFS': 0, 'bEntradasFS': 0, 'diContador': 0, 'diContador_esperado': 0, 'contador_correcto': True, 'calidad': 'Good', 'modo': 'sin_fluidsim'}
+[0017] comando_escrito: {'repeticion': 2, 'xCmdPython': True, 'diContador_antes': 0}
+[0018] eco_resultado: {'repeticion': 2, 'xCmdPython': True, 'confirmado': True, 'latencia_ms': 16.1, 'bSalidasFS': 1, 'bEntradasFS': 0, 'diContador': 0, 'diContador_esperado': 0, 'contador_correcto': True, 'calidad': 'Good', 'modo': 'sin_fluidsim'}
+[0019] comando_escrito: {'repeticion': 2, 'xCmdPython': False, 'diContador_antes': 0}
+[0020] eco_resultado: {'repeticion': 2, 'xCmdPython': False, 'confirmado': True, 'latencia_ms': 32.9, 'bSalidasFS': 0, 'bEntradasFS': 0, 'diContador': 0, 'diContador_esperado': 0, 'contador_correcto': True, 'calidad': 'Good', 'modo': 'sin_fluidsim'}
+[0021] eco_resumen: {'aprobado': True, 'latencia_ms_max': 32.9, 'latencia_ms_min': 15.8}
+[0022] fin: {}
+
+Registro guardado en: C:\Users\sh110\OneDrive\Documentos\CosimulacionAscensor\python\results\B21_20261203_180503
