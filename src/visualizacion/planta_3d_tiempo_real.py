@@ -14,11 +14,15 @@ Interfaces de operación (HMI):
 
 Dueños de señales (D-03): esta planta escribe GVL_Planta (posición, velocidad, zona, finales de carrera,
 obstáculo, lote) y, como botonera/HMI, GVL_HMI.aSolicitud, xReconocer, xModoMantenimiento, xFinMantenimiento.
-No escribe órdenes, confirmaciones de contactores ni la cadena de seguridad.
+No escribe órdenes, confirmaciones de contactores ni la cadena de seguridad, salvo con --contactos-python
+(D-19): mientras FluidSIM no pueda escribir al PLC por OPC DA ("Sync Write: cannot convert"), esta planta
+emula los contactos auxiliares ideales de K1/K2 (copia los bits 0/1 de GVL_FS.bSalidasFS) y la cadena de
+seguridad (casilla del panel) en GVL_FS.iEntradasFS. FluidSIM sigue mostrando las bobinas (lectura).
 
 Uso:
   py -m src.visualizacion.planta_3d_tiempo_real                 # con CODESYS + FluidSIM (opc.tcp://localhost:4840)
   py -m src.visualizacion.planta_3d_tiempo_real --sin-plc       # demostración sin CODESYS (PLC emulado)
+  py -m src.visualizacion.planta_3d_tiempo_real --contactos-python   # CODESYS real, contactos emulados (D-19)
   Opciones: --edad AÑOS (degradación de puertas), --carga KG, --camara, --viajes 3,0,5 (prueba automática).
 Salida: results/B27_planta3d_<marca>/{eventos.jsonl, traza.csv, manifiesto.json}
 """
@@ -96,6 +100,19 @@ class EnlaceOPCUA:
                                     [ua.DataValue(ua.Variant(v, self.tipos[k])) for k, v in valores.items()])
 
     async def llamar(self, piso, actual):
+        """Llamada de piso: escribe solo el elemento aSolicitud[piso] (IndexRange).
+
+        El servidor OPC UA del runtime 3.5.9 rechaza la escritura del arreglo completo (BadEncodingError,
+        prueba B28 del 2026-12-06); si tampoco acepta IndexRange, se intenta el arreglo completo.
+        """
+        ua = self.ua
+        nodo = self.nodos["GVL_HMI.aSolicitud"]
+        try:
+            await nodo.write_attribute(ua.AttributeIds.Value,
+                                       ua.DataValue(ua.Variant([True], ua.VariantType.Boolean)), str(piso))
+            return
+        except Exception as e:
+            self.error_llamada = f"IndexRange: {type(e).__name__}"
         sol = list(actual)
         sol[piso] = True
         await self.escribir({"GVL_HMI.aSolicitud": sol})
@@ -157,7 +174,7 @@ class EnlaceEmulado:
 
 
 # ------------------------------------------------------------------ panel de pasillo (Tk, hilo propio)
-def panel(comandos: queue.Queue, estado: dict, n_pisos: int, emulado: bool):
+def panel(comandos: queue.Queue, estado: dict, n_pisos: int, emulado: bool, con_cadena: bool = False):
     import tkinter as tk
     from tkinter import ttk
     raiz = tk.Tk()
@@ -186,7 +203,7 @@ def panel(comandos: queue.Queue, estado: dict, n_pisos: int, emulado: bool):
     ttk.Label(f, text="Cámara").grid(row=5, column=1, sticky="w")
     cam = tk.StringVar(value=estado.get("camara", "seguimiento"))
     ttk.OptionMenu(f, cam, cam.get(), *CAMARAS, command=lambda v: comandos.put(("camara", v))).grid(row=5, column=2, sticky="w")
-    if emulado:
+    if emulado or con_cadena:
         cad = tk.BooleanVar(value=True)
         ttk.Checkbutton(f, text="Cadena de seguridad cerrada", variable=cad,
                         command=lambda: comandos.put(("cadena", cad.get()))).grid(row=6, column=1, columnspan=2, sticky="w")
@@ -246,7 +263,8 @@ async def ejecutar(a):
 
     comandos, estado_panel = queue.Queue(), {"camara": a.camara}
     if not a.sin_panel:
-        threading.Thread(target=panel, args=(comandos, estado_panel, n_pisos, a.sin_plc), daemon=True).start()
+        threading.Thread(target=panel, args=(comandos, estado_panel, n_pisos, a.sin_plc, a.contactos_python),
+                         daemon=True).start()
     visor = mujoco.viewer.launch_passive(mundo.m, mundo.d, show_left_ui=False, show_right_ui=False)
     id_cam = lambda n: mujoco.mj_name2id(mundo.m, mujoco.mjtObj.mjOBJ_CAMERA, n)
     with visor.lock():
@@ -260,6 +278,7 @@ async def ejecutar(a):
     pendientes = [int(x) for x in a.viajes.split(",")] if a.viajes else []
     solicitado, llegadas, latencias, t_orden = None, [], [], {}
     obstaculo, lote, n, recon_fin, n_recon = False, 0, 0, None, 0
+    cadena_py, entradas_ant = True, None   # D-19: contactos auxiliares y cadena emulados en Python
     estado_ant, orden_ant, conf_ant, freno_ant = None, (False, False), (False, False), None
     t_lim = time.monotonic() + a.tiempo_max if a.tiempo_max else None
     o = await enlace.leer(DT_IO)
@@ -272,7 +291,10 @@ async def ejecutar(a):
                 if cmd[0] == "salir":
                     t_lim = 0
                 elif cmd[0] == "llamar":
-                    await enlace.llamar(cmd[1], o["GVL_HMI.aSolicitud"]); log("llamada_panel", piso=cmd[1])
+                    try:
+                        await enlace.llamar(cmd[1], o["GVL_HMI.aSolicitud"]); log("llamada_panel", piso=cmd[1])
+                    except Exception as e:
+                        log("llamada_rechazada", piso=cmd[1], error=type(e).__name__)
                 elif cmd[0] == "obstaculo":
                     obstaculo = cmd[1]; log("obstaculo", presente=obstaculo)
                 elif cmd[0] == "reconocer":
@@ -291,12 +313,21 @@ async def ejecutar(a):
                         visor.cam.fixedcamid = id_cam(cmd[1])
                 elif cmd[0] == "cadena" and a.sin_plc:
                     enlace.cadena = cmd[1]; log("cadena_seguridad", cerrada=cmd[1])
+                elif cmd[0] == "cadena" and a.contactos_python:
+                    cadena_py = cmd[1]; log("cadena_seguridad", cerrada=cmd[1], origen="panel (D-19)")
             if recon_fin is not None and n >= recon_fin:
                 await enlace.bit("xReconocer", False)
                 await enlace.bit("xFinMantenimiento", False)
                 recon_fin = None
             # --- PLC → planta
             o = await enlace.leer(DT_IO)
+            if a.contactos_python and not a.sin_plc:
+                # contactos auxiliares ideales: siguen a las bobinas que manda el PLC (un ciclo de retardo)
+                bob = int(o["GVL_FS.bSalidasFS"])
+                entradas = (bob & 1) | (bob & 2) | (int(cadena_py) << 2)
+                if entradas != entradas_ant:
+                    await enlace.escribir({"GVL_FS.iEntradasFS": entradas})
+                    entradas_ant = entradas
             est = int(o["GVL_Ordenes.iEstado"])
             sub = bool(o["GVL_Ordenes.xOrdenSubir"] and o["GVL_Planta.xConfKMSubir"])
             baj = bool(o["GVL_Ordenes.xOrdenBajar"] and o["GVL_Planta.xConfKMBajar"])
@@ -349,8 +380,12 @@ async def ejecutar(a):
                 estado_ant = est
             if est == 1 and solicitado is None and pendientes:
                 solicitado = pendientes.pop(0)
-                await enlace.llamar(solicitado, [False] * n_pisos)
-                log("llamada_secuencia", piso=solicitado)
+                try:
+                    await enlace.llamar(solicitado, [False] * n_pisos)
+                    log("llamada_secuencia", piso=solicitado, via=getattr(enlace, "error_llamada", None) or "IndexRange")
+                except Exception as e:
+                    log("llamada_rechazada", piso=solicitado, error=type(e).__name__)
+                    break
             elif est == 1 and solicitado is None and a.viajes and not pendientes:
                 log("fin_secuencia")
                 break
@@ -403,7 +438,9 @@ async def ejecutar(a):
     manif = {"run_id": carpeta.name, "etiqueta_evidencia": "salida de cosimulación integrada (planta 3D MuJoCo)",
              "argumentos": vars(a), "dt_io_s": DT_IO, "dt_fisica_s": DT_FIS, "python": sys.version,
              "mujoco": mujoco.__version__, "so": platform.platform(), "puerta": {"friccion_N": fric, "kt": kt},
-             "salud_estimada": salud, "resumen": resumen}
+             "salud_estimada": salud, "resumen": resumen,
+             "contactos": ("emulados en Python a partir de bSalidasFS (D-19); FluidSIM solo lectura"
+                           if a.contactos_python else "FluidSIM por OPC DA")}
     (carpeta / "manifiesto.json").write_text(json.dumps(manif, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
     fev.close()
     print(f"\nRegistro guardado en: {carpeta.resolve()}")
@@ -420,6 +457,8 @@ def main():
     ap.add_argument("--viajes", default="", help="secuencia automática de llamadas, p. ej. 3,0,5,2 (prueba)")
     ap.add_argument("--tiempo-max", type=float, default=0.0, help="s; 0 = hasta cerrar la ventana")
     ap.add_argument("--sin-panel", action="store_true")
+    ap.add_argument("--contactos-python", action="store_true",
+                    help="emula contactos auxiliares K1/K2 y cadena en GVL_FS.iEntradasFS (D-19)")
     ap.add_argument("--salida", default="results")
     asyncio.run(ejecutar(ap.parse_args()))
 

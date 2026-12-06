@@ -1,0 +1,45 @@
+    3.27s  inicio: {'enlace': 'CODESYS por OPC UA', 'edad_anios': 0.0, 'friccion_puerta_N': 15.0, 'kt': 0.06, 'carga_kg': 150.0, 'salud_estimada': None}
+    4.16s  estado: {'estado': 'FALLO', 'z': 0.0, 'alarmas': 4}
+    5.42s  reconocer_arranque: {'alarmas': 4}
+    5.48s  estado: {'estado': 'INICIALIZACION', 'z': 0.0003, 'alarmas': 0}
+    8.79s  estado: {'estado': 'REPOSO', 'z': 0.0009, 'alarmas': 0}
+    8.79s  llamada_secuencia: {'piso': 3, 'via': 'IndexRange'}
+    8.85s  estado: {'estado': 'MARCHA', 'z': 0.0009, 'alarmas': 0}
+    8.92s  confirmacion_contactor: {'contactor': 'K1_subir', 'latencia_ms': 63.0}
+   21.11s  estado: {'estado': 'LLEGADA', 'z': 8.0923, 'alarmas': 0}
+   21.17s  estado: {'estado': 'APERTURA', 'z': 8.0924, 'alarmas': 0}
+   23.84s  estado: {'estado': 'PUERTA_ABIERTA', 'z': 8.0929, 'alarmas': 0}
+   23.84s  llegada: {'piso': 3, 'error_nivel_mm': -7.13}
+   27.89s  estado: {'estado': 'CIERRE', 'z': 8.0936, 'alarmas': 0}
+   31.20s  estado: {'estado': 'REPOSO', 'z': 8.0943, 'alarmas': 0}
+   31.20s  llamada_secuencia: {'piso': 0, 'via': 'IndexRange'}
+   31.26s  estado: {'estado': 'MARCHA', 'z': 8.0943, 'alarmas': 0}
+   31.33s  confirmacion_contactor: {'contactor': 'K2_bajar', 'latencia_ms': 62.4}
+   43.47s  estado: {'estado': 'LLEGADA', 'z': 0.0076, 'alarmas': 0}
+   43.54s  estado: {'estado': 'APERTURA', 'z': 0.0076, 'alarmas': 0}
+   46.21s  estado: {'estado': 'PUERTA_ABIERTA', 'z': 0.0081, 'alarmas': 0}
+   46.21s  llegada: {'piso': 0, 'error_nivel_mm': 8.12}
+   50.26s  estado: {'estado': 'CIERRE', 'z': 0.0089, 'alarmas': 0}
+   53.56s  estado: {'estado': 'REPOSO', 'z': 0.0095, 'alarmas': 0}
+   53.56s  llamada_secuencia: {'piso': 5, 'via': 'IndexRange'}
+   53.63s  estado: {'estado': 'MARCHA', 'z': 0.0095, 'alarmas': 0}
+   53.69s  confirmacion_contactor: {'contactor': 'K1_subir', 'latencia_ms': 61.8}
+   72.64s  estado: {'estado': 'LLEGADA', 'z': 13.4928, 'alarmas': 0}
+   72.70s  estado: {'estado': 'APERTURA', 'z': 13.4928, 'alarmas': 0}
+   75.38s  estado: {'estado': 'PUERTA_ABIERTA', 'z': 13.4933, 'alarmas': 0}
+   75.38s  llegada: {'piso': 5, 'error_nivel_mm': -6.67}
+   79.42s  estado: {'estado': 'CIERRE', 'z': 13.4941, 'alarmas': 0}
+   82.72s  estado: {'estado': 'REPOSO', 'z': 13.4947, 'alarmas': 0}
+   82.73s  llamada_secuencia: {'piso': 2, 'via': 'IndexRange'}
+   82.79s  estado: {'estado': 'MARCHA', 'z': 13.4947, 'alarmas': 0}
+   82.85s  confirmacion_contactor: {'contactor': 'K2_bajar', 'latencia_ms': 62.6}
+   94.99s  estado: {'estado': 'LLEGADA', 'z': 5.4077, 'alarmas': 0}
+   95.05s  estado: {'estado': 'APERTURA', 'z': 5.4076, 'alarmas': 0}
+   97.73s  estado: {'estado': 'PUERTA_ABIERTA', 'z': 5.4082, 'alarmas': 0}
+   97.73s  llegada: {'piso': 2, 'error_nivel_mm': 8.15}
+  101.72s  estado: {'estado': 'CIERRE', 'z': 5.4089, 'alarmas': 0}
+  105.08s  estado: {'estado': 'REPOSO', 'z': 5.4095, 'alarmas': 0}
+  105.08s  fin_secuencia: {}
+  105.09s  resumen: {'enlace': 'CODESYS por OPC UA', 'viajes_pedidos': '3,0,5,2', 'llegadas': [{'piso': 3, 'error_nivel_mm': -7.13, 't_s': 23.84}, {'piso': 0, 'error_nivel_mm': 8.12, 't_s': 46.2}, {'piso': 5, 'error_nivel_mm': -6.67, 't_s': 75.37}, {'piso': 2, 'error_nivel_mm': 8.15, 't_s': 97.73}], 'viajes_completos': 4, 'error_nivel_mm_max': 8.15, 'latencia_contactor_ms': {'n': 4, 'min': 61.8, 'max': 63.0}, 'violacion_invariante': False, 'alarmas_final': 0, 'aprobado': True}
+
+Registro guardado en: C:\Users\sh110\OneDrive\Documentos\TESIS\results\B27_planta3d_20261206_132257

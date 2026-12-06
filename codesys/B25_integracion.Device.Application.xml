@@ -8,35 +8,51 @@
   <TypeList>
     <TypeSimple name="T_BOOL" size="1" swapsize="0" typeclass="Bool" iecname="BOOL" />
     <TypeSimple name="T_BYTE" size="1" swapsize="1" typeclass="Byte" iecname="BYTE" />
-    <TypeSimple name="T_DINT" size="4" swapsize="4" typeclass="DInt" iecname="DINT" />
     <TypeSimple name="T_DWORD" size="4" swapsize="4" typeclass="DWord" iecname="DWORD" />
     <TypeSimple name="T_INT" size="2" swapsize="2" typeclass="Int" iecname="INT" />
     <TypeSimple name="T_REAL" size="4" swapsize="4" typeclass="Real" iecname="REAL" />
+    <TypeSimple name="T_STRING_20_" size="21" swapsize="0" typeclass="String" iecname="STRING(20)" />
+    <TypeSimple name="T_STRING_48_" size="49" swapsize="0" typeclass="String" iecname="STRING(48)" />
     <TypeSimple name="T_UDINT" size="4" swapsize="4" typeclass="UDInt" iecname="UDINT" />
     <TypeArray name="T_ARRAY__0__5__OF_BOOL" size="6" nativesize="6" typeclass="Array" iecname="ARRAY [0..5] OF BOOL" basetype="T_BOOL">
       <ArrayDim minrange="0" maxrange="5" />
+    </TypeArray>
+    <TypeArray name="T_ARRAY__0__9__OF_STRING_48_" size="490" nativesize="490" typeclass="Array" iecname="ARRAY [0..9] OF STRING(48)" basetype="T_STRING_48_">
+      <ArrayDim minrange="0" maxrange="9" />
     </TypeArray>
   </TypeList>
   <NodeList>
     <Node name="Application">
       <Node name="GVL_FS">
         <Node name="bSalidasFS" type="T_BYTE" access="ReadWrite" />
-        <Node name="iEntradasFS" type="T_DINT" access="ReadWrite" />
+        <Node name="iEntradasFS" type="T_INT" access="ReadWrite" />
       </Node>
       <Node name="GVL_HMI">
+        <Node name="aRegistro" type="T_ARRAY__0__9__OF_STRING_48_" access="ReadWrite" />
         <Node name="aSolicitud" type="T_ARRAY__0__5__OF_BOOL" access="ReadWrite" />
         <Node name="dwAlarmas" type="T_DWORD" access="ReadWrite" />
         <Node name="dwAlarmasActivas" type="T_DWORD" access="ReadWrite" />
+        <Node name="iIrA" type="T_INT" access="ReadWrite" />
         <Node name="iPisoActual" type="T_INT" access="ReadWrite" />
         <Node name="iReintentosPuerta" type="T_INT" access="ReadWrite" />
+        <Node name="sUsuario" type="T_STRING_20_" access="ReadWrite" />
+        <Node name="sUsuarioActivo" type="T_STRING_20_" access="ReadWrite" />
         <Node name="udiCiclosPuerta" type="T_UDINT" access="ReadWrite" />
+        <Node name="udiIngresos" type="T_UDINT" access="ReadWrite" />
         <Node name="udiManiobrasKM" type="T_UDINT" access="ReadWrite" />
         <Node name="udiViajes" type="T_UDINT" access="ReadWrite" />
         <Node name="xAvisoMarchaRechazada" type="T_BOOL" access="ReadWrite" />
         <Node name="xFinMantenimiento" type="T_BOOL" access="ReadWrite" />
+        <Node name="xIngresar" type="T_BOOL" access="ReadWrite" />
+        <Node name="xIrAdmin" type="T_BOOL" access="ReadWrite" />
+        <Node name="xIrMantenimiento" type="T_BOOL" access="ReadWrite" />
+        <Node name="xIrOperacion" type="T_BOOL" access="ReadWrite" />
+        <Node name="xIrRegistro" type="T_BOOL" access="ReadWrite" />
         <Node name="xModoMantenimiento" type="T_BOOL" access="ReadWrite" />
         <Node name="xModoPrueba" type="T_BOOL" access="ReadWrite" />
         <Node name="xReconocer" type="T_BOOL" access="ReadWrite" />
+        <Node name="xSalir" type="T_BOOL" access="ReadWrite" />
+        <Node name="xSesionActiva" type="T_BOOL" access="ReadWrite" />
         <Node name="xViolacionInvariante" type="T_BOOL" access="ReadWrite" />
       </Node>
       <Node name="GVL_Ordenes">
