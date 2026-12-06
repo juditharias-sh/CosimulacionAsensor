@@ -53,3 +53,22 @@ python -m src.visualizacion.simulacion_3d --anios 10            # ventana intera
 python -m src.visualizacion.simulacion_3d --anios 1 --video results/B26_simulacion_3d/prueba.mp4
 ```
 En Windows: `src/visualizacion/instalar_y_probar_B26.bat`, `ver_simulacion_3d.bat`, `grabar_video_B26.bat`. Ver D-17.
+
+### B27/B28 — cosimulación en tiempo real con CODESYS, FluidSIM y HMI dual
+| Qué | Cómo (Windows, doble clic) |
+|---|---|
+| Planta 3D + panel de pasillo + HMI administrativa con el PLC real | `src/visualizacion/planta3d_con_codesys.bat` |
+| Prueba automática de las tres aplicaciones (viajes 3,0,5,2) | `src/visualizacion/prueba_B28_tres_apps.bat` → `docs/pruebas/B28_tres_apps.md` |
+| Planta 3D sin CODESYS (PLC emulado) | `src/visualizacion/planta3d_demo_sin_plc.bat` |
+| HMI administrativa (PC, solo lectura) | `src/hmi_admin/hmi_admin.bat` · demostración sin PLC: `hmi_admin_demo.bat` |
+| HMI del celular (WebVisu) | `http://<IP del PC>:8080/webvisu.htm` — IP con `src/visualizacion/mostrar_direccion_hmi.bat` |
+| FluidSIM (visualización de bobinas) | `fluidsim/B25_circuito_traccion_lectura.ct` en OPC mode (D-19) |
+
+Orden de arranque: Start PLC → FluidSIM con el circuito y Play → lanzador. El runtime demo se detiene a las ≈ 2 h (Stop/Start PLC). Decisiones D-18 a D-21.
+
+### OE4 — Monte Carlo pareado de políticas (B29)
+```
+python -m src.politicas.montecarlo --sensibilidad   # ≈ 45 s, results/B29_montecarlo_<marca>/
+python -m pytest -q tests                           # 41 pruebas
+```
+Resultados y lectura: `results/B29_montecarlo_20261206_141727/LEEME.md` (D-22).
