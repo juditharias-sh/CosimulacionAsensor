@@ -50,7 +50,8 @@ GVLS = {
                    "xPuertaCerradaFC", "xObstaculo", "xConfKMSubir", "xConfKMBajar", "xCadenaSeguridad"],
     "GVL_Ordenes": ["xOrdenSubir", "xOrdenBajar", "xOrdenAbrir", "xOrdenCerrar", "iPisoDestino", "iEstado"],
     "GVL_HMI": ["aSolicitud", "dwAlarmas", "iPisoActual", "udiViajes", "udiCiclosPuerta", "udiManiobrasKM",
-                "xViolacionInvariante", "xReconocer", "xModoMantenimiento", "xFinMantenimiento"],
+                "xViolacionInvariante", "xReconocer", "xModoMantenimiento", "xFinMantenimiento",
+                "aLlamadaSubir", "aLlamadaBajar", "xBotonAbrir", "xBotonCerrar"],
     "GVL_FS": ["bSalidasFS", "iEntradasFS"],
 }
 SALIDAS_PLANTA = ["GVL_Planta.udiIdLote", "GVL_Planta.rPosCabina", "GVL_Planta.rVelCabina",
@@ -120,6 +121,16 @@ class EnlaceOPCUA:
     async def bit(self, nombre, valor):
         await self.escribir({f"GVL_HMI.{nombre}": bool(valor)})
 
+    async def pasillo(self, piso, sube):
+        """Llamada de pasillo con sentido (D-21): el PLC la convierte en solicitud y apaga el piloto al atenderla."""
+        ua = self.ua
+        nodo = self.nodos["GVL_HMI.aLlamadaSubir" if sube else "GVL_HMI.aLlamadaBajar"]
+        await nodo.write_attribute(ua.AttributeIds.Value,
+                                   ua.DataValue(ua.Variant([True], ua.VariantType.Boolean)), str(piso))
+
+    async def puerta(self, abrir):
+        await self.bit("xBotonAbrir" if abrir else "xBotonCerrar", True)   # pulso: el PLC lo repone
+
     async def cerrar(self):
         await self.cli.disconnect()
 
@@ -133,6 +144,7 @@ class EnlaceEmulado:
         self.cadena = True
         self.sens = None
         self.bits = {"xReconocer": False, "xModoMantenimiento": False, "xFinMantenimiento": False}
+        self.pas_sub, self.pas_baj = [False] * self.plc.n, [False] * self.plc.n
 
     async def abrir(self):
         pass
@@ -151,6 +163,12 @@ class EnlaceEmulado:
                   "GVL_Planta.xCadenaSeguridad": self.cadena, "GVL_HMI.udiManiobrasKM": 2 * self.plc.viajes,
                   "GVL_HMI.xViolacionInvariante": False, "GVL_FS.bSalidasFS": int(sub) | int(baj) << 1,
                   "GVL_FS.iEntradasFS": int(sub) | int(baj) << 1 | int(self.cadena) << 2, **{f"GVL_HMI.{k}": v for k, v in self.bits.items()}})
+        sol = o["GVL_HMI.aSolicitud"]
+        for k in range(self.plc.n):
+            if not sol[k]:
+                self.pas_sub[k] = self.pas_baj[k] = False
+        o.update({"GVL_HMI.aLlamadaSubir": list(self.pas_sub), "GVL_HMI.aLlamadaBajar": list(self.pas_baj),
+                  "GVL_HMI.xBotonAbrir": False, "GVL_HMI.xBotonCerrar": False})
         return o
 
     async def escribir(self, valores):
@@ -158,6 +176,13 @@ class EnlaceEmulado:
 
     async def llamar(self, piso, actual):
         self.plc.solicitud[piso] = True
+
+    async def pasillo(self, piso, sube):
+        (self.pas_sub if sube else self.pas_baj)[piso] = True
+        self.plc.solicitud[piso] = True
+
+    async def puerta(self, abrir):
+        pass   # el coordinador emulado no modela los botones de puerta (solo con CODESYS)
 
     async def bit(self, nombre, valor):
         self.bits[nombre] = bool(valor)
@@ -183,12 +208,29 @@ def panel(comandos: queue.Queue, estado: dict, n_pisos: int, emulado: bool, con_
     raiz.geometry("+20+40")
     f = ttk.Frame(raiz, padding=8)
     f.grid()
-    ttk.Label(f, text="Llamadas de piso", font=("Segoe UI", 10, "bold")).grid(row=0, column=0, columnspan=3, sticky="w")
-    botones = []
+    # botonera: cabina (Piso k) + pasillo con sentido (▲ / ▼) por piso
+    bot = ttk.Frame(f)
+    bot.grid(row=0, column=0, rowspan=12, sticky="nw", padx=(0, 10))
+    ttk.Label(bot, text="Cabina", font=("Segoe UI", 9, "bold")).grid(row=0, column=0)
+    ttk.Label(bot, text="Pasillo", font=("Segoe UI", 9, "bold")).grid(row=0, column=1, columnspan=2)
+    botones, pas = [], []
     for k in reversed(range(n_pisos)):
-        b = tk.Button(f, text=f"Piso {k}", width=10, command=lambda k=k: comandos.put(("llamar", k)))
-        b.grid(row=1 + (n_pisos - 1 - k), column=0, pady=1, sticky="w")
+        r = 1 + (n_pisos - 1 - k)
+        b = tk.Button(bot, text=f"Piso {k}", width=8, command=lambda k=k: comandos.put(("llamar", k)))
+        b.grid(row=r, column=0, pady=1, sticky="w")
         botones.append((k, b))
+        for col, sube, txt in ((1, True, "▲"), (2, False, "▼")):
+            if (sube and k == n_pisos - 1) or (not sube and k == 0):
+                continue
+            bp = tk.Button(bot, text=txt, width=3, command=lambda k=k, s=sube: comandos.put(("pasillo", k, s)))
+            bp.grid(row=r, column=col, padx=1, pady=1)
+            pas.append((k, sube, bp))
+    puertas = ttk.Frame(bot)
+    puertas.grid(row=n_pisos + 1, column=0, columnspan=3, pady=(6, 0), sticky="w")
+    tk.Button(puertas, text="◀▶ Abrir", width=9, command=lambda: comandos.put(("puerta", True))).grid(row=0, column=0)
+    tk.Button(puertas, text="▶◀ Cerrar", width=9, command=lambda: comandos.put(("puerta", False))).grid(row=0, column=1, padx=2)
+    sentido = tk.Label(bot, text="■ DETENIDO", font=("Segoe UI", 12, "bold"), fg="#6b7280")
+    sentido.grid(row=n_pisos + 2, column=0, columnspan=3, pady=(6, 0), sticky="w")
     obst = tk.BooleanVar(value=False)
     ttk.Checkbutton(f, text="Obstáculo en la puerta", variable=obst,
                     command=lambda: comandos.put(("obstaculo", obst.get()))).grid(row=1, column=1, columnspan=2, sticky="w")
@@ -217,6 +259,13 @@ def panel(comandos: queue.Queue, estado: dict, n_pisos: int, emulado: bool, con_
         sol = estado.get("solicitud", [False] * n_pisos)
         for k, b in botones:
             b.configure(bg="#f5a524" if k < len(sol) and sol[k] else "#e6e6e6")
+        ls, lb = estado.get("pas_sub", []), estado.get("pas_baj", [])
+        for k, sube, b in pas:
+            on = (ls if sube else lb)[k] if k < len(ls if sube else lb) else False
+            b.configure(bg="#f5a524" if on else "#e6e6e6")
+        sen = estado.get("sentido", 0)
+        sentido.configure(text={1: "▲ SUBIENDO", -1: "▼ BAJANDO"}.get(sen, "■ DETENIDO"),
+                          fg={1: "#2563eb", -1: "#2563eb"}.get(sen, "#6b7280"))
         info.configure(text=estado.get("texto", ""))
         raiz.after(150, refrescar)
 
@@ -295,6 +344,16 @@ async def ejecutar(a):
                         await enlace.llamar(cmd[1], o["GVL_HMI.aSolicitud"]); log("llamada_panel", piso=cmd[1])
                     except Exception as e:
                         log("llamada_rechazada", piso=cmd[1], error=type(e).__name__)
+                elif cmd[0] == "pasillo":
+                    try:
+                        await enlace.pasillo(cmd[1], cmd[2]); log("llamada_pasillo", piso=cmd[1], sentido="sube" if cmd[2] else "baja")
+                    except Exception as e:
+                        log("llamada_rechazada", piso=cmd[1], error=type(e).__name__)
+                elif cmd[0] == "puerta":
+                    try:
+                        await enlace.puerta(cmd[1]); log("boton_puerta", accion="abrir" if cmd[1] else "cerrar")
+                    except Exception as e:
+                        log("boton_rechazado", error=type(e).__name__)
                 elif cmd[0] == "obstaculo":
                     obstaculo = cmd[1]; log("obstaculo", presente=obstaculo)
                 elif cmd[0] == "reconocer":
@@ -409,7 +468,10 @@ async def ejecutar(a):
                    f"Latencia KM: {(f'{latencias[-1]:.0f} ms' if latencias else '—')}\n")
             txt += (f"Puerta: fricción {fric:.1f} N, kt {kt:.3f} N·m/A (edad {a.edad:.1f} años)\n"
                     "Datos simulados, parámetros de escenario")
-            estado_panel.update({"texto": txt, "solicitud": list(o["GVL_HMI.aSolicitud"])})
+            estado_panel.update({"texto": txt, "solicitud": list(o["GVL_HMI.aSolicitud"]),
+                                 "pas_sub": list(o.get("GVL_HMI.aLlamadaSubir", [])),
+                                 "pas_baj": list(o.get("GVL_HMI.aLlamadaBajar", [])),
+                                 "sentido": 1 if orden[0] else -1 if orden[1] else 0})
             try:
                 visor.set_texts((mujoco.mjtFontScale.mjFONTSCALE_150, mujoco.mjtGridPos.mjGRID_TOPLEFT,
                                  f"{ESTADOS[est] if 0 <= est < 10 else est}\nPiso {round(mundo.z / h)}",

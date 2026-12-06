@@ -341,7 +341,9 @@ class HMIAdmin:
         t = time.monotonic()
         self.hist.append((t, z, int(est or 0)))
         self.dibujar_tendencia(t, h)
-        self.dibujar_hueco(z, h, g("GVL_HMI.aSolicitud") or [], g("GVL_Ordenes.iPisoDestino"))
+        self.dibujar_hueco(z, h, g("GVL_HMI.aSolicitud") or [], g("GVL_Ordenes.iPisoDestino"),
+                           g("GVL_HMI.aLlamadaSubir") or [], g("GVL_HMI.aLlamadaBajar") or [],
+                           1 if g("GVL_Ordenes.xOrdenSubir") else -1 if g("GVL_Ordenes.xOrdenBajar") else 0)
         try:
             edad = float(self.edad.get())
         except Exception:
@@ -377,7 +379,7 @@ class HMIAdmin:
             cv.create_line(xa, ya, xb, yb, fill=M.COLOR_ESTADO.get(ea, INFO), width=3)
         cv.create_text(x1, y0, text="color = estado del PLC", fill=SUB, font=(FUENTE, 8), anchor="ne")
 
-    def dibujar_hueco(self, z, h, sol, destino):
+    def dibujar_hueco(self, z, h, sol, destino, sub=(), baj=(), sentido=0):
         cv = self.cv_h
         cv.delete("all")
         w, alto = max(cv.winfo_width(), 200), max(cv.winfo_height(), 200)
@@ -390,12 +392,17 @@ class HMIAdmin:
             llamada = k < len(sol) and sol[k]
             cv.create_text(xs - 16, yc, text=f"P{k}", fill=TXT, font=(FUENTE, 10, "bold"), anchor="e")
             cv.create_oval(xs + 76, yc - 8, xs + 92, yc + 8, fill=AVISO if llamada else APAG, outline="")
+            if k < len(sub) and sub[k]:
+                cv.create_text(xs + 104, yc - 1, text="▲", fill=AVISO, font=(FUENTE, 11, "bold"), anchor="w")
+            if k < len(baj) and baj[k]:
+                cv.create_text(xs + 120, yc - 1, text="▼", fill=AVISO, font=(FUENTE, 11, "bold"), anchor="w")
             if destino is not None and k == int(destino):
-                cv.create_text(xs + 100, yc, text="destino", fill=SUB, font=(FUENTE, 8), anchor="w")
+                cv.create_text(xs + 138, yc, text="destino", fill=SUB, font=(FUENTE, 8), anchor="w")
         yc = y1 - paso * (z / h + 0.5)
         cv.create_rectangle(xs + 6, yc - paso * 0.38, xs + 54, yc + paso * 0.38, fill=INFO, outline="")
-        cv.create_text(xs + 30, yc, text="cabina", fill="white", font=(FUENTE, 8, "bold"))
-        cv.create_text(xs + 84, y0 - 2, text="llamada", fill=SUB, font=(FUENTE, 8), anchor="s")
+        cv.create_text(xs + 30, yc, text={1: "▲ cabina", -1: "▼ cabina"}.get(sentido, "cabina"), fill="white",
+                       font=(FUENTE, 8, "bold"))
+        cv.create_text(xs + 84, y0 - 2, text="llamada  ▲▼ pasillo", fill=SUB, font=(FUENTE, 8), anchor="sw")
 
     def dibujar_vida(self, filas):
         cv = self.cv_v

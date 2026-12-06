@@ -1,0 +1,67 @@
+# OE4 · Parámetros de las políticas de mantenimiento y de costos (guía §8).
+# TODOS los valores son "supuesto de escenario" (unidades monetarias genéricas, u.m.) hasta vincularlos a
+# cotizaciones reales. Se someten a sensibilidad (src/politicas/montecarlo.py --sensibilidad).
+version: "0.1-supuestos-2026-12-06"
+
+simulacion:
+  replicas: 400          # réplicas pareadas (números aleatorios comunes entre políticas)
+  horizontes_anios: [5, 10]
+  calentamiento_anios: 5 # edad de la instalación al empezar (desgaste previo con mantenimiento correctivo)
+  semilla: 20261206
+
+costos:
+  # repuesto (u.m.) y horas de reparación por mecanismo
+  repuesto:
+    T01_engranajes: 3000
+    T02_aceite: 150
+    T03_rodamientos: 600
+    T04_devanado: 2500
+    T05_contactores: 200
+    P01_motor_puerta: 900
+    P02_correa: 120
+    P03_rodillos: 250
+    P04_contacto_enclavamiento: 180
+  horas_reparacion:
+    T01_engranajes: 16
+    T02_aceite: 2
+    T03_rodamientos: 8
+    T04_devanado: 16
+    T05_contactores: 2
+    P01_motor_puerta: 4
+    P02_correa: 2
+    P03_rodillos: 3
+    P04_contacto_enclavamiento: 2
+  mano_obra_hora: 40           # u.m./h técnico, intervención programada
+  recargo_correctivo: 1.5      # factor sobre mano de obra en una falla (urgencia, fuera de horario)
+  diagnostico_dias: 1.0        # tiempo hasta diagnosticar una falla no anunciada
+  compra_urgente_dias: 15      # plazo de una compra urgente cuando no hay repuesto
+  recargo_compra_urgente: 1.5  # factor sobre el precio del repuesto
+  plazo_repuesto_dias: 90      # plazo normal (parametros_caso.yaml logistica.plazo_repuesto)
+  costo_parada_dia: 120        # u.m./día de ascensor fuera de servicio (molestia, residentes con movilidad reducida)
+  tenencia_anual: 0.20         # costo anual de mantener un repuesto en bodega, fracción de su precio
+  monitoreo_anual: 400         # u.m./año de sensores externos + análisis (solo políticas que miden)
+
+politicas:
+  preventiva:                  # sustitución por calendario de exposición (tablas)
+    fraccion_vida: 0.70        # sustituye al 70 % de la vida media
+  condicion:                   # basada en condición: umbrales sobre el daño estimado
+    umbral_pedido: 0.60
+    umbral_sustitucion: 0.85
+  predictiva:                  # RUL p10 desde el daño estimado (D-14 modelo 4) + inventario
+    margen_pedido_dias: 30     # pide cuando p10 <= plazo + margen
+    umbral_sustitucion_dias: 30
+  # contraste (guía §9.8): la misma regla predictiva alimentada con un predictor sin información útil
+  # (daño = edad / vida media, sin sensores)
+
+# Error del daño estimado con señales externas (B24, modelo "estado", MAE en unidades de daño).
+# Ruido gaussiano equivalente: sigma = MAE * 1.2533.
+error_danio_mae:
+  T01_engranajes: 0.108
+  T02_aceite: 0.056
+  T03_rodamientos: 0.061
+  T04_devanado: 0.101
+  T05_contactores: 0.038
+  P01_motor_puerta: 0.135
+  P02_correa: 0.040
+  P03_rodillos: 0.064
+  P04_contacto_enclavamiento: 0.063

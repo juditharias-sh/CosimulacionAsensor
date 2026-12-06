@@ -18,7 +18,7 @@ VARIABLES = {
                    "xObstaculo", "xConfKMSubir", "xConfKMBajar", "xCadenaSeguridad"],
     "GVL_HMI": ["aSolicitud", "dwAlarmas", "dwAlarmasActivas", "iPisoActual", "udiViajes", "udiCiclosPuerta",
                 "udiManiobrasKM", "xViolacionInvariante", "xModoMantenimiento", "xModoPrueba", "aRegistro",
-                "udiIngresos", "sUsuarioActivo", "xSesionActiva"],
+                "udiIngresos", "sUsuarioActivo", "xSesionActiva", "aLlamadaSubir", "aLlamadaBajar"],
     "GVL_FS": ["bSalidasFS", "iEntradasFS"],
 }
 
@@ -146,6 +146,7 @@ class FuenteDemo:
             "GVL_HMI.udiCiclosPuerta": self.ciclos, "GVL_HMI.udiManiobrasKM": 2 * self.viajes,
             "GVL_HMI.xViolacionInvariante": False, "GVL_HMI.xModoMantenimiento": False, "GVL_HMI.xModoPrueba": False,
             "GVL_HMI.aRegistro": self.registro, "GVL_HMI.udiIngresos": 1, "GVL_HMI.sUsuarioActivo": "Demo",
-            "GVL_HMI.xSesionActiva": True, "GVL_FS.bSalidasFS": int(sub) | int(baj) << 1,
+            "GVL_HMI.xSesionActiva": True, "GVL_HMI.aLlamadaSubir": [False] * self.n,
+            "GVL_HMI.aLlamadaBajar": [False] * self.n, "GVL_FS.bSalidasFS": int(sub) | int(baj) << 1,
             "GVL_FS.iEntradasFS": int(sub) | int(baj) << 1 | 4,
         }
