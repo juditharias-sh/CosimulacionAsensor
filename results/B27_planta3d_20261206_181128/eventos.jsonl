@@ -1,0 +1,13 @@
+{"t": 4.226, "evento": "inicio", "enlace": "CODESYS por OPC UA", "edad_anios": 0.0, "friccion_puerta_N": 15.0, "kt": 0.06, "carga_kg": 150.0, "salud_estimada": null}
+{"t": 5.326, "evento": "estado", "estado": "FALLO", "z": 0.0, "alarmas": 4}
+{"t": 12.135, "evento": "reconocer_panel"}
+{"t": 12.204, "evento": "estado", "estado": "INICIALIZACION", "z": 0.0013, "alarmas": 0}
+{"t": 15.499, "evento": "estado", "estado": "REPOSO", "z": 0.0019, "alarmas": 0}
+{"t": 25.077, "evento": "llamada_pasillo", "piso": 4, "sentido": "baja"}
+{"t": 25.145, "evento": "estado", "estado": "MARCHA", "z": 0.0037, "alarmas": 0}
+{"t": 25.272, "evento": "confirmacion_contactor", "contactor": "K1_subir", "latencia_ms": 59.9}
+{"t": 40.964, "evento": "estado", "estado": "LLEGADA", "z": 10.7925, "alarmas": 0}
+{"t": 41.026, "evento": "estado", "estado": "APERTURA", "z": 10.7925, "alarmas": 0}
+{"t": 43.712, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 10.793, "alarmas": 0}
+{"t": 47.718, "evento": "estado", "estado": "CIERRE", "z": 10.7938, "alarmas": 0}
+{"t": 51.076, "evento": "estado", "estado": "REPOSO", "z": 10.7944, "alarmas": 0}

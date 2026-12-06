@@ -61,10 +61,11 @@ En Windows: `src/visualizacion/instalar_y_probar_B26.bat`, `ver_simulacion_3d.ba
 | Prueba automática de las tres aplicaciones (viajes 3,0,5,2) | `src/visualizacion/prueba_B28_tres_apps.bat` → `docs/pruebas/B28_tres_apps.md` |
 | Planta 3D sin CODESYS (PLC emulado) | `src/visualizacion/planta3d_demo_sin_plc.bat` |
 | HMI administrativa (PC, solo lectura) | `src/hmi_admin/hmi_admin.bat` · demostración sin PLC: `hmi_admin_demo.bat` |
-| HMI del celular (WebVisu) | `http://<IP del PC>:8080/webvisu.htm` — IP con `src/visualizacion/mostrar_direccion_hmi.bat` |
+| HMI del celular (WebVisu) | `http://<IP del PC>:8080/webvisu.htm` — IP con `src/visualizacion/mostrar_direccion_hmi.bat`. Pantallas: Operación (pisos, pasillo ▲▼, puertas, sentido), Administración, Fallas / Pilotos (D-23) |
+| Prueba de botonera, pilotos y fallas | `docs/pruebas/B30_botonera_pilotos_fallas.md` (11/11) |
 | FluidSIM (visualización de bobinas) | `fluidsim/B25_circuito_traccion_lectura.ct` en OPC mode (D-19) |
 
-Orden de arranque: Start PLC → FluidSIM con el circuito y Play → lanzador. El runtime demo se detiene a las ≈ 2 h (Stop/Start PLC). Decisiones D-18 a D-21.
+Orden de arranque: Start PLC → FluidSIM con el circuito y Play → lanzador. El runtime demo se detiene a las ≈ 2 h (Stop/Start PLC). Decisiones D-18 a D-21 y D-23.
 
 ### OE4 — Monte Carlo pareado de políticas (B29)
 ```

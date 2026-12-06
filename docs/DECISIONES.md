@@ -119,3 +119,13 @@ Prueba B21c aprobada (10/10, 110–326 ms): Python (OPC UA) ⇄ CODESYS SP9 (run
 * Políticas (D-02): correctiva, preventiva por tablas (70 % de la vida media), basada en condición (umbrales 0,60 / 0,85 sobre D̂), predictiva + inventario (RUL p10 desde D̂, regla de pedido y sustitución de D-15) y contraste con la misma regla alimentada solo con la edad (guía §9.8).
 * El error de D̂ usa la magnitud medida en B24 (MAE por mecanismo) como ruido AR(1). Costos, plazos y monitoreo en `config/politicas.yaml` (supuestos), con sensibilidad sobre plazo de repuesto, costo de parada y costo de monitoreo.
 * Resultado principal (`results/B29_montecarlo_20261206_141727/LEEME.md`): la predictiva maximiza la disponibilidad (99,5 % a 10 años, −92 % de fallas frente a la correctiva); su ventaja de costo depende del costo de parada y del plazo de repuesto.
+
+## D-23 · 2026-12-06 · Distribución de pantallas: botonera en VIS_Operacion y página de fallas con pilotos
+* A pedido de la autora, toda la botonera de usuario va en **VIS_Operacion**:
+  * los botones de pasillo ▲/▼ junto a cada piso (P5 solo ▼, P0 solo ▲), con «Cambio de color» sobre la misma variable para mostrar la llamada pendiente;
+  * los indicadores ▲ SUBIENDO / ▼ BAJANDO (`xPilSubiendo`, `xPilBajando`);
+  * los botones ◀▶ ABRIR PUERTA / ▶◀ CERRAR PUERTA (`xBotonAbrir`, `xBotonCerrar`);
+  * el acceso a Fallas / Pilotos (`xIrFallas`).
+* **VIS_Fallas** es la página de diagnóstico. Tiene cinco pilotos de estado (Reposo, Viaje, Puertas, Falla, Mant) y ocho lámparas rojas, una por flag de falla (D-21 más `xViolacionInvariante`), cada una con su rótulo. Abajo, la navegación Operación / Reconocer / Salir. También se llega desde VIS_Admin (botón FALLAS Y PILOTOS).
+* Se activa «Emplear cadenas Unicode» en el gestor de visualización para que los símbolos se vean en el IDE y en la WebVisu. Requiere descarga completa (no basta el cambio en línea).
+* Verificación: `docs/pruebas/B30_botonera_pilotos_fallas.md` (11/11).

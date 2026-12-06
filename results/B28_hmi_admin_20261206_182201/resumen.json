@@ -1,0 +1,18 @@
+{
+  "fuente": "CODESYS por OPC UA (opc.tcp://localhost:4840)",
+  "duracion_s": 280.6,
+  "eventos": 32,
+  "estados_observados": {
+    "FALLO": 150,
+    "INICIALIZACION": 30,
+    "REPOSO": 553,
+    "MARCHA": 185,
+    "APERTURA": 48,
+    "PUERTA_ABIERTA": 113,
+    "CIERRE": 45,
+    "LLEGADA": 1,
+    "PREPARACION_VIAJE": 78
+  },
+  "edad_instalacion_anios": 3.0,
+  "solo_lectura": true
+}

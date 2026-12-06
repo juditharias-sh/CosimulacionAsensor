@@ -1,0 +1,53 @@
+hora,t_s,tipo,detalle
+18:11:29,4.09,estado,FALLO
+18:11:29,4.09,alarma,Dato de planta caducado
+18:11:40,15.51,estado,INICIALIZACION
+18:11:40,15.51,alarmas,reconocidas (0x0000)
+18:11:43,18.51,estado,REPOSO
+18:11:53,28.48,estado,MARCHA
+18:12:09,44.07,estado,LLEGADA
+18:12:09,44.29,estado,APERTURA
+18:12:12,46.94,estado,PUERTA_ABIERTA
+18:12:16,50.87,estado,CIERRE
+18:12:19,54.42,estado,REPOSO
+18:13:43,138.6,estado,FALLO
+18:13:43,138.6,alarma,Dato de planta caducado
+18:16:31,306.34,estado,INICIALIZACION
+18:16:31,306.34,alarmas,reconocidas (0x0000)
+18:16:31,306.34,sesion,cerrada
+18:16:49,324.82,estado,FALLO
+18:16:49,324.82,alarma,Dato de planta caducado
+18:18:16,411.18,acceso,2026-12-06-18:18:16  Prueba
+18:18:16,411.19,sesion,iniciada
+18:22:18,653.21,estado,INICIALIZACION
+18:22:18,653.21,alarmas,reconocidas (0x0000)
+18:22:21,656.56,estado,REPOSO
+18:23:18,713.57,acceso,2026-12-06-18:23:18  Prueba
+18:23:25,720.33,estado,MARCHA
+18:23:41,735.97,estado,LLEGADA
+18:23:41,736.36,estado,APERTURA
+18:23:43,738.72,estado,PUERTA_ABIERTA
+18:23:47,742.7,estado,CIERRE
+18:23:51,746.24,estado,REPOSO
+18:24:01,756.58,estado,APERTURA
+18:24:04,759.24,estado,PUERTA_ABIERTA
+18:24:06,760.93,estado,CIERRE
+18:24:09,764.06,estado,REPOSO
+18:24:21,776.82,estado,MARCHA
+18:24:37,792.56,estado,APERTURA
+18:24:40,795.27,estado,PUERTA_ABIERTA
+18:24:44,799.25,estado,CIERRE
+18:24:47,802.6,estado,REPOSO
+18:24:52,807.11,estado,PREPARACION_VIAJE
+18:25:10,825.15,estado,MARCHA
+18:25:22,837.37,estado,APERTURA
+18:25:25,840.27,estado,PUERTA_ABIERTA
+18:25:37,852.15,estado,CIERRE
+18:25:37,852.59,estado,PUERTA_ABIERTA
+18:25:41,856.51,estado,FALLO
+18:25:41,856.51,alarma,Obstáculo persistente en la puerta
+18:25:50,865.58,estado,INICIALIZACION
+18:25:50,865.58,alarmas,reconocidas (0x0000)
+18:25:54,868.95,estado,REPOSO
+18:26:31,905.88,estado,FALLO
+18:26:31,905.88,alarma,Dato de planta caducado
