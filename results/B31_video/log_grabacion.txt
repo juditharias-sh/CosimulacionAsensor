@@ -1,0 +1,2 @@
+Grabando 1920x1080 -> 1600x832 a 8.0 fps durante 420 s en results\B31_video\B31_cosimulacion_20261206_185844.mp4
+{"video": "B31_cosimulacion_20261206_185844.mp4", "inicio": "20261206_185844", "duracion_s": 420.6, "cuadros": 3360, "fps": 8.0, "resolucion_captura": [1920, 1080], "resolucion_video": [1600, 832]}

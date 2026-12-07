@@ -1,25 +1,41 @@
-# Estado del trabajo — 2026-12-03 21:30 (antes de reiniciar el equipo)
+# Estado del trabajo — 2026-12-06 19:10 (víspera de la radicación)
 
 ## Dónde está cada cosa
-* `Documentos\TESIS\` — copia completa del repositorio (código, configuración, documentación, resultados B21, B22, B24, proyectos CODESYS).
-* `Documentos\TESIS\trabajo_original_CosimulacionAscensor\` — copia de la carpeta de trabajo de la sesión (`Documentos\CosimulacionAscensor`): proyectos CODESYS con sus archivos auxiliares (.opt, bootinfo, compileinfo, archivo de símbolos .xml) y registros de la prueba B21.
-* GitHub: `juditharias-sh/CosimulacionAsensor`, rama `desarrollo` (último commit del Bloque 2.4).
-* `Documentos\TESIS\data\originales\Lenze-GD.zip.part` — descarga de Lenze-GD en curso (≈ 3,0 de 4,2 GB). Es reanudable: tras reiniciar, doble clic en `TESIS\descargar_lenze.bat` y continúa desde donde quedó.
+* **PC de la autora:** `Documentos\TESIS\`, copia completa y sincronizada con el repositorio. Las únicas exclusiones son las intencionales:
+  * `data\originales\Lenze-GD.zip.part` (archivo grande);
+  * `results\ipconfig.txt` y `results\direccion_hmi_celular.txt` (datos de red);
+  * el video B31 sin editar (muestra una ventana ajena a la prueba).
+* **GitHub:** `juditharias-sh/CosimulacionAsensor`.
+  * Rama de trabajo: `desarrollo`.
+  * Rama principal: `main`, que se actualiza desde `desarrollo` mediante una solicitud de integración (*pull request*).
+* **Proyecto del PLC:** `codesys\B25_integracion.project`. Está cargado en el runtime con aplicación de inicio, así que arranca solo al dar Start al PLC.
 
-## Bloques
-| Bloque | Estado |
-|---|---|
-| Etapa 1 / OE1 matriz | Cerrado |
-| 2.1 Conectividad | Python ⇄ CODESYS por OPC UA verificado (6/6, runtime 3.5.15.40; repetir en 3.5.9.10). **FluidSIM ⇄ CODESYS por OPC DA verificado** (B21b) y **lazo completo de las tres aplicaciones aprobado** (B21c, 2026-12-04 00:09, 10/10, 110–326 ms). Procedimiento de arranque en `docs/pruebas/B21c_lazo_tres_apps.md` |
-| 2.2 Modelo de planta | Cerrado, pendiente supervisión |
-| 2.3 Lógica PLC (B23) | 8/8 pruebas en simulación, pendiente supervisión |
-| 2.4 Núcleo predictivo | Cerrado, pendiente supervisión (`results\B24_nucleo_predictivo_20261203_183122\LEEME.md`) |
+## Objetivos
+| Objetivo | Estado | Evidencia principal |
+|---|---|---|
+| OE1 Modelo de planta y degradación | Cerrado | `results/B22_*`, `results/B24_*`, D-08, D-13 |
+| OE2 Cosimulación Python–PLC–FluidSIM | Cerrado (FluidSIM solo lectura, D-19) | `docs/pruebas/B28_tres_apps.md` |
+| OE3 HMI dual (celular WebVisu + administrativa Python + VIS_Admin) | Cerrado | `docs/pruebas/B30_botonera_pilotos_fallas.md` (11/11), D-20, D-21, D-23 |
+| OE4 Monte Carlo pareado de cinco políticas | Cerrado | `results/B29_montecarlo_20261206_141727/LEEME.md`, D-22 |
 
-## Reintento OPC DA con FluidSIM (en curso al reiniciar)
-1. OPC Configurator (`C:\ProgramData\CoDeSysOPC\OPCServer.ini`): conexión `PLC_GW3`, TCP/IP directo a 127.0.0.1:11740, gateway localhost:1217. Revisada, correcta, sin cambios.
-2. Al iniciar sesión desde CODESYS: "Conexión con la puerta de enlace cerrada"; el escaneo de red se queda en "Buscar…". El PLC (runtime) no estaba en marcha.
-3. Siguiente paso tras reiniciar: Start PLC desde el ícono de la bandeja → iniciar sesión en `B21_conectividad.project` (GVL_IO + Symbol configuration) → descargar → Run → en FluidSIM agregar el módulo OPC y vincular cada variable de GVL_IO → play.
-4. Riesgo conocido: en el intento anterior el servidor OPC DA no arrancó por licencia (CodeMeter 101597:8772).
+## Evidencia audiovisual
+* **Video de la cosimulación completa (B31, 7 min):** `results/B31_video/B31_cosimulacion_20261206_185844_editado.mp4`. Muestra:
+  * la planta 3D;
+  * el panel de pasillo;
+  * la HMI administrativa;
+  * VIS_Operacion, VIS_Fallas y VIS_Admin en línea;
+  * FluidSIM con K1/K2.
+* **Capturas para figuras:** `docs/evidencias/B31_*.jpg` (ver `docs/evidencias/LEEME_B31.md`).
+* **Renders de presentación:** `results/B26_presentacion/`.
 
-## Pendientes siguientes
-Integración B23 ⇄ planta Python por OPC UA; Etapa 3 (HMI dual); Etapa 4 (políticas y Monte Carlo pareado 5/10 años).
+## Arranque para una demostración
+1. Start PLC (ícono de CODESYS Control Win V3 en la bandeja). El runtime demo se detiene a las ≈ 2 h.
+2. FluidSIM: `fluidsim\B25_circuito_traccion_lectura.ct`, Play.
+3. Doble clic en `src\visualizacion\planta3d_con_codesys.bat`. Luego «Reconocer alarmas» en el panel.
+4. Celular en la misma red wifi: `http://<IP>:8080/webvisu.htm` (IP con `mostrar_direccion_hmi.bat`).
+5. Opcional: `src\visualizacion\grabar_pantalla_B31.bat` graba 7 min de pantalla en `results\B31_video\`.
+
+## Pendientes
+* Prueba final desde el celular de la autora con las pantallas nuevas.
+* Redacción del documento de tesis con base en `docs/DECISIONES.md`, `docs/pruebas/` y los LEEME de resultados.
+* Licencias: falta captura del gestor de licencias de CODESYS SP9 y de FluidSIM (ver `INVENTARIO.md`).

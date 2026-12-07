@@ -67,6 +67,14 @@ En Windows: `src/visualizacion/instalar_y_probar_B26.bat`, `ver_simulacion_3d.ba
 
 Orden de arranque: Start PLC → FluidSIM con el circuito y Play → lanzador. El runtime demo se detiene a las ≈ 2 h (Stop/Start PLC). Decisiones D-18 a D-21 y D-23.
 
+### B31 — Video y capturas de la cosimulación completa
+| Qué | Dónde |
+|---|---|
+| Video de 5 min (planta 3D, PLC, FluidSIM, HMI administrativa, VIS_Operacion / Fallas / Admin) | `results/B31_video/B31_cosimulacion_20261206_185844_editado.mp4` (línea de tiempo en `results/B31_video/LEEME.md`) |
+| Capturas para figuras | `docs/evidencias/B31_*.jpg` (descritas en `docs/evidencias/LEEME_B31.md`) |
+| Grabar de nuevo la pantalla (7 min) | `src/visualizacion/grabar_pantalla_B31.bat` |
+| Estado general y arranque | `docs/ESTADO_SESION.md` |
+
 ### OE4 — Monte Carlo pareado de políticas (B29)
 ```
 python -m src.politicas.montecarlo --sensibilidad   # ≈ 45 s, results/B29_montecarlo_<marca>/
