@@ -55,3 +55,9 @@ def test_vida_vencida_pide_sustituir():
     mec, uso, pol = M.cargar_mecanismos(), M.cargar_uso(), I.cargar_politica()
     pron = I.pronostico(M.vida_consumida(mec, uso, 30.0, 0, 0, 0), mec, uso, pol)
     assert all(r["nivel"] == 3 and r["p90_d"] == 0 for r in pron if r["danio"] >= 1)
+
+
+def test_energia_no_cuenta_dos_veces_los_auxiliares():
+    cfg = I.cargar_energia()
+    # energía del motor sola (≈ 4,9 Wh), menor que la media de red con auxiliares (≈ 5,5 Wh)
+    assert 0.004 < cfg["kwh_viaje"] < 0.0055

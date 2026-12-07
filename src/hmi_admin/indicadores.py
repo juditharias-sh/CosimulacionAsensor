@@ -41,12 +41,16 @@ def _ultima(patron: str) -> Path | None:
 
 # ------------------------------------------------------------------ energía
 def cargar_energia(ruta_b22: Path | None = None, ruta_caso: Path | None = None) -> dict:
-    """Energía de red por viaje (media de los casos de B22) y potencia auxiliar en espera (supuesto)."""
+    """Energía de red del motor por viaje (media de los casos de B22) y potencia auxiliar (supuesto).
+
+    Se usa la energía del motor sola (E_red_motor_kWh) porque los auxiliares se suman aparte durante todo el
+    tiempo; así no se cuentan dos veces durante los viajes.
+    """
     carpeta = ruta_b22 or _ultima("B22_verificacion_planta_*")
     e_viaje = None
     if carpeta and (carpeta / "casos_traccion.csv").exists():
         with (carpeta / "casos_traccion.csv").open(encoding="utf-8") as f:
-            vals = [float(r["E_red_kWh"]) for r in csv.DictReader(f)]
+            vals = [float(r["E_red_motor_kWh"]) for r in csv.DictReader(f)]
         e_viaje = sum(vals) / len(vals) if vals else None
     caso = yaml.safe_load((ruta_caso or RAIZ / "config" / "parametros_caso.yaml").read_text(encoding="utf-8"))
     p_aux = float(caso["traccion"]["potencia_auxiliar"]["valor"]) / 1000.0

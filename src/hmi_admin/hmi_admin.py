@@ -450,8 +450,8 @@ class HMIAdmin:
                 f"  tracción   {e['traccion_dia_kwh']:5.2f} kWh/día\n"
                 f"  auxiliares {e['aux_dia_kwh']:5.2f} kWh/día\n"
                 f"  total      {e['dia_kwh']:5.2f} kWh/día ≈ {30 * e['dia_kwh']:.0f} kWh/mes\n\n"
-                f"{1000 * self.cfg_e['kwh_viaje']:.1f} Wh por viaje: media de los seis casos de B22;\n"
-                f"auxiliares {1000 * self.cfg_e['kw_aux']:.0f} W en espera. Estimación del modelo, no medición."))
+                f"{1000 * self.cfg_e['kwh_viaje']:.1f} Wh por viaje (motor, media de seis casos de B22);\n"
+                f"auxiliares {1000 * self.cfg_e['kw_aux']:.0f} W todo el tiempo. Estimación del modelo, no medición."))
         dv = self.disp.valor
         self.l_disp.configure(text=("Sesión observada: " + ("—" if dv is None else f"{100 * dv:.2f} %") +
                                     "\n(tiempo fuera de FALLO, MANTENIMIENTO y cadena abierta)"),
