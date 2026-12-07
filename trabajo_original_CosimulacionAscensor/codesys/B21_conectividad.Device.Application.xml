@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Symbolconfiguration xmlns="http://www.3s-software.com/schemas/Symbolconfiguration.xsd">
+  <Header>
+    <Version>3.5.9.0</Version>
+    <SymbolConfigObject version="3.5.9.10" />
+    <ProjectInfo name="B21_conectividad" devicename="Device" appname="Application" />
+  </Header>
+  <TypeList>
+    <TypeSimple name="T_BOOL" size="1" swapsize="0" typeclass="Bool" iecname="BOOL" />
+    <TypeSimple name="T_BYTE" size="1" swapsize="1" typeclass="Byte" iecname="BYTE" />
+    <TypeSimple name="T_DINT" size="4" swapsize="4" typeclass="DInt" iecname="DINT" />
+    <TypeSimple name="T_UDINT" size="4" swapsize="4" typeclass="UDInt" iecname="UDINT" />
+  </TypeList>
+  <NodeList>
+    <Node name="Application">
+      <Node name="GVL_IO">
+        <Node name="bEntradasFS" type="T_BYTE" access="ReadWrite" />
+        <Node name="bSalidasFS" type="T_BYTE" access="ReadWrite" />
+        <Node name="diContador" type="T_DINT" access="ReadWrite" />
+        <Node name="udiLatido" type="T_UDINT" access="ReadWrite" />
+        <Node name="xCmdPython" type="T_BOOL" access="ReadWrite" />
+        <Node name="xConfK1" type="T_BOOL" access="ReadWrite" />
+      </Node>
+    </Node>
+  </NodeList>
+</Symbolconfiguration>

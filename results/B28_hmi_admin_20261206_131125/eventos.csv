@@ -1,0 +1,9 @@
+hora,t_s,tipo,detalle
+13:11:30,4.17,estado,FALLO
+13:11:30,4.18,alarma,"Dato de planta caducado, Contactor sin confirmación"
+13:11:39,13.25,alarmas,reconocidas (0x0008)
+13:11:39,13.91,estado,INICIALIZACION
+13:11:39,13.91,alarmas,reconocidas (0x0000)
+13:11:42,17.12,estado,REPOSO
+13:11:43,17.56,estado,FALLO
+13:11:43,17.56,alarma,Dato de planta caducado

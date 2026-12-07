@@ -1,0 +1,29 @@
+2026-12-03 18:16:51  Inicio de descarga: https://zenodo.org/records/11162448/files/Lenze-GD.zip?download=1
+2026-12-03 18:17:06  0.00 / 4.22 GB  (0.3 MB/s)
+2026-12-03 18:21:27  MD5 obtenido d95a0fbd2b87ae5ccc0e9fcddae1fcb6 | esperado cae3faef8947557f79a2c1b549324ea5 | NO COINCIDE
+2026-12-03 18:21:27  ERROR: BadZipFile('File is not a zip file')
+2026-12-03 18:26:25  Se reanuda desde la copia truncada del intento anterior.
+2026-12-03 18:26:30  Inicio/reanudación: https://zenodo.org/records/11162448/files/Lenze-GD.zip?download=1  (tamaño 4.22 GB)
+2026-12-03 18:27:00  0.11 / 4.22 GB  (0.1 MB/s, intento 1)
+2026-12-03 18:38:16  0.37 / 4.22 GB  (0.4 MB/s, intento 1)
+2026-12-03 18:45:01  0.63 / 4.22 GB  (0.5 MB/s, intento 1)
+2026-12-03 18:54:59  Corte en intento 1: TimeoutError('The read operation timed out'); se reanuda en 10 s
+2026-12-03 18:55:54  0.73 / 4.22 GB  (0.1 MB/s, intento 2)
+2026-12-03 18:59:50  Corte en intento 2: TimeoutError('The read operation timed out'); se reanuda en 10 s
+2026-12-03 19:00:08  Corte en intento 3: URLError(gaierror(11001, 'getaddrinfo failed')); se reanuda en 10 s
+2026-12-03 19:00:42  0.79 / 4.22 GB  (0.2 MB/s, intento 4)
+2026-12-03 19:20:10  1.05 / 4.22 GB  (0.2 MB/s, intento 4)
+2026-12-03 19:24:19  1.31 / 4.22 GB  (0.4 MB/s, intento 4)
+2026-12-03 19:27:44  1.58 / 4.22 GB  (0.5 MB/s, intento 4)
+2026-12-03 19:32:17  1.84 / 4.22 GB  (0.5 MB/s, intento 4)
+2026-12-03 19:36:13  2.10 / 4.22 GB  (0.6 MB/s, intento 4)
+2026-12-03 19:38:37  Corte en intento 4: ConnectionResetError(10054, 'Se ha forzado la interrupción de una conexión existente por el host remoto', None, 10054, None); se reanuda en 10 s
+2026-12-03 19:39:45  2.11 / 4.22 GB  (0.1 MB/s, intento 5)
+2026-12-03 19:55:59  2.37 / 4.22 GB  (0.3 MB/s, intento 5)
+2026-12-03 20:17:38  Corte en intento 5: ConnectionResetError(10054, 'Se ha forzado la interrupción de una conexión existente por el host remoto', None, 10054, None); se reanuda en 10 s
+2026-12-03 21:10:38  Corte en intento 6: URLError(gaierror(11001, 'getaddrinfo failed')); se reanuda en 10 s
+2026-12-03 21:10:48  Corte en intento 7: URLError(gaierror(11001, 'getaddrinfo failed')); se reanuda en 10 s
+2026-12-03 21:11:01  Corte en intento 8: URLError(OSError(10051, 'Se ha intentado una operación de socket en una red no accesible', None, 10051, None)); se reanuda en 10 s
+2026-12-03 21:11:51  2.47 / 4.22 GB  (0.1 MB/s, intento 9)
+2026-12-03 21:23:49  2.73 / 4.22 GB  (0.4 MB/s, intento 9)
+2026-12-03 21:29:00  2.99 / 4.22 GB  (0.5 MB/s, intento 9)

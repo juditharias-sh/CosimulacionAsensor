@@ -1,0 +1,35 @@
+{
+  "etiqueta_evidencia": "medición de rendimiento / corrida sin render con modelos de escenario",
+  "argumentos": {
+    "banco": true,
+    "nivel": "escenario",
+    "anios": 10.0,
+    "semillas": "1,2,3,4",
+    "procesos": 7,
+    "salida": "results/B26_headless"
+  },
+  "equipo": {
+    "so": "Windows-11-10.0.26300-SP0",
+    "cpu": 8,
+    "python": "3.14.7"
+  },
+  "banco": {
+    "escenario": {
+      "ciclos": 18,
+      "s_por_ciclo": 0.03978,
+      "s_por_historia_10_anios": 14.5,
+      "t_inicializacion_s": 0.938
+    },
+    "fisica": {
+      "ciclos": 3,
+      "s_por_ciclo": 0.4213,
+      "error_max_mm": 3.472
+    },
+    "tiempo_real": {
+      "segundos_simulados": 60.0,
+      "segundos_reloj": 6.159,
+      "veces_tiempo_real": 9.7,
+      "pasos_fisica_por_s": 4871
+    }
+  }
+}

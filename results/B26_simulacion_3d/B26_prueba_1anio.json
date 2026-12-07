@@ -1,0 +1,66 @@
+{
+  "etiqueta_evidencia": "demostración visual con modelos de escenario (no es resultado de campaña)",
+  "motor": "MuJoCo",
+  "argumentos": {
+    "anios": 1.0,
+    "acelerar": 8.0,
+    "fps": 20,
+    "semilla": 7,
+    "edad_inicial": 0.0,
+    "video": "results\\B26_simulacion_3d\\B26_prueba_1anio.mp4",
+    "sin_3d": false
+  },
+  "ciclos": 36,
+  "viajes_por_ciclo": 4000.0,
+  "r2_estimador_danio_B24_prueba": {
+    "T01_engranajes": 0.728,
+    "T02_aceite": 0.888,
+    "T03_rodamientos": 0.873,
+    "T04_devanado": 0.858,
+    "T05_contactores": 0.847,
+    "P01_motor_puerta": 0.697,
+    "P02_correa": 0.878,
+    "P03_rodillos": 0.851,
+    "P04_contacto_enclavamiento": 0.899
+  },
+  "error_seguimiento_mm": {
+    "max": 3.47,
+    "mediana": 3.47
+  },
+  "diferencia_tiempo_apertura_mujoco_menos_modelo_s": {
+    "min": -0.246,
+    "max": -0.24400000000000022
+  },
+  "ciclos_con_puerta_saturada": 0,
+  "final": {
+    "ciclo": 35,
+    "dias": 350.0,
+    "piso_origen": 3,
+    "piso_destino": 0,
+    "carga_kg": 135.7,
+    "error_max_mm": 3.47,
+    "t_apertura_mujoco_s": 2.194,
+    "t_apertura_modelo_s": 2.438,
+    "puerta_saturada": false,
+    "disponibilidad": 1.0,
+    "D_T01": 0.006,
+    "D_T02": 0.138,
+    "D_T03": 0.047,
+    "D_T04": 0.023,
+    "D_T05": 0.19,
+    "D_P01": 0.02,
+    "D_P02": 0.001,
+    "D_P03": 0.114,
+    "D_P04": 0.051,
+    "Dest_T01": 0.0,
+    "Dest_T02": 0.15,
+    "Dest_T03": 0.014,
+    "Dest_T04": 0.025,
+    "Dest_T05": 0.189,
+    "Dest_P01": 0.091,
+    "Dest_P02": 0.042,
+    "Dest_P03": 0.088,
+    "Dest_P04": 0.061,
+    "eventos": ""
+  }
+}

@@ -1,0 +1,10 @@
+mecanismo,indicador,fallos,fallos_con_alarma_previa,tasa_deteccion,anticipacion_mediana_dias,anticipacion_p10_dias,alarmas_con_danio_bajo_por_unidad_anio
+T01_engranajes,vib_p90,11,11,1.0,4730.0,3140.0,0.06005484460694698
+T02_aceite,temp_reductor_C,58,58,1.0,1625.0,501.0,0.11343692870201097
+T03_rodamientos,vib_p90,24,24,1.0,2850.0,1583.0,0.08007312614259597
+T04_devanado,i_trac_crucero_A,6,1,0.16666666666666666,3120.0,3120.0,0.003336380255941499
+T05_contactores,retardo_km_ms,73,72,0.9863013698630136,1215.0,530.0,0.003336380255941499
+P01_motor_puerta,i_puerta_rms_A,24,24,1.0,3105.0,1939.0,0.10676416819012796
+P02_correa,t_apertura_s,41,41,1.0,2100.0,840.0,0.10009140767824497
+P03_rodillos,i_puerta_rms_A,53,53,1.0,1660.0,696.0,0.16681901279707495
+P04_contacto_enclavamiento,paradas_espurias,15,15,1.0,3560.0,1790.0,0.3603290676416819

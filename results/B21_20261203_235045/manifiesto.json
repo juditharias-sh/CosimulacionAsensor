@@ -1,0 +1,19 @@
+{
+  "run_id": "B21_20261203_235045",
+  "objetivo": "Bloque 2.1 - conectividad Python-CODESYS-FluidSIM",
+  "etiqueta_evidencia": "salida de cosimulación integrada",
+  "url": "opc.tcp://localhost:4840",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "so": "Windows-11-10.0.26300-SP0",
+  "asyncua": "2.1.0",
+  "parametros": {
+    "url": "opc.tcp://localhost:4840",
+    "salida": "..\\..\\results",
+    "repeticiones": 5,
+    "timeout_eco": 3.0,
+    "duracion_perdida": 0.0,
+    "caducidad": 1.0,
+    "periodo": 0.1,
+    "sin_fluidsim": false
+  }
+}

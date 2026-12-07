@@ -1,0 +1,11 @@
+hora,t_s,tipo,detalle
+13:59:20,3.15,estado,MANTENIMIENTO
+13:59:20,3.16,alarma,Dato de planta caducado
+14:01:18,121.09,acceso,2026-12-06-14:01:18  Maria
+14:01:29,131.74,estado,INICIALIZACION
+14:01:32,135.15,estado,REPOSO
+14:01:33,136.02,alarmas,reconocidas (0x0000)
+14:01:55,157.85,estado,MARCHA
+14:02:04,166.81,estado,FALLO
+14:02:04,166.81,alarma,Dato de planta caducado
+14:02:05,167.78,alarma,Contactor sin confirmación

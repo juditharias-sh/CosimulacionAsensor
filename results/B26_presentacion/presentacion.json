@@ -1,0 +1,45 @@
+{
+  "etiqueta_evidencia": "material de presentación con datos simulados (parámetros de escenario)",
+  "argumentos": {
+    "solo": null,
+    "clips": "viaje,maquinas,puertas,multicamara,obstaculo",
+    "ancho": 1920,
+    "alto": 1080,
+    "fps": 30,
+    "edad_gastada": 9.0,
+    "sin_rotulo": false,
+    "salida": "results/B26_presentacion"
+  },
+  "archivos": {
+    "fotos": [
+      "results\\B26_presentacion\\foto_general.png",
+      "results\\B26_presentacion\\foto_seguimiento.png",
+      "results\\B26_presentacion\\foto_puertas.png",
+      "results\\B26_presentacion\\foto_interior.png",
+      "results\\B26_presentacion\\foto_maquinas.png",
+      "results\\B26_presentacion\\foto_contrapeso.png"
+    ],
+    "viaje": "results\\B26_presentacion\\clip_viaje.mp4",
+    "maquinas": "results\\B26_presentacion\\clip_maquinas.mp4",
+    "puertas": "results\\B26_presentacion\\clip_puertas.mp4",
+    "multicamara": "results\\B26_presentacion\\clip_multicamara.mp4",
+    "obstaculo": "results\\B26_presentacion\\clip_obstaculo.mp4"
+  },
+  "tiempos_s": {
+    "fotos": 15.5,
+    "viaje": 126.2,
+    "maquinas": 62.3,
+    "puertas": 127.0,
+    "multicamara": 152.8,
+    "obstaculo": 78.6
+  },
+  "puertas": {
+    "edad_anios": 9.0,
+    "friccion_N": 69.0,
+    "kt": 0.0472,
+    "t_hasta_puerta_abierta_s": {
+      "nueva": 2.18
+    },
+    "saturada": true
+  }
+}

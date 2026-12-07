@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Symbolconfiguration xmlns="http://www.3s-software.com/schemas/Symbolconfiguration.xsd">
+  <Header>
+    <Version>3.5.9.0</Version>
+    <SymbolConfigObject version="3.5.9.10" />
+    <ProjectInfo name="B25_integracion" devicename="Device" appname="Application" />
+  </Header>
+  <TypeList>
+    <TypeSimple name="T_BOOL" size="1" swapsize="0" typeclass="Bool" iecname="BOOL" />
+    <TypeSimple name="T_BYTE" size="1" swapsize="1" typeclass="Byte" iecname="BYTE" />
+    <TypeSimple name="T_DWORD" size="4" swapsize="4" typeclass="DWord" iecname="DWORD" />
+    <TypeSimple name="T_INT" size="2" swapsize="2" typeclass="Int" iecname="INT" />
+    <TypeSimple name="T_REAL" size="4" swapsize="4" typeclass="Real" iecname="REAL" />
+    <TypeSimple name="T_STRING_20_" size="21" swapsize="0" typeclass="String" iecname="STRING(20)" />
+    <TypeSimple name="T_STRING_48_" size="49" swapsize="0" typeclass="String" iecname="STRING(48)" />
+    <TypeSimple name="T_UDINT" size="4" swapsize="4" typeclass="UDInt" iecname="UDINT" />
+    <TypeArray name="T_ARRAY__0__5__OF_BOOL" size="6" nativesize="6" typeclass="Array" iecname="ARRAY [0..5] OF BOOL" basetype="T_BOOL">
+      <ArrayDim minrange="0" maxrange="5" />
+    </TypeArray>
+    <TypeArray name="T_ARRAY__0__9__OF_STRING_48_" size="490" nativesize="490" typeclass="Array" iecname="ARRAY [0..9] OF STRING(48)" basetype="T_STRING_48_">
+      <ArrayDim minrange="0" maxrange="9" />
+    </TypeArray>
+  </TypeList>
+  <NodeList>
+    <Node name="Application">
+      <Node name="GVL_FS">
+        <Node name="bSalidasFS" type="T_BYTE" access="ReadWrite" />
+        <Node name="iEntradasFS" type="T_INT" access="ReadWrite" />
+      </Node>
+      <Node name="GVL_HMI">
+        <Node name="aLlamadaBajar" type="T_ARRAY__0__5__OF_BOOL" access="ReadWrite" />
+        <Node name="aLlamadaSubir" type="T_ARRAY__0__5__OF_BOOL" access="ReadWrite" />
+        <Node name="aRegistro" type="T_ARRAY__0__9__OF_STRING_48_" access="ReadWrite" />
+        <Node name="aSolicitud" type="T_ARRAY__0__5__OF_BOOL" access="ReadWrite" />
+        <Node name="dwAlarmas" type="T_DWORD" access="ReadWrite" />
+        <Node name="dwAlarmasActivas" type="T_DWORD" access="ReadWrite" />
+        <Node name="iIrA" type="T_INT" access="ReadWrite" />
+        <Node name="iPisoActual" type="T_INT" access="ReadWrite" />
+        <Node name="iReintentosPuerta" type="T_INT" access="ReadWrite" />
+        <Node name="sUsuario" type="T_STRING_20_" access="ReadWrite" />
+        <Node name="sUsuarioActivo" type="T_STRING_20_" access="ReadWrite" />
+        <Node name="udiCiclosPuerta" type="T_UDINT" access="ReadWrite" />
+        <Node name="udiIngresos" type="T_UDINT" access="ReadWrite" />
+        <Node name="udiManiobrasKM" type="T_UDINT" access="ReadWrite" />
+        <Node name="udiViajes" type="T_UDINT" access="ReadWrite" />
+        <Node name="xAvisoMarchaRechazada" type="T_BOOL" access="ReadWrite" />
+        <Node name="xBotonAbrir" type="T_BOOL" access="ReadWrite" />
+        <Node name="xBotonCerrar" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFinMantenimiento" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlCadena" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlContactor" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlDatoPlanta" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlFinalesPuerta" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlObstaculo" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlPuertaTiempo" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlSobrerrecorrido" type="T_BOOL" access="ReadWrite" />
+        <Node name="xIngresar" type="T_BOOL" access="ReadWrite" />
+        <Node name="xIrAdmin" type="T_BOOL" access="ReadWrite" />
+        <Node name="xIrFallas" type="T_BOOL" access="ReadWrite" />
+        <Node name="xIrMantenimiento" type="T_BOOL" access="ReadWrite" />
+        <Node name="xIrOperacion" type="T_BOOL" access="ReadWrite" />
+        <Node name="xIrRegistro" type="T_BOOL" access="ReadWrite" />
+        <Node name="xModoMantenimiento" type="T_BOOL" access="ReadWrite" />
+        <Node name="xModoPrueba" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilBajando" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilFalla" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilMant" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilPuertas" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilReposo" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilSubiendo" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilViaje" type="T_BOOL" access="ReadWrite" />
+        <Node name="xReconocer" type="T_BOOL" access="ReadWrite" />
+        <Node name="xSalir" type="T_BOOL" access="ReadWrite" />
+        <Node name="xSesionActiva" type="T_BOOL" access="ReadWrite" />
+        <Node name="xViolacionInvariante" type="T_BOOL" access="ReadWrite" />
+      </Node>
+      <Node name="GVL_Ordenes">
+        <Node name="iEstado" type="T_INT" access="ReadWrite" />
+        <Node name="iPisoDestino" type="T_INT" access="ReadWrite" />
+        <Node name="udiIdLoteEco" type="T_UDINT" access="ReadWrite" />
+        <Node name="udiLatido" type="T_UDINT" access="ReadWrite" />
+        <Node name="xOrdenAbrir" type="T_BOOL" access="ReadWrite" />
+        <Node name="xOrdenBajar" type="T_BOOL" access="ReadWrite" />
+        <Node name="xOrdenCerrar" type="T_BOOL" access="ReadWrite" />
+        <Node name="xOrdenSubir" type="T_BOOL" access="ReadWrite" />
+      </Node>
+      <Node name="GVL_Planta">
+        <Node name="rPosCabina" type="T_REAL" access="ReadWrite" />
+        <Node name="rVelCabina" type="T_REAL" access="ReadWrite" />
+        <Node name="udiIdLote" type="T_UDINT" access="ReadWrite" />
+        <Node name="xCadenaSeguridad" type="T_BOOL" access="ReadWrite" />
+        <Node name="xConfKMBajar" type="T_BOOL" access="ReadWrite" />
+        <Node name="xConfKMSubir" type="T_BOOL" access="ReadWrite" />
+        <Node name="xEnZonaPuerta" type="T_BOOL" access="ReadWrite" />
+        <Node name="xObstaculo" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPuertaAbiertaFC" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPuertaCerradaFC" type="T_BOOL" access="ReadWrite" />
+      </Node>
+    </Node>
+  </NodeList>
+</Symbolconfiguration>

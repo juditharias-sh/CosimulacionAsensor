@@ -1,0 +1,27 @@
+hora,t_s,tipo,detalle
+13:22:55,3.02,estado,FALLO
+13:22:55,3.02,alarma,Dato de planta caducado
+13:23:03,10.39,estado,INICIALIZACION
+13:23:03,10.39,alarmas,reconocidas (0x0000)
+13:23:06,13.62,estado,REPOSO
+13:23:06,13.89,estado,MARCHA
+13:23:18,26.06,estado,APERTURA
+13:23:21,28.74,estado,PUERTA_ABIERTA
+13:23:25,32.63,estado,CIERRE
+13:23:28,36.12,estado,MARCHA
+13:23:40,48.21,estado,APERTURA
+13:23:44,51.27,estado,PUERTA_ABIERTA
+13:23:48,55.25,estado,CIERRE
+13:23:51,58.3,estado,REPOSO
+13:23:51,58.52,estado,MARCHA
+13:24:10,77.42,estado,LLEGADA
+13:24:10,77.64,estado,APERTURA
+13:24:13,80.26,estado,PUERTA_ABIERTA
+13:24:17,84.39,estado,CIERRE
+13:24:20,87.66,estado,MARCHA
+13:24:32,99.91,estado,APERTURA
+13:24:35,102.55,estado,PUERTA_ABIERTA
+13:24:39,106.52,estado,CIERRE
+13:24:42,110.04,estado,REPOSO
+13:24:43,110.49,estado,FALLO
+13:24:43,110.49,alarma,Dato de planta caducado

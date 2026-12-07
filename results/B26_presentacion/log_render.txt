@@ -1,0 +1,18 @@
+Fotos:
+  foto_general.png
+  foto_seguimiento.png
+  foto_puertas.png
+  foto_interior.png
+  foto_maquinas.png
+  foto_contrapeso.png
+Clip viaje …
+  clip_viaje.mp4  (126.2 s)
+Clip maquinas …
+  clip_maquinas.mp4  (62.3 s)
+Clip puertas …
+  clip_puertas.mp4  (127.0 s)
+Clip multicamara …
+  clip_multicamara.mp4  (152.8 s)
+Clip obstaculo …
+  clip_obstaculo.mp4  (78.6 s)
+Listo: C:\Users\sh110\OneDrive\Documentos\TESIS\results\B26_presentacion

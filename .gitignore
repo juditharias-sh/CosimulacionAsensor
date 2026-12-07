@@ -1,0 +1,18 @@
+# Datos originales grandes: no se versionan (guía §12.2)
+data/originales/*
+!data/originales/.gitkeep
+# Entornos y temporales
+.venv/
+__pycache__/
+*.pyc
+# Secretos, licencias y certificados (guía §12.3)
+*.key
+*.pem
+*.lic
+.env
+*.part
+# Video B31 sin editar (muestra una ventana ajena a la prueba); solo se versiona el editado
+results/B31_video/B31_cosimulacion_*[0-9].mp4
+# Datos de red del PC
+results/ipconfig.txt
+results/direccion_hmi_celular.txt

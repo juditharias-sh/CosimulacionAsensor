@@ -1,0 +1,54 @@
+# Contrato de señales (guía técnica §4.3) — versión 0.1, 2026-12-03
+# Los identificadores OPC reales se obtienen por descubrimiento en la instalación
+# (ver src/adaptadores/prueba_conectividad_opcua.py); aquí solo van nombres lógicos.
+#
+# Campos: tipo, unidad, productor, consumidor, periodo (s), rango, ante_perdida,
+#         acceso (lectura/escritura vista desde el consumidor), uso
+# uso: control | monitor | evaluacion | diagnostico_enlace
+# Regla R-04: ninguna señal con uso=monitor tiene acceso de escritura hacia el PLC.
+
+version: "0.1"
+relojes:
+  rapido:      "Tiempo de simulación del viaje/ciclo (s). Lo integra Python."
+  exposicion:  "Horas de motor, maniobras de contactor, ciclos de puerta. Contadores separados por conjunto."
+  calendario:  "Días/fecha; gobierna edad, pedidos, ventanas y costos."
+  ejecucion:   "Reloj del computador; solo se registra."
+
+lote:
+  descripcion: "Cada publicación de Python incrementa id_lote; el PLC lo devuelve en eco. Lecturas con id_lote distinto se descartan."
+
+senales:
+  # --- Python (planta) -> PLC
+  - {nombre: planta.id_lote,          tipo: UDINT, unidad: "-",   productor: python,  consumidor: codesys, periodo: 0.05, rango: [0, 4294967295], ante_perdida: "PLC marca dato caducado tras 0.5 s sin cambio", uso: diagnostico_enlace}
+  - {nombre: planta.pos_cabina,       tipo: REAL,  unidad: m,     productor: python,  consumidor: codesys, periodo: 0.05, rango: [-0.5, 14.0], ante_perdida: "Parada segura", uso: control}
+  - {nombre: planta.vel_cabina,       tipo: REAL,  unidad: m/s,   productor: python,  consumidor: codesys, periodo: 0.05, rango: [-1.5, 1.5],  ante_perdida: "Parada segura", uso: control}
+  - {nombre: planta.en_zona_puerta,   tipo: BOOL,  unidad: "-",   productor: python,  consumidor: codesys, periodo: 0.05, rango: null, ante_perdida: "FALSE (no se permite apertura)", uso: control}
+  - {nombre: planta.puerta_abierta_fc,tipo: BOOL,  unidad: "-",   productor: python,  consumidor: codesys, periodo: 0.05, rango: null, ante_perdida: "Conflicto de posición -> fallo", uso: control}
+  - {nombre: planta.puerta_cerrada_fc,tipo: BOOL,  unidad: "-",   productor: python,  consumidor: codesys, periodo: 0.05, rango: null, ante_perdida: "FALSE (bloquea marcha)", uso: control}
+  - {nombre: planta.obstaculo,        tipo: BOOL,  unidad: "-",   productor: python,  consumidor: codesys, periodo: 0.05, rango: null, ante_perdida: "TRUE (asume obstáculo)", uso: control}
+
+  # --- FluidSIM (circuito) -> PLC   [EN ESPERA: depende de licencia de FluidSIM]
+  - {nombre: circuito.conf_KM_subir,  tipo: BOOL, unidad: "-", productor: fluidsim, consumidor: codesys, periodo: 0.05, rango: null, ante_perdida: "Supervisión temporal -> bloqueo (R-05)", uso: control}
+  - {nombre: circuito.conf_KM_bajar,  tipo: BOOL, unidad: "-", productor: fluidsim, consumidor: codesys, periodo: 0.05, rango: null, ante_perdida: "Idem", uso: control}
+  - {nombre: circuito.cadena_seguridad,tipo: BOOL, unidad: "-", productor: fluidsim, consumidor: codesys, periodo: 0.05, rango: null, ante_perdida: "FALSE (abierta)", uso: control}
+
+  # --- PLC -> FluidSIM / Python
+  - {nombre: plc.orden_subir,         tipo: BOOL, unidad: "-", productor: codesys, consumidor: [fluidsim, python], periodo: 0.05, rango: null, ante_perdida: "Planta frena", uso: control}
+  - {nombre: plc.orden_bajar,         tipo: BOOL, unidad: "-", productor: codesys, consumidor: [fluidsim, python], periodo: 0.05, rango: null, ante_perdida: "Planta frena", uso: control}
+  - {nombre: plc.orden_abrir,         tipo: BOOL, unidad: "-", productor: codesys, consumidor: python, periodo: 0.05, rango: null, ante_perdida: "Puerta se detiene", uso: control}
+  - {nombre: plc.orden_cerrar,        tipo: BOOL, unidad: "-", productor: codesys, consumidor: python, periodo: 0.05, rango: null, ante_perdida: "Puerta se detiene", uso: control}
+  - {nombre: plc.piso_destino,        tipo: INT,  unidad: "-", productor: codesys, consumidor: python, periodo: 0.05, rango: [0, 5], ante_perdida: "Mantener", uso: control}
+  - {nombre: plc.estado,              tipo: INT,  unidad: "-", productor: codesys, consumidor: [python, hmi], periodo: 0.1, rango: [0, 9], ante_perdida: "HMI muestra 'sin dato'", uso: control}
+  - {nombre: plc.id_lote_eco,         tipo: UDINT,unidad: "-", productor: codesys, consumidor: python, periodo: 0.05, rango: null, ante_perdida: "Python pausa la planta", uso: diagnostico_enlace}
+  - {nombre: plc.latido,              tipo: UDINT,unidad: "-", productor: codesys, consumidor: python, periodo: 0.05, rango: null, ante_perdida: "Caducidad 1 s", uso: diagnostico_enlace}
+
+  # --- Sensores virtuales externos (Python -> monitor). Solo lectura. Nunca vuelven al PLC.
+  - {nombre: sensor.corriente_traccion_rms, tipo: REAL, unidad: A,     productor: python, consumidor: monitor, periodo: 0.05, rango: [0, 60],  ante_perdida: "Calidad=perdida", uso: monitor}
+  - {nombre: sensor.vibracion_carcasa_rms,  tipo: REAL, unidad: m/s^2, productor: python, consumidor: monitor, periodo: 0.05, rango: [0, 50],  ante_perdida: "Calidad=perdida", uso: monitor}
+  - {nombre: sensor.temp_reductor,          tipo: REAL, unidad: degC,  productor: python, consumidor: monitor, periodo: 1.0,  rango: [-10, 120], ante_perdida: "Calidad=perdida", uso: monitor}
+  - {nombre: sensor.corriente_operador,     tipo: REAL, unidad: A,     productor: python, consumidor: monitor, periodo: 0.05, rango: [0, 10],  ante_perdida: "Calidad=perdida", uso: monitor}
+  - {nombre: sensor.evento_optico_viaje,    tipo: BOOL, unidad: "-",   productor: python, consumidor: monitor, periodo: 0.05, rango: null, ante_perdida: "Evento perdido (contador de pérdidas)", uso: monitor}
+  - {nombre: sensor.evento_optico_puerta,   tipo: BOOL, unidad: "-",   productor: python, consumidor: monitor, periodo: 0.05, rango: null, ante_perdida: "Idem", uso: monitor}
+
+  # --- Verdad del simulador: solo para evaluación, nunca entrada del monitor (guía §3.3)
+  - {nombre: verdad.danio_*,          tipo: REAL, unidad: "-", productor: python, consumidor: evaluacion, periodo: 1.0, rango: [0, 1], ante_perdida: "No aplica", uso: evaluacion}

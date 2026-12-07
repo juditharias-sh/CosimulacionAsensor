@@ -1,0 +1,33 @@
+hora,t_s,tipo,detalle
+18:22:04,3.28,estado,FALLO
+18:22:04,3.28,alarma,Dato de planta caducado
+18:22:18,17.02,estado,INICIALIZACION
+18:22:18,17.02,alarmas,reconocidas (0x0000)
+18:22:21,20.5,estado,REPOSO
+18:23:18,77.33,acceso,2026-12-06-18:23:18  Prueba
+18:23:25,84.02,estado,MARCHA
+18:23:41,99.76,estado,APERTURA
+18:23:43,102.4,estado,PUERTA_ABIERTA
+18:23:47,106.51,estado,CIERRE
+18:23:51,109.96,estado,REPOSO
+18:24:01,120.38,estado,APERTURA
+18:24:04,122.83,estado,PUERTA_ABIERTA
+18:24:05,124.55,estado,CIERRE
+18:24:09,127.9,estado,REPOSO
+18:24:22,140.63,estado,MARCHA
+18:24:37,156.03,estado,LLEGADA
+18:24:37,156.25,estado,APERTURA
+18:24:40,159.02,estado,PUERTA_ABIERTA
+18:24:44,162.97,estado,CIERRE
+18:24:47,166.47,estado,REPOSO
+18:24:52,170.95,estado,PREPARACION_VIAJE
+18:25:10,188.96,estado,MARCHA
+18:25:22,201.07,estado,APERTURA
+18:25:25,204.14,estado,PUERTA_ABIERTA
+18:25:41,220.27,estado,FALLO
+18:25:41,220.27,alarma,Obstáculo persistente en la puerta
+18:25:50,229.28,estado,INICIALIZACION
+18:25:50,229.28,alarmas,reconocidas (0x0000)
+18:25:54,232.61,estado,REPOSO
+18:26:31,269.61,estado,FALLO
+18:26:31,269.61,alarma,Dato de planta caducado

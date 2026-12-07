@@ -1,0 +1,8 @@
+Fotos:
+  foto_general.png
+  foto_seguimiento.png
+  foto_puertas.png
+  foto_interior.png
+  foto_maquinas.png
+  foto_contrapeso.png
+Listo: C:\Users\sh110\OneDrive\Documentos\TESIS\results\B26_presentacion

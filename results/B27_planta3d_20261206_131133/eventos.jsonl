@@ -1,0 +1,6 @@
+{"t": 3.393, "evento": "inicio", "enlace": "CODESYS por OPC UA", "edad_anios": 0.0, "friccion_puerta_N": 15.0, "kt": 0.06, "carga_kg": 150.0, "salud_estimada": null}
+{"t": 4.276, "evento": "estado", "estado": "FALLO", "z": 0.0, "alarmas": 12}
+{"t": 5.659, "evento": "reconocer_arranque", "alarmas": 12}
+{"t": 6.095, "evento": "reconocer_arranque", "alarmas": 8}
+{"t": 6.157, "evento": "estado", "estado": "INICIALIZACION", "z": 0.0003, "alarmas": 0}
+{"t": 9.457, "evento": "estado", "estado": "REPOSO", "z": 0.001, "alarmas": 0}

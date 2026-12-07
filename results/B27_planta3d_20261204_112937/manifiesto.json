@@ -1,0 +1,57 @@
+{
+  "run_id": "B27_planta3d_20261204_112937",
+  "etiqueta_evidencia": "salida de cosimulación integrada (planta 3D MuJoCo)",
+  "argumentos": {
+    "url": "opc.tcp://localhost:4840",
+    "sin_plc": true,
+    "edad": 0.0,
+    "semilla": 7,
+    "carga": 150.0,
+    "camara": "seguimiento",
+    "viajes": "3,0,5",
+    "tiempo_max": 120.0,
+    "sin_panel": true,
+    "salida": "results"
+  },
+  "dt_io_s": 0.05,
+  "dt_fisica_s": 0.002,
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "mujoco": "4.1.0",
+  "so": "Windows-11-10.0.26300-SP0",
+  "puerta": {
+    "friccion_N": 15.0,
+    "kt": 0.06
+  },
+  "salud_estimada": null,
+  "resumen": {
+    "enlace": "PLC emulado en Python (demostración, sin CODESYS/FluidSIM)",
+    "viajes_pedidos": "3,0,5",
+    "llegadas": [
+      {
+        "piso": 3,
+        "error_nivel_mm": -1.04,
+        "t_s": 21.52
+      },
+      {
+        "piso": 0,
+        "error_nivel_mm": -0.85,
+        "t_s": 45.65
+      },
+      {
+        "piso": 5,
+        "error_nivel_mm": -1.04,
+        "t_s": 76.64
+      }
+    ],
+    "viajes_completos": 3,
+    "error_nivel_mm_max": 1.04,
+    "latencia_contactor_ms": {
+      "n": 3,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "violacion_invariante": false,
+    "alarmas_final": 0,
+    "aprobado": true
+  }
+}
