@@ -4,6 +4,8 @@ La HMI del celular (WebVisu de CODESYS) es la de OPERACIÓN: llamadas, mantenimi
 Esta HMI de escritorio es la de ADMINISTRACIÓN/SUPERVISIÓN: muestra en una sola pantalla el estado del PLC,
 la seguridad (contactores, cadena, puertas), la tendencia de la cabina, las alarmas decodificadas, la vida
 consumida estimada de cada mecanismo y el registro de accesos de la HMI móvil (usuario y hora).
+La pestaña «Gestión del mantenimiento» (B32, D-24) agrega los indicadores de OE3: energía estimada,
+disponibilidad, incertidumbre del pronóstico (P10–P50–P90), aprovisionamiento e intervenciones.
 
 Es de SOLO LECTURA: nunca escribe en el PLC (restricción R-04/R-11 del monitor predictivo).
 
@@ -25,6 +27,7 @@ import threading
 import time
 from pathlib import Path
 
+from src.hmi_admin import indicadores as I
 from src.hmi_admin import modelo as M
 
 # Paleta (fondo claro, tarjetas blancas, acentos por significado)
@@ -128,6 +131,14 @@ class HMIAdmin:
         self.w_ev.writerow(["hora", "t_s", "tipo", "detalle"])
         self.edad = tk.DoubleVar(value=edad)
         self.estados_vistos = collections.Counter()
+        # indicadores de gestión (OE3, B32)
+        self.cfg_e, self.pol = I.cargar_energia(), I.cargar_politica()
+        self.ref_b29, self.cob_b24 = I.cargar_referencia_b29(), I.cargar_cobertura_b24()
+        self.disp = I.Disponibilidad()
+        self.t_ult = None
+        self.viajes0 = None
+        self.interv_sesion = collections.deque(maxlen=6)
+        self.ultimo = {}
 
         raiz.title("HMI administrativa — Ascensor residencial B25 (solo lectura)")
         raiz.configure(bg=BG)
@@ -171,8 +182,7 @@ class HMIAdmin:
         cuerpo.pack(fill="both", expand=True, padx=8, pady=4)
         for c, peso in enumerate((3, 5, 3)):
             cuerpo.columnconfigure(c, weight=peso)
-        cuerpo.rowconfigure(1, weight=3)
-        cuerpo.rowconfigure(2, weight=3)
+        cuerpo.rowconfigure(1, weight=1)
 
         # fila de indicadores clave
         kpi = tk.Frame(cuerpo, bg=BG)
@@ -180,7 +190,8 @@ class HMIAdmin:
         self.kpis = {}
         for i, (k, t) in enumerate([("piso", "Piso actual"), ("dest", "Destino"), ("z", "Posición (m)"),
                                     ("v", "Velocidad (m/s)"), ("viajes", "Viajes"), ("puerta", "Ciclos de puerta"),
-                                    ("km", "Maniobras KM"), ("ingresos", "Ingresos HMI")]):
+                                    ("km", "Maniobras KM"), ("ingresos", "Ingresos HMI"),
+                                    ("energia", "Energía sesión (kWh)"), ("disp", "Disponibilidad sesión")]):
             kpi.columnconfigure(i, weight=1)
             f = tk.Frame(kpi, bg=CARD, highlightbackground=LINEA, highlightthickness=1)
             f.grid(row=0, column=i, sticky="ew", padx=6, pady=4)
@@ -189,8 +200,28 @@ class HMIAdmin:
             v.pack(anchor="w", padx=10, pady=(0, 4))
             self.kpis[k] = v
 
+        # pestañas: operación (lo de B28) y gestión del mantenimiento (B32)
+        from tkinter import ttk
+        estilo = ttk.Style()
+        estilo.configure("TNotebook", background=BG, borderwidth=0)
+        estilo.configure("TNotebook.Tab", font=(FUENTE, 10, "bold"), padding=(14, 4))
+        nb = ttk.Notebook(cuerpo)
+        nb.grid(row=1, column=0, columnspan=3, sticky="nsew", pady=(2, 0))
+        op = tk.Frame(nb, bg=BG)
+        ge = tk.Frame(nb, bg=BG)
+        nb.add(op, text="Operación y seguridad")
+        nb.add(ge, text="Gestión del mantenimiento")
+        self.nb = nb
+        for marco in (op, ge):
+            for c, peso in enumerate((3, 5, 3)):
+                marco.columnconfigure(c, weight=peso)
+            marco.rowconfigure(0, weight=3)
+            marco.rowconfigure(1, weight=3)
+        cuerpo = op
+        self._construir_gestion(ge)
+
         # seguridad
-        seg = self.tarjeta(cuerpo, "Seguridad y mando", row=1, column=0)
+        seg = self.tarjeta(cuerpo, "Seguridad y mando", row=0, column=0)
         self.luces = {}
         for k, t in [("k1", "K1 subir (contactor confirmado)"), ("k2", "K2 bajar (contactor confirmado)"),
                      ("cad", "Cadena de seguridad cerrada"), ("pa", "Puerta abierta (final de carrera)"),
@@ -208,22 +239,22 @@ class HMIAdmin:
         self.l_fs.pack(anchor="w", pady=(4, 0))
 
         # tendencia
-        ten = self.tarjeta(cuerpo, "Posición de la cabina · últimos 120 s", row=1, column=1)
+        ten = self.tarjeta(cuerpo, "Posición de la cabina · últimos 120 s", row=0, column=1)
         self.cv = tk.Canvas(ten, bg=CARD, highlightthickness=0, height=190)
         self.cv.pack(fill="both", expand=True)
 
         # hueco: pisos y llamadas
-        hue = self.tarjeta(cuerpo, "Hueco y llamadas", row=1, column=2)
+        hue = self.tarjeta(cuerpo, "Hueco y llamadas", row=0, column=2)
         self.cv_h = tk.Canvas(hue, bg=CARD, highlightthickness=0, width=240, height=190)
         self.cv_h.pack(fill="both", expand=True)
 
         # alarmas
-        al = self.tarjeta(cuerpo, "Alarmas", row=2, column=0)
+        al = self.tarjeta(cuerpo, "Alarmas", row=1, column=0)
         self.l_alarmas = tk.Label(al, text="", bg=CARD, fg=TXT, font=(FUENTE, 10), justify="left", anchor="nw")
         self.l_alarmas.pack(fill="both", expand=True, anchor="nw")
 
         # vida consumida
-        vi = self.tarjeta(cuerpo, "Vida consumida estimada por conteo", row=2, column=1)
+        vi = self.tarjeta(cuerpo, "Vida consumida estimada por conteo", row=1, column=1)
         barra = tk.Frame(vi, bg=CARD)
         barra.pack(fill="x")
         tk.Label(barra, text="Edad de la instalación (años):", bg=CARD, fg=SUB, font=(FUENTE, 9)).pack(side="left")
@@ -235,7 +266,7 @@ class HMIAdmin:
         self.cv_v.pack(fill="both", expand=True, pady=(6, 0))
 
         # accesos
-        ac = self.tarjeta(cuerpo, "Accesos a la HMI móvil", row=2, column=2)
+        ac = self.tarjeta(cuerpo, "Accesos a la HMI móvil", row=1, column=2)
         self.l_sesion = tk.Label(ac, text="", bg=CARD, fg=TXT, font=(FUENTE, 10, "bold"), justify="left")
         self.l_sesion.pack(anchor="w")
         self.l_reg = tk.Label(ac, text="", bg=CARD, fg=TXT, font=("Consolas", 10), justify="left", anchor="nw")
@@ -249,6 +280,32 @@ class HMIAdmin:
         self.l_ev.pack(fill="x", padx=10, pady=(0, 3))
         tk.Label(self.raiz, text=f"Solo lectura: esta HMI no escribe en el PLC · Datos simulados · Registro: {self.carpeta}",
                  bg=BG, fg=SUB, font=(FUENTE, 8)).pack(anchor="w", padx=16, pady=(0, 2))
+
+    def _construir_gestion(self, ge):
+        tk = self.tk
+        en = self.tarjeta(ge, "Energía estimada", row=0, column=0)
+        self.l_en = tk.Label(en, text="", bg=CARD, fg=TXT, font=(FUENTE, 10), justify="left", anchor="nw")
+        self.l_en.pack(fill="both", expand=True, anchor="nw")
+        di = self.tarjeta(ge, "Disponibilidad", row=1, column=0)
+        self.l_disp = tk.Label(di, text="", bg=CARD, fg=TXT, font=(FUENTE, 10), justify="left", anchor="nw")
+        self.l_disp.pack(anchor="nw", fill="x")
+        self.l_b29 = tk.Label(di, text="", bg=CARD, fg=TXT, font=("Consolas", 9), justify="left", anchor="nw")
+        self.l_b29.pack(anchor="nw", fill="both", expand=True, pady=(6, 0))
+
+        pr = self.tarjeta(ge, "Salud y vida remanente con incertidumbre (P10 · P50 · P90)", row=0, column=1,
+                          rowspan=2)
+        tk.Label(pr, text="Barra P10–P90 (años) · punto = P50 · roja = plazo + margen · % = vida consumida", bg=CARD, fg=SUB, font=(FUENTE, 8)).pack(anchor="w")
+        self.cv_p = tk.Canvas(pr, bg=CARD, highlightthickness=0, height=300)
+        self.cv_p.pack(fill="both", expand=True, pady=(4, 0))
+        self.l_cob = tk.Label(pr, text="", bg=CARD, fg=SUB, font=(FUENTE, 8), justify="left", wraplength=560)
+        self.l_cob.pack(anchor="w")
+
+        ap = self.tarjeta(ge, "Aprovisionamiento de repuestos", row=0, column=2)
+        self.l_ap = tk.Label(ap, text="", bg=CARD, fg=TXT, font=("Consolas", 9), justify="left", anchor="nw")
+        self.l_ap.pack(fill="both", expand=True, anchor="nw")
+        it = self.tarjeta(ge, "Intervenciones de mantenimiento", row=1, column=2)
+        self.l_it = tk.Label(it, text="", bg=CARD, fg=TXT, font=("Consolas", 9), justify="left", anchor="nw")
+        self.l_it.pack(fill="both", expand=True, anchor="nw")
 
     # ---------- eventos
     def evento(self, tipo, detalle):
@@ -274,6 +331,13 @@ class HMIAdmin:
             if self.ant.get("reg") is not None:
                 self.evento("acceso", reg[0].strip())
             self.ant["reg"] = reg[0]
+        mant = d.get("GVL_HMI.xModoMantenimiento")
+        if mant is not None and mant != self.ant.get("mant"):
+            if self.ant.get("mant") is not None:
+                txt = "entrada a modo mantenimiento" if mant else "fin de modo mantenimiento"
+                self.evento("mantenimiento", txt)
+                self.interv_sesion.appendleft(f"{dt.datetime.now():%H:%M:%S}  {txt}")
+            self.ant["mant"] = mant
         ses = d.get("GVL_HMI.xSesionActiva")
         if ses is not None and ses != self.ant.get("ses"):
             if self.ant.get("ses") is not None:
@@ -307,6 +371,18 @@ class HMIAdmin:
         val = {"piso": g("GVL_HMI.iPisoActual"), "dest": g("GVL_Ordenes.iPisoDestino"), "z": f"{z:.2f}",
                "v": f"{v:+.2f}", "viajes": g("GVL_HMI.udiViajes"), "puerta": g("GVL_HMI.udiCiclosPuerta"),
                "km": g("GVL_HMI.udiManiobrasKM"), "ingresos": g("GVL_HMI.udiIngresos")}
+        # disponibilidad y energía de la sesión (B32)
+        ahora = time.monotonic()
+        if self.t_ult is not None:
+            self.disp.actualizar(est, ahora - self.t_ult, g("GVL_Planta.xCadenaSeguridad"))
+        self.t_ult = ahora
+        viajes = float(g("GVL_HMI.udiViajes") or 0)
+        if self.viajes0 is None or viajes < self.viajes0:
+            self.viajes0 = viajes
+        self.ultimo["energia"] = I.energia(self.cfg_e, viajes - self.viajes0, (ahora - self.t0) / 3600.0)
+        e_s, dv = self.ultimo["energia"]["sesion_kwh"], self.disp.valor
+        val["energia"] = None if e_s is None else f"{e_s:.3f}"
+        val["disp"] = None if dv is None else f"{100 * dv:.1f} %"
         for k, x in val.items():
             self.kpis[k].configure(text="—" if x is None else str(x))
 
@@ -348,9 +424,11 @@ class HMIAdmin:
             edad = float(self.edad.get())
         except Exception:
             edad = 0.0
-        self.dibujar_vida(M.vida_consumida(self.mec, self.uso, edad, float(g("GVL_HMI.udiViajes") or 0),
-                                           float(g("GVL_HMI.udiCiclosPuerta") or 0),
-                                           float(g("GVL_HMI.udiManiobrasKM") or 0)))
+        filas_vida = M.vida_consumida(self.mec, self.uso, edad, float(g("GVL_HMI.udiViajes") or 0),
+                                      float(g("GVL_HMI.udiCiclosPuerta") or 0),
+                                      float(g("GVL_HMI.udiManiobrasKM") or 0))
+        self.dibujar_vida(filas_vida)
+        self.pintar_gestion(I.pronostico(filas_vida, self.mec, self.uso, self.pol))
         # accesos
         ses = g("GVL_HMI.xSesionActiva")
         usuario = (g("GVL_HMI.sUsuarioActivo") or "").strip()
@@ -359,6 +437,80 @@ class HMIAdmin:
         reg = [r for r in (g("GVL_HMI.aRegistro") or []) if r and r.strip()]
         self.l_reg.configure(text="Hora      Usuario\n" + ("\n".join(r.strip() for r in reg) if reg else "(sin ingresos registrados)"))
         self.l_ev.configure(text="\n".join(list(self.eventos)[:3]) or "(sin eventos todavía)")
+
+    def pintar_gestion(self, pron):
+        self.ultimo["pronostico"] = pron
+        e = self.ultimo.get("energia") or {}
+        if e.get("dia_kwh") is None:
+            self.l_en.configure(text="Sin datos de energía por viaje (falta results/B22_*).")
+        else:
+            self.l_en.configure(text=(
+                f"Sesión: {e['sesion_kwh']:.3f} kWh\n\n"
+                f"Proyección diaria con {self.cfg_e['viajes_dia']:.0f} viajes/día:\n"
+                f"  tracción   {e['traccion_dia_kwh']:5.2f} kWh/día\n"
+                f"  auxiliares {e['aux_dia_kwh']:5.2f} kWh/día\n"
+                f"  total      {e['dia_kwh']:5.2f} kWh/día ≈ {30 * e['dia_kwh']:.0f} kWh/mes\n\n"
+                f"{1000 * self.cfg_e['kwh_viaje']:.1f} Wh por viaje: media de los seis casos de B22;\n"
+                f"auxiliares {1000 * self.cfg_e['kw_aux']:.0f} W en espera. Estimación del modelo, no medición."))
+        dv = self.disp.valor
+        self.l_disp.configure(text=("Sesión observada: " + ("—" if dv is None else f"{100 * dv:.2f} %") +
+                                    "\n(tiempo fuera de FALLO, MANTENIMIENTO y cadena abierta)"),
+                              fg=OK if (dv or 0) >= 0.98 else AVISO if dv else TXT)
+        if self.ref_b29:
+            nom = {"correctiva": "Correctiva", "preventiva": "Preventiva", "condicion": "Por condición",
+                   "predictiva": "Predictiva+inv.", "sin_informacion": "Sin información"}
+            lin = ["Escenario Monte Carlo B29 (10 años):", "Política          Disp.   Parada  Interv/año"]
+            for r in self.ref_b29:
+                if r["horizonte"] == 10:
+                    lin.append(f"{nom.get(r['politica'], r['politica']):<17}{100 * r['disponibilidad']:6.2f}%"
+                               f"{r['parada_dias']:7.0f} d{r['intervenciones_anio']:8.2f}")
+            self.l_b29.configure(text="\n".join(lin))
+        else:
+            self.l_b29.configure(text="(sin resultados B29)")
+        self.dibujar_pronostico(pron)
+        cob = [f"{k[:3]} {v:.2f}" for k, v in self.cob_b24.items()]
+        self.l_cob.configure(text=("Intervalo por dispersión del proceso gamma sobre el daño estimado por conteo "
+                                   "(misma regla que la política predictiva de B29). Cobertura del intervalo de 80 % "
+                                   "del modelo con sensores en B24 (datos sintéticos): " + ", ".join(cob)))
+        urg = sorted(pron, key=lambda r: (-r["nivel"], r["fecha_pedido"]))
+        lin = [f"Plazo {self.pol['plazo']:.0f} d · pedir si P10 ≤ plazo + {self.pol['margen']:.0f} d", "",
+               f"  {'Repuesto':<25} Fecha de pedido"]
+        for r in urg:
+            marca = {3: "■", 2: "■", 1: "▲", 0: "·"}[r["nivel"]]
+            cuando = "HOY" if r["nivel"] >= 2 else f"{r['fecha_pedido']:%Y-%m-%d}"
+            lin.append(f"{marca} {r['nombre'][:25]:<25} {cuando}")
+        lin += ["", "■ pedir ya  ▲ preparar (≤180 d)  · nada"]
+        self.l_ap.configure(text="\n".join(lin))
+        lin = ["Próximas sustituciones recomendadas:"]
+        for r in I.proximas_intervenciones(pron, 5):
+            lin.append(f"  {r['fecha_intervencion']:%Y-%m-%d}  {r['nombre']}")
+        lin += ["", "Modo mantenimiento en esta sesión:"]
+        lin += [f"  {x}" for x in self.interv_sesion] or ["  (sin entradas)"]
+        self.l_it.configure(text="\n".join(lin))
+
+    def dibujar_pronostico(self, pron):
+        cv = self.cv_p
+        cv.delete("all")
+        w, alto = max(cv.winfo_width(), 420), max(cv.winfo_height(), 280)
+        x0, x1 = 225, w - 70
+        fila_h = max(20, min(34, (alto - 30) // max(1, len(pron))))
+        amax = 10.0  # años en el eje
+        esc = lambda a: x0 + (x1 - x0) * min(max(a, 0.0), amax) / amax
+        for a in range(0, 11, 2):
+            cv.create_line(esc(a), 4, esc(a), 8 + fila_h * len(pron), fill=LINEA)
+            cv.create_text(esc(a), 16 + fila_h * len(pron), text=f"{a} a", fill=SUB, font=(FUENTE, 8))
+        lim = (self.pol["plazo"] + self.pol["margen"]) / 365.0
+        cv.create_line(esc(lim), 4, esc(lim), 8 + fila_h * len(pron), fill=MAL, dash=(3, 2))
+        col = {0: OK, 1: AVISO, 2: MAL, 3: MAL}
+        for i, r in enumerate(pron):
+            y = 8 + i * fila_h + fila_h / 2
+            cv.create_text(6, y, text=r["nombre"], fill=TXT, font=(FUENTE, 9), anchor="w")
+            cv.create_text(x0 - 8, y, text=f"{100 * r['danio']:.0f} %", fill=SUB, font=(FUENTE, 8), anchor="e")
+            p10, p50, p90 = (r[k] / 365.0 for k in ("p10_d", "p50_d", "p90_d"))
+            cv.create_rectangle(esc(p10), y - 5, esc(p90), y + 5, fill=col[r["nivel"]], outline="")
+            cv.create_oval(esc(p50) - 4, y - 4, esc(p50) + 4, y + 4, fill="white", outline=TXT)
+            mas = "+" if p90 > amax else ""
+            cv.create_text(x1 + 6, y, text=f"{p50:.1f} a{mas}", fill=TXT, font=(FUENTE, 8), anchor="w")
 
     def dibujar_tendencia(self, t, h):
         cv = self.cv
@@ -424,7 +576,11 @@ class HMIAdmin:
         self.lector.fin = True
         resumen = {"fuente": self.lector.nombre, "duracion_s": round(time.monotonic() - self.t0, 1),
                    "eventos": self.n_eventos, "estados_observados": dict(self.estados_vistos),
-                   "edad_instalacion_anios": self.edad.get(), "solo_lectura": True}
+                   "edad_instalacion_anios": self.edad.get(), "solo_lectura": True,
+                   "disponibilidad_sesion": self.disp.valor,
+                   "energia_sesion_kwh": (self.ultimo.get("energia") or {}).get("sesion_kwh"),
+                   "pronostico": [{k: (str(v) if isinstance(v, dt.date) else v) for k, v in r.items()}
+                                  for r in self.ultimo.get("pronostico", [])]}
         (self.carpeta / "resumen.json").write_text(json.dumps(resumen, indent=2, ensure_ascii=False), encoding="utf-8")
         self.f_ev.close()
         self.raiz.destroy()

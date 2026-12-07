@@ -1,4 +1,4 @@
-# Estado del trabajo — 2026-12-06 19:10 (víspera de la radicación)
+# Estado del trabajo — 2026-12-07 07:30 (día de la radicación)
 
 ## Dónde está cada cosa
 * **PC de la autora:** `Documentos\TESIS\`, copia completa y sincronizada con el repositorio. Las únicas exclusiones son las intencionales:
@@ -10,13 +10,13 @@
   * Rama principal: `main`, que se actualiza desde `desarrollo` mediante una solicitud de integración (*pull request*).
 * **Proyecto del PLC:** `codesys\B25_integracion.project`. Está cargado en el runtime con aplicación de inicio, así que arranca solo al dar Start al PLC.
 
-## Objetivos
+## Objetivos (redacción del documento de grado; no se modifica)
 | Objetivo | Estado | Evidencia principal |
 |---|---|---|
-| OE1 Modelo de planta y degradación | Cerrado | `results/B22_*`, `results/B24_*`, D-08, D-13 |
-| OE2 Cosimulación Python–PLC–FluidSIM | Cerrado (FluidSIM solo lectura, D-19) | `docs/pruebas/B28_tres_apps.md` |
-| OE3 HMI dual (celular WebVisu + administrativa Python + VIS_Admin) | Cerrado | `docs/pruebas/B30_botonera_pilotos_fallas.md` (11/11), D-20, D-21, D-23 |
-| OE4 Monte Carlo pareado de cinco políticas | Cerrado | `results/B29_montecarlo_20261206_141727/LEEME.md`, D-22 |
+| OE1 Matriz trazable de variables, modos de falla, restricciones de seguridad y fuentes | Cerrado (fichas E-01/E-02 por completar) | `docs/matriz_OE1.xlsx` (B32), D-24 |
+| OE2 Cosimulación Python–CODESYS–FluidSIM con operación, sensado externo, degradación y estimación de condición y RUL | Cerrado (FluidSIM solo lectura, D-19; datos sintéticos) | `docs/pruebas/B28_tres_apps.md`, `results/B22_*`, `results/B24_*` |
+| OE3 HMI técnica y administrativa con energía, disponibilidad, salud, incertidumbre, aprovisionamiento e intervenciones | Cerrado | `docs/pruebas/B30_botonera_pilotos_fallas.md` (11/11), `docs/pruebas/B32_indicadores_gestion.md` (7/7), D-24 |
+| OE4 Pruebas funcionales y Monte Carlo pareado de cuatro políticas (+ contraste) a 5 y 10 años | Cerrado | `docs/pruebas/B23_*`, `results/B29_montecarlo_*`, D-22 |
 
 ## Evidencia audiovisual
 * **Video de la cosimulación completa (B31, 7 min):** `results/B31_video/B31_cosimulacion_20261206_185844_editado.mp4`. Muestra:
@@ -37,5 +37,7 @@
 
 ## Pendientes
 * Prueba final desde el celular de la autora con las pantallas nuevas.
+* Completar las fichas E-01 y E-02 (pestaña «Fichas de evidencia» de `docs/matriz_OE1.xlsx`).
+* R-12: probar el disparo del sobrerrecorrido (hoy solo se revisó la señalización).
 * Redacción del documento de tesis con base en `docs/DECISIONES.md`, `docs/pruebas/` y los LEEME de resultados.
 * Licencias: falta captura del gestor de licencias de CODESYS SP9 y de FluidSIM (ver `INVENTARIO.md`).

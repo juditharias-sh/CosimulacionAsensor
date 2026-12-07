@@ -10,4 +10,4 @@ La matriz de trabajo se mantiene en una hoja de cálculo con cinco pestañas:
 
 Componentes con pronóstico: tracción T-01 a T-06 (reductor, aceite, rodamientos, devanado, contactores, viaje); puertas P-01 a P-04 (motor del operador, correa, rodillos, contacto de enclavamiento); transversales X-01 a X-03 (calidad del dato, utilización, energía).
 
-Cuando la matriz quede validada, se exporta a `docs/matriz_OE1.xlsx` y se versiona aquí.
+La matriz está en `docs/matriz_OE1.xlsx` (B32, D-24). Se genera desde los archivos versionados con `python -m src.analisis.generar_matriz_oe1`; incluye además una pestaña con el contrato de señales. Las fichas E-01 y E-02 quedan pendientes de completar por la autora.

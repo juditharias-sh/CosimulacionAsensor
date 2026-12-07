@@ -129,3 +129,13 @@ Prueba B21c aprobada (10/10, 110–326 ms): Python (OPC UA) ⇄ CODESYS SP9 (run
 * **VIS_Fallas** es la página de diagnóstico. Tiene cinco pilotos de estado (Reposo, Viaje, Puertas, Falla, Mant) y ocho lámparas rojas, una por flag de falla (D-21 más `xViolacionInvariante`), cada una con su rótulo. Abajo, la navegación Operación / Reconocer / Salir. También se llega desde VIS_Admin (botón FALLAS Y PILOTOS).
 * Se activa «Emplear cadenas Unicode» en el gestor de visualización para que los símbolos se vean en el IDE y en la WebVisu. Requiere descarga completa (no basta el cambio en línea).
 * Verificación: `docs/pruebas/B30_botonera_pilotos_fallas.md` (11/11).
+
+## D-24 · 2026-12-07 · B32: indicadores de gestión en la HMI administrativa y matriz OE1 consolidada
+* **HMI administrativa (OE3).** Nueva pestaña «Gestión del mantenimiento» (`src/hmi_admin/indicadores.py`), de solo lectura (R-04), con los indicadores que nombra el objetivo:
+  * **Energía estimada**: energía de red por viaje = media de los seis casos de `results/B22_*/casos_traccion.csv` (≈ 5,5 Wh) más 150 W de auxiliares en espera (supuesto). Se muestra la de la sesión y la proyección diaria con 400 viajes/día, con tracción y auxiliares por separado (guía §3.4). Es estimación del modelo, no medición.
+  * **Disponibilidad**: fracción del tiempo observado fuera de FALLO, MANTENIMIENTO y cadena abierta; al lado, la disponibilidad media de cada política en el Monte Carlo B29 (10 años) como referencia de escenario.
+  * **Incertidumbre del pronóstico**: vida remanente P10–P50–P90 por mecanismo con la misma regla de la política predictiva de B29 (dispersión del proceso gamma sobre el daño estimado por conteo). Se informa la cobertura empírica del intervalo de 80 % de B24 como referencia.
+  * **Aprovisionamiento**: fecha de pedido cuando P10 ≤ plazo (90 d) + margen (30 d), igual que en B29.
+  * **Intervenciones de mantenimiento**: próximas sustituciones recomendadas (P10 ≤ 30 d) y entradas/salidas del modo mantenimiento del PLC registradas en la sesión.
+  * Limitación declarada: la HMI no recibe el daño estimado por los sensores (eso queda en el núcleo B24); usa el daño por conteo de exposición, así que el intervalo solo refleja la variabilidad del desgaste futuro.
+* **Matriz OE1** consolidada en `docs/matriz_OE1.xlsx`, generada desde los archivos versionados con `python -m src.analisis.generar_matriz_oe1`: matriz de 12 filas (9 mecanismos + 3 transversales), 12 restricciones R-01 a R-12 con requisito → decisión → prueba → evidencia, observabilidad, fichas de evidencia (E-01 y E-02 quedan pendientes de completar por la autora), ficha paramétrica y contrato de señales. R-12 (sobrerrecorrido) queda parcial: la señalización se revisó, el disparo no se probó.
