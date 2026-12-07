@@ -75,6 +75,10 @@ Orden de arranque: Start PLC → FluidSIM con el circuito y Play → lanzador. E
 | Grabar de nuevo la pantalla (7 min) | `src/visualizacion/grabar_pantalla_B31.bat` |
 | Estado general y arranque | `docs/ESTADO_SESION.md` |
 
+### B32 — Indicadores de gestión (OE3) y matriz OE1
+* `py -m src.hmi_admin.hmi_admin --edad 3` (o `--demo`): pestaña «Gestión del mantenimiento» con energía estimada, disponibilidad, vida remanente P10–P50–P90, aprovisionamiento e intervenciones (D-24). Solo lectura.
+* `python -m src.analisis.generar_matriz_oe1` regenera `docs/matriz_OE1.xlsx` (matriz trazable, restricciones R-01 a R-12, observabilidad, fichas, ficha paramétrica, contrato de señales).
+
 ### OE4 — Monte Carlo pareado de políticas (B29)
 ```
 python -m src.politicas.montecarlo --sensibilidad   # ≈ 45 s, results/B29_montecarlo_<marca>/

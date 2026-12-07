@@ -7,3 +7,5 @@ pyyaml
 pytest==9.1.1
 # Integración OPC UA (equipo Windows; versión a fijar tras la prueba del Bloque 2.1)
 asyncua
+# Matriz OE1 en hoja de calculo (B32)
+openpyxl
