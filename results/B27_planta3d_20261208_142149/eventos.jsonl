@@ -1,0 +1,43 @@
+{"t": 9.678, "evento": "inicio", "enlace": "CODESYS por OPC UA", "edad_anios": 1.0, "friccion_puerta_N": 21.04, "kt": 0.0597, "carga_kg": 150.0, "salud_estimada": {"T01_engranajes": 1.0, "T02_aceite": 0.83, "T03_rodamientos": 0.97, "T04_devanado": 0.97, "T05_contactores": 0.73, "P01_motor_puerta": 0.9, "P02_correa": 0.96, "P03_rodillos": 0.89, "P04_contacto_enclavamiento": 0.94}}
+{"t": 10.728, "evento": "estado", "estado": "FALLO", "z": 0.0, "alarmas": 4}
+{"t": 11.96, "evento": "reconocer_arranque", "alarmas": 4}
+{"t": 12.021, "evento": "estado", "estado": "INICIALIZACION", "z": 0.0003, "alarmas": 0}
+{"t": 15.329, "evento": "estado", "estado": "REPOSO", "z": 0.0009, "alarmas": 0}
+{"t": 15.331, "evento": "llamada_secuencia", "piso": 3, "via": "IndexRange"}
+{"t": 15.392, "evento": "estado", "estado": "MARCHA", "z": 0.0009, "alarmas": 0}
+{"t": 15.516, "evento": "confirmacion_contactor", "contactor": "K1_subir", "latencia_ms": 61.7}
+{"t": 27.77, "evento": "estado", "estado": "LLEGADA", "z": 8.0923, "alarmas": 0}
+{"t": 27.827, "evento": "estado", "estado": "APERTURA", "z": 8.0924, "alarmas": 0}
+{"t": 30.517, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 8.0929, "alarmas": 0}
+{"t": 30.517, "evento": "llegada", "piso": 3, "error_nivel_mm": -7.13}
+{"t": 34.569, "evento": "estado", "estado": "CIERRE", "z": 8.0936, "alarmas": 0}
+{"t": 37.879, "evento": "estado", "estado": "REPOSO", "z": 8.0943, "alarmas": 0}
+{"t": 37.881, "evento": "llamada_secuencia", "piso": 0, "via": "IndexRange"}
+{"t": 37.944, "evento": "estado", "estado": "MARCHA", "z": 8.0943, "alarmas": 0}
+{"t": 38.005, "evento": "confirmacion_contactor", "contactor": "K2_bajar", "latencia_ms": 61.3}
+{"t": 50.187, "evento": "estado", "estado": "LLEGADA", "z": 0.0076, "alarmas": 0}
+{"t": 50.249, "evento": "estado", "estado": "APERTURA", "z": 0.0076, "alarmas": 0}
+{"t": 52.939, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 0.0081, "alarmas": 0}
+{"t": 52.94, "evento": "llegada", "piso": 0, "error_nivel_mm": 8.12}
+{"t": 56.976, "evento": "estado", "estado": "CIERRE", "z": 0.0089, "alarmas": 0}
+{"t": 60.287, "evento": "estado", "estado": "REPOSO", "z": 0.0095, "alarmas": 0}
+{"t": 60.289, "evento": "llamada_secuencia", "piso": 5, "via": "IndexRange"}
+{"t": 60.352, "evento": "estado", "estado": "MARCHA", "z": 0.0095, "alarmas": 0}
+{"t": 60.475, "evento": "confirmacion_contactor", "contactor": "K1_subir", "latencia_ms": 63.0}
+{"t": 79.447, "evento": "estado", "estado": "LLEGADA", "z": 13.4928, "alarmas": 0}
+{"t": 79.507, "evento": "estado", "estado": "APERTURA", "z": 13.4928, "alarmas": 0}
+{"t": 82.201, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 13.4933, "alarmas": 0}
+{"t": 82.202, "evento": "llegada", "piso": 5, "error_nivel_mm": -6.66}
+{"t": 86.252, "evento": "estado", "estado": "CIERRE", "z": 13.4941, "alarmas": 0}
+{"t": 89.56, "evento": "estado", "estado": "REPOSO", "z": 13.4947, "alarmas": 0}
+{"t": 89.561, "evento": "llamada_secuencia", "piso": 2, "via": "IndexRange"}
+{"t": 89.624, "evento": "estado", "estado": "MARCHA", "z": 13.4947, "alarmas": 0}
+{"t": 89.687, "evento": "confirmacion_contactor", "contactor": "K2_bajar", "latencia_ms": 63.6}
+{"t": 101.846, "evento": "estado", "estado": "LLEGADA", "z": 5.4077, "alarmas": 0}
+{"t": 101.908, "evento": "estado", "estado": "APERTURA", "z": 5.4076, "alarmas": 0}
+{"t": 104.594, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 5.4082, "alarmas": 0}
+{"t": 104.595, "evento": "llegada", "piso": 2, "error_nivel_mm": 8.15}
+{"t": 108.596, "evento": "estado", "estado": "CIERRE", "z": 5.4089, "alarmas": 0}
+{"t": 111.971, "evento": "estado", "estado": "REPOSO", "z": 5.4095, "alarmas": 0}
+{"t": 111.971, "evento": "fin_secuencia"}
+{"t": 112.031, "evento": "resumen", "enlace": "CODESYS por OPC UA", "viajes_pedidos": "3,0,5,2", "llegadas": [{"piso": 3, "error_nivel_mm": -7.13, "t_s": 30.51}, {"piso": 0, "error_nivel_mm": 8.12, "t_s": 52.93}, {"piso": 5, "error_nivel_mm": -6.66, "t_s": 82.19}, {"piso": 2, "error_nivel_mm": 8.15, "t_s": 104.59}], "viajes_completos": 4, "error_nivel_mm_max": 8.15, "latencia_contactor_ms": {"n": 4, "min": 61.3, "max": 63.6}, "violacion_invariante": false, "alarmas_final": 0, "aprobado": true}

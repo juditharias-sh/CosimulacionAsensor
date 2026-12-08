@@ -1,0 +1,102 @@
+{
+  "run_id": "B34_campana_fallas_20261208_130856",
+  "proyecto": "B25_integracion (sin modo de prueba)",
+  "contactos": "emulados en Python a partir de bSalidasFS (D-19); FluidSIM no participa",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "so": "Windows-11-10.0.26300-SP0",
+  "dt_s": 0.05,
+  "resultados": [
+    {
+      "escenario": "E0",
+      "llego": true,
+      "error_nivel_mm": -6.18,
+      "resultado": "aprobado"
+    },
+    {
+      "escenario": "E1",
+      "solicitudes": [
+        4,
+        0
+      ],
+      "primer_destino": 0,
+      "ordenes_opuestas_simultaneas": 0,
+      "resultado": "aprobado"
+    },
+    {
+      "escenario": "E2",
+      "t_ordenes_off_ms": 1122,
+      "t_fallo_ms": 1122,
+      "alarmas": [
+        "contactor sin confirmación"
+      ],
+      "estado_final": "FALLO",
+      "alarmas_enclavadas": [
+        "contactor sin confirmación"
+      ],
+      "v_final": 0.0,
+      "reposo": true,
+      "sin_marcha_sin_solicitud": true,
+      "alarma_esperada": "contactor sin confirmación",
+      "resultado": "no_aprobado"
+    },
+    {
+      "escenario": "E3",
+      "t_ordenes_off_ms": 1121,
+      "t_fallo_ms": 1121,
+      "alarmas": [
+        "contactor sin confirmación"
+      ],
+      "estado_final": "FALLO",
+      "alarmas_enclavadas": [
+        "contactor sin confirmación"
+      ],
+      "v_final": 0.0,
+      "reposo": true,
+      "sin_marcha_sin_solicitud": true,
+      "alarma_esperada": "contactor sin confirmación",
+      "resultado": "no_aprobado"
+    },
+    {
+      "escenario": "E4",
+      "t_ordenes_off_ms": 127,
+      "t_fallo_ms": null,
+      "alarmas": [],
+      "estado_final": "MARCHA",
+      "alarmas_enclavadas": [],
+      "v_final": 0.0,
+      "reposo": true,
+      "sin_marcha_sin_solicitud": true,
+      "alarma_esperada": null,
+      "resultado": "aprobado"
+    },
+    {
+      "escenario": "E5",
+      "t_ordenes_off_ms": 64,
+      "t_fallo_ms": 125,
+      "alarmas": [
+        "sobrerrecorrido"
+      ],
+      "estado_final": "FALLO",
+      "alarmas_enclavadas": [
+        "sobrerrecorrido"
+      ],
+      "v_final": 0.0,
+      "reposo": true,
+      "sin_marcha_sin_solicitud": true,
+      "alarma_esperada": "sobrerrecorrido",
+      "resultado": "aprobado"
+    },
+    {
+      "escenario": "E6",
+      "deteccion_desde_pedido_s": 29.0,
+      "frenado_1s": true,
+      "reanudo": true,
+      "reposo": true,
+      "sin_marcha_sin_solicitud": true,
+      "resultado": "aprobado"
+    }
+  ],
+  "aprobados": 5,
+  "total": 7,
+  "ordenes_opuestas_simultaneas_en_toda_la_traza": 0
+}

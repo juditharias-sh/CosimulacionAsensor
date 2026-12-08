@@ -1,0 +1,22 @@
+{
+  "fuente": "B24_nucleo_predictivo_20261203_183122",
+  "argumentos_fuente": {
+    "entrenamiento": 30,
+    "prueba": 10,
+    "anios": 30,
+    "procesos": 2,
+    "semilla": 20261203,
+    "min_vidas": 10,
+    "reusar": "datos/ de la corrida 20261203_182431 (misma semilla y argumentos; simulación determinista, regenerable sin --reusar). Las corridas 182431 y 183002 (modelos preliminares) se reemplazaron por esta."
+  },
+  "plazo_dias": 90.0,
+  "ventana_dias": [
+    90.0,
+    270.0
+  ],
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "scikit-learn": "1.9.1",
+  "scikit-learn_fuente": "1.9.1"
+}

@@ -1,0 +1,15 @@
+{
+  "video": "B31_cosimulacion_20261206_192126.mp4",
+  "inicio": "20261206_192126",
+  "duracion_s": 420.8,
+  "cuadros": 3360,
+  "fps": 8.0,
+  "resolucion_captura": [
+    1920,
+    1080
+  ],
+  "resolucion_video": [
+    1600,
+    832
+  ]
+}

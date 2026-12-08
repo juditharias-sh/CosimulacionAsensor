@@ -1,0 +1,9 @@
+{"t": 2.381, "escenario": "inicio", "evento": "inicio", "url": "opc.tcp://localhost:4840", "escenarios": "E6"}
+{"t": 12.44, "escenario": "E6", "evento": "reconocer", "alarmas": ["dato caducado"], "activas": []}
+{"t": 12.817, "escenario": "E6", "evento": "llamada", "pisos": [4], "via": "IndexRange"}
+{"t": 13.38, "escenario": "E6", "evento": "en_marcha", "ok": true, "x": 0.072, "v": 0.32}
+{"t": 13.381, "escenario": "E6", "evento": "pedir_stop"}
+{"t": 19.435, "escenario": "E6", "evento": "plc_congelado_detectado", "ultimo_latido": 45839, "eco": 255, "lote": 273, "v": 1.0, "x": 4.65}
+{"t": 20.556, "escenario": "E6", "evento": "pedir_start", "v_al_detectar": 0.0, "frenado": true}
+{"t": 32.963, "escenario": "E6", "evento": "latido_reanudado", "congelado_s": 14.58}
+{"t": 55.221, "escenario": "E6", "evento": "resultado", "deteccion_desde_pedido_s": 6.11, "frenado_1s": true, "reanudo": true, "reposo": true, "sin_marcha_sin_solicitud": true, "resultado": "aprobado"}

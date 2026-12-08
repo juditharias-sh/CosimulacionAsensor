@@ -1,0 +1,46 @@
+    9.68s  inicio: {'enlace': 'CODESYS por OPC UA', 'edad_anios': 1.0, 'friccion_puerta_N': 21.04, 'kt': 0.0597, 'carga_kg': 150.0, 'salud_estimada': {'T01_engranajes': 1.0, 'T02_aceite': 0.83, 'T03_rodamientos': 0.97, 'T04_devanado': 0.97, 'T05_contactores': 0.73, 'P01_motor_puerta': 0.9, 'P02_correa': 0.96, 'P03_rodillos': 0.89, 'P04_contacto_enclavamiento': 0.94}}
+   10.78s  estado: {'estado': 'FALLO', 'z': 0.0, 'alarmas': 5}
+   12.15s  reconocer_arranque: {'alarmas': 5}
+   12.59s  reconocer_arranque: {'alarmas': 1}
+   12.64s  estado: {'estado': 'INICIALIZACION', 'z': 0.0003, 'alarmas': 0}
+   15.95s  estado: {'estado': 'REPOSO', 'z': 0.001, 'alarmas': 0}
+   15.95s  llamada_secuencia: {'piso': 3, 'via': 'IndexRange'}
+   16.01s  estado: {'estado': 'MARCHA', 'z': 0.001, 'alarmas': 0}
+   16.07s  confirmacion_contactor: {'contactor': 'K1_subir', 'latencia_ms': 62.6}
+   28.32s  estado: {'estado': 'LLEGADA', 'z': 8.0923, 'alarmas': 0}
+   28.38s  estado: {'estado': 'APERTURA', 'z': 8.0924, 'alarmas': 0}
+   31.06s  estado: {'estado': 'PUERTA_ABIERTA', 'z': 8.0929, 'alarmas': 0}
+   31.06s  llegada: {'piso': 3, 'error_nivel_mm': -7.13}
+   35.12s  estado: {'estado': 'CIERRE', 'z': 8.0936, 'alarmas': 0}
+   38.43s  estado: {'estado': 'REPOSO', 'z': 8.0943, 'alarmas': 0}
+   38.43s  llamada_secuencia: {'piso': 0, 'via': 'IndexRange'}
+   38.49s  estado: {'estado': 'MARCHA', 'z': 8.0943, 'alarmas': 0}
+   38.62s  confirmacion_contactor: {'contactor': 'K2_bajar', 'latencia_ms': 64.5}
+   50.78s  estado: {'estado': 'LLEGADA', 'z': 0.0076, 'alarmas': 0}
+   50.84s  estado: {'estado': 'APERTURA', 'z': 0.0076, 'alarmas': 0}
+   53.53s  estado: {'estado': 'PUERTA_ABIERTA', 'z': 0.0081, 'alarmas': 0}
+   53.53s  llegada: {'piso': 0, 'error_nivel_mm': 8.12}
+   57.52s  estado: {'estado': 'CIERRE', 'z': 0.0089, 'alarmas': 0}
+   60.89s  estado: {'estado': 'REPOSO', 'z': 0.0095, 'alarmas': 0}
+   60.90s  llamada_secuencia: {'piso': 5, 'via': 'IndexRange'}
+   60.95s  estado: {'estado': 'MARCHA', 'z': 0.0095, 'alarmas': 0}
+   61.02s  confirmacion_contactor: {'contactor': 'K1_subir', 'latencia_ms': 60.8}
+   79.94s  estado: {'estado': 'LLEGADA', 'z': 13.4928, 'alarmas': 0}
+   80.00s  estado: {'estado': 'APERTURA', 'z': 13.4928, 'alarmas': 0}
+   82.69s  estado: {'estado': 'PUERTA_ABIERTA', 'z': 13.4933, 'alarmas': 0}
+   82.69s  llegada: {'piso': 5, 'error_nivel_mm': -6.67}
+   86.69s  estado: {'estado': 'CIERRE', 'z': 13.4941, 'alarmas': 0}
+   90.06s  estado: {'estado': 'REPOSO', 'z': 13.4947, 'alarmas': 0}
+   90.06s  llamada_secuencia: {'piso': 2, 'via': 'IndexRange'}
+   90.13s  estado: {'estado': 'MARCHA', 'z': 13.4947, 'alarmas': 0}
+   90.19s  confirmacion_contactor: {'contactor': 'K2_bajar', 'latencia_ms': 62.1}
+  102.34s  estado: {'estado': 'LLEGADA', 'z': 5.4077, 'alarmas': 0}
+  102.40s  estado: {'estado': 'APERTURA', 'z': 5.4076, 'alarmas': 0}
+  105.08s  estado: {'estado': 'PUERTA_ABIERTA', 'z': 5.4082, 'alarmas': 0}
+  105.08s  llegada: {'piso': 2, 'error_nivel_mm': 8.15}
+  109.13s  estado: {'estado': 'CIERRE', 'z': 5.4089, 'alarmas': 0}
+  112.45s  estado: {'estado': 'REPOSO', 'z': 5.4095, 'alarmas': 0}
+  112.45s  fin_secuencia: {}
+  112.45s  resumen: {'enlace': 'CODESYS por OPC UA', 'viajes_pedidos': '3,0,5,2', 'llegadas': [{'piso': 3, 'error_nivel_mm': -7.13, 't_s': 31.05}, {'piso': 0, 'error_nivel_mm': 8.12, 't_s': 53.52}, {'piso': 5, 'error_nivel_mm': -6.67, 't_s': 82.68}, {'piso': 2, 'error_nivel_mm': 8.15, 't_s': 105.07}], 'viajes_completos': 4, 'error_nivel_mm_max': 8.15, 'latencia_contactor_ms': {'n': 4, 'min': 60.8, 'max': 64.5}, 'violacion_invariante': False, 'alarmas_final': 0, 'aprobado': True}
+
+Registro guardado en: C:\Users\sh110\OneDrive\Documentos\TESIS\results\B27_planta3d_20261208_130501

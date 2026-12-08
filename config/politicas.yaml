@@ -1,7 +1,7 @@
 # OE4 · Parámetros de las políticas de mantenimiento y de costos (guía §8).
 # TODOS los valores son "supuesto de escenario" (unidades monetarias genéricas, u.m.) hasta vincularlos a
 # cotizaciones reales. Se someten a sensibilidad (src/politicas/montecarlo.py --sensibilidad).
-version: "0.1-supuestos-2026-12-06"
+version: "0.2-tablas-2026-12-08"
 
 simulacion:
   replicas: 400          # réplicas pareadas (números aleatorios comunes entre políticas)
@@ -42,8 +42,22 @@ costos:
   monitoreo_anual: 400         # u.m./año de sensores externos + análisis (solo políticas que miden)
 
 politicas:
-  preventiva:                  # sustitución por calendario de exposición (tablas)
-    fraccion_vida: 0.70        # sustituye al 70 % de la vida media
+  preventiva_sintetica:        # D05: regla sintética, sustituye al 70 % de la vida media del propio generador
+    fraccion_vida: 0.70
+  preventiva_tablas:           # D-26: intervalos de fabricantes y normas, independientes del generador
+    # unidad: meses | anios (calendario) o la unidad del reloj del mecanismo (horas_motor, maniobras, ciclos_puerta).
+    # valor null: sin cambio programado; el mecanismo queda en mantenimiento correctivo dentro de esta política.
+    intervalos:
+      T01_engranajes:   {valor: null, unidad: null, fuente: "SEW-Eurodrive: con factor de servicio 1 el reductor se dimensiona para resistencia a fatiga; sin cambio programado"}
+      T02_aceite:       {valor: 18, unidad: meses, fuente: "Torin; Hollister-Whitney B1150 Rev. D (2018)"}
+      T03_rodamientos:  {valor: 12500, unidad: horas_motor, fuente: "Siemens 1FT7: 25 000 h, reducidas a la mitad por inversiones frecuentes de giro"}
+      T04_devanado:     {valor: 20000, unidad: horas_motor, fuente: "Vida térmica del aislamiento según IEEE, citada por Regal Rexnord"}
+      T05_contactores:  {valor: 3.0e6, unidad: maniobras, fuente: "Fuji Electric AEH281a, SC-0 a 10 A"}
+      P01_motor_puerta: {valor: null, unidad: null, fuente: "Sin intervalo: el modelo no tiene horas de funcionamiento por ciclo; limitación declarada"}
+      P02_correa:       {valor: 12, unidad: anios, fuente: "Mitsubishi Electric D55007-A"}
+      P03_rodillos:     {valor: 5, unidad: anios, fuente: "Mitsubishi Electric D55007-A"}
+      P04_contacto_enclavamiento: {valor: 1.0e6, unidad: ciclos_puerta, fuente: "EN 81-50, sección 5.2: ensayo de durabilidad, usado como intervalo conservador"}
+    sensibilidad_aceite_meses: [18, 36]
   condicion:                   # basada en condición: umbrales sobre el daño estimado
     umbral_pedido: 0.60
     umbral_sustitucion: 0.85

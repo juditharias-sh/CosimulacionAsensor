@@ -71,12 +71,15 @@ def cargar_uso(ruta: Path | None = None) -> dict:
 
 
 def vida_consumida(mecanismos: dict, uso: dict, edad_anios: float, viajes: float, ciclos_puerta: float,
-                   maniobras: float) -> list[dict]:
+                   maniobras: float, sustituciones: dict | None = None) -> list[dict]:
     """Fracción media de vida consumida por mecanismo (E[D] = exposición / vida media, proceso gamma B24).
 
     La exposición = la acumulada por la edad de la instalación (a la tasa de uso del caso) + lo contado por el
     PLC en esta sesión. Es una estimación por conteo, no el pronóstico de los modelos B24.
+    `sustituciones` = {mecanismo: exposición total en el momento en que se cambió la pieza}; la vida
+    consumida de ese mecanismo cuenta solo desde la sustitución (registro de la HMI administrativa).
     """
+    sustituciones = sustituciones or {}
     vpd = uso.get("viajes_dia", 400.0)
     tasa_anual = {
         "horas_motor": HORAS_MOTOR_DIA * 365.0,
@@ -91,10 +94,13 @@ def vida_consumida(mecanismos: dict, uso: dict, edad_anios: float, viajes: float
     filas = []
     for clave, m in mecanismos.items():
         reloj = m["reloj"]
-        exp = edad_anios * tasa_anual[reloj] + medido[reloj]
+        exp_total = edad_anios * tasa_anual[reloj] + medido[reloj]
+        exp0 = float(sustituciones.get(clave, 0.0))
+        exp = exp_total - exp0 if exp_total >= exp0 else exp_total
         frac = exp / float(m["vida_media"])
         resto = max(0.0, float(m["vida_media"]) - exp) / tasa_anual[reloj]
         filas.append({"mecanismo": clave, "conjunto": m["conjunto"], "reloj": reloj, "exposicion": exp,
+                      "exposicion_total": exp_total, "sustituido": clave in sustituciones,
                       "fraccion": frac, "anios_restantes": resto})
     return filas
 

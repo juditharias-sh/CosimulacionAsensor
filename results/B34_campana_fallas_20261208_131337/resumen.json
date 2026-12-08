@@ -1,0 +1,22 @@
+{
+  "run_id": "B34_campana_fallas_20261208_131337",
+  "proyecto": "B25_integracion (sin modo de prueba)",
+  "contactos": "emulados en Python a partir de bSalidasFS (D-19); FluidSIM no participa",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "so": "Windows-11-10.0.26300-SP0",
+  "dt_s": 0.05,
+  "resultados": [
+    {
+      "escenario": "E6",
+      "deteccion_desde_pedido_s": 6.11,
+      "frenado_1s": true,
+      "reanudo": true,
+      "reposo": true,
+      "sin_marcha_sin_solicitud": true,
+      "resultado": "aprobado"
+    }
+  ],
+  "aprobados": 1,
+  "total": 1,
+  "ordenes_opuestas_simultaneas_en_toda_la_traza": 0
+}

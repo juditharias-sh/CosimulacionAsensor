@@ -44,3 +44,5 @@ hora,t_s,tipo,detalle
 19:03:36,266.37,estado,REPOSO
 19:08:47,577.43,acceso,2026-12-06-19:08:46  Judith
 19:09:13,604.29,acceso,2026-12-06-19:09:13  Judith
+19:21:08,1318.92,estado,FALLO
+19:21:08,1318.92,alarma,Dato de planta caducado

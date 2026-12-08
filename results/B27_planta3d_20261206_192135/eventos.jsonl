@@ -1,0 +1,74 @@
+{"t": 4.096, "evento": "inicio", "enlace": "CODESYS por OPC UA", "edad_anios": 0.0, "friccion_puerta_N": 15.0, "kt": 0.06, "carga_kg": 150.0, "salud_estimada": null}
+{"t": 4.991, "evento": "estado", "estado": "FALLO", "z": 0.0, "alarmas": 4}
+{"t": 26.384, "evento": "reconocer_panel"}
+{"t": 26.452, "evento": "estado", "estado": "INICIALIZACION", "z": 0.0041, "alarmas": 0}
+{"t": 29.76, "evento": "estado", "estado": "REPOSO", "z": 0.0047, "alarmas": 0}
+{"t": 32.606, "evento": "llamada_panel", "piso": 3}
+{"t": 32.672, "evento": "estado", "estado": "MARCHA", "z": 0.0052, "alarmas": 0}
+{"t": 32.732, "evento": "confirmacion_contactor", "contactor": "K1_subir", "latencia_ms": 62.6}
+{"t": 44.953, "evento": "estado", "estado": "LLEGADA", "z": 8.0926, "alarmas": 0}
+{"t": 45.014, "evento": "estado", "estado": "APERTURA", "z": 8.0926, "alarmas": 0}
+{"t": 47.683, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 8.0931, "alarmas": 0}
+{"t": 48.852, "evento": "llamada_pasillo", "piso": 5, "sentido": "baja"}
+{"t": 51.724, "evento": "estado", "estado": "CIERRE", "z": 8.0939, "alarmas": 0}
+{"t": 55.035, "evento": "estado", "estado": "PREPARACION_VIAJE", "z": 8.0945, "alarmas": 0}
+{"t": 55.1, "evento": "estado", "estado": "MARCHA", "z": 8.0945, "alarmas": 0}
+{"t": 55.162, "evento": "confirmacion_contactor", "contactor": "K1_subir", "latencia_ms": 62.0}
+{"t": 64.018, "evento": "estado", "estado": "LLEGADA", "z": 13.492, "alarmas": 0}
+{"t": 64.081, "evento": "estado", "estado": "APERTURA", "z": 13.492, "alarmas": 0}
+{"t": 66.748, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 13.4925, "alarmas": 0}
+{"t": 70.799, "evento": "estado", "estado": "CIERRE", "z": 13.4933, "alarmas": 0}
+{"t": 74.104, "evento": "estado", "estado": "REPOSO", "z": 13.4939, "alarmas": 0}
+{"t": 106.901, "evento": "estado", "estado": "MARCHA", "z": 13.5001, "alarmas": 0}
+{"t": 107.028, "evento": "confirmacion_contactor", "contactor": "K2_bajar", "latencia_ms": 63.3}
+{"t": 122.548, "evento": "estado", "estado": "LLEGADA", "z": 2.7081, "alarmas": 0}
+{"t": 122.605, "evento": "estado", "estado": "APERTURA", "z": 2.708, "alarmas": 0}
+{"t": 125.288, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 2.7085, "alarmas": 0}
+{"t": 129.346, "evento": "estado", "estado": "CIERRE", "z": 2.7093, "alarmas": 0}
+{"t": 129.648, "evento": "obstaculo", "presente": true}
+{"t": 129.716, "evento": "estado", "estado": "APERTURA", "z": 2.7094, "alarmas": 0}
+{"t": 130.393, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 2.7095, "alarmas": 0}
+{"t": 142.536, "evento": "estado", "estado": "APERTURA", "z": 2.7118, "alarmas": 0}
+{"t": 142.599, "evento": "estado", "estado": "FALLO", "z": 2.7118, "alarmas": 32}
+{"t": 160.388, "evento": "obstaculo", "presente": false}
+{"t": 161.891, "evento": "estado", "estado": "INICIALIZACION", "z": 2.7155, "alarmas": 0}
+{"t": 165.19, "evento": "estado", "estado": "REPOSO", "z": 2.7161, "alarmas": 0}
+{"t": 185.784, "evento": "estado", "estado": "MARCHA", "z": 2.72, "alarmas": 0}
+{"t": 185.908, "evento": "confirmacion_contactor", "contactor": "K1_subir", "latencia_ms": 62.0}
+{"t": 198.127, "evento": "estado", "estado": "LLEGADA", "z": 10.7933, "alarmas": 0}
+{"t": 198.185, "evento": "estado", "estado": "APERTURA", "z": 10.7934, "alarmas": 0}
+{"t": 200.859, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 10.7939, "alarmas": 0}
+{"t": 204.849, "evento": "estado", "estado": "CIERRE", "z": 10.7946, "alarmas": 0}
+{"t": 208.208, "evento": "estado", "estado": "REPOSO", "z": 10.7953, "alarmas": 0}
+{"t": 217.334, "evento": "llamada_panel", "piso": 0}
+{"t": 217.402, "evento": "estado", "estado": "MARCHA", "z": 10.797, "alarmas": 0}
+{"t": 217.464, "evento": "confirmacion_contactor", "contactor": "K2_bajar", "latencia_ms": 62.6}
+{"t": 232.969, "evento": "estado", "estado": "LLEGADA", "z": 0.0078, "alarmas": 0}
+{"t": 233.034, "evento": "estado", "estado": "APERTURA", "z": 0.0078, "alarmas": 0}
+{"t": 235.717, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 0.0083, "alarmas": 0}
+{"t": 239.71, "evento": "estado", "estado": "CIERRE", "z": 0.0091, "alarmas": 0}
+{"t": 243.074, "evento": "estado", "estado": "REPOSO", "z": 0.0097, "alarmas": 0}
+{"t": 256.783, "evento": "boton_puerta", "accion": "abrir"}
+{"t": 256.847, "evento": "estado", "estado": "APERTURA", "z": 0.0123, "alarmas": 0}
+{"t": 259.53, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 0.0128, "alarmas": 0}
+{"t": 262.016, "evento": "boton_puerta", "accion": "cerrar"}
+{"t": 262.079, "evento": "estado", "estado": "CIERRE", "z": 0.0133, "alarmas": 0}
+{"t": 265.392, "evento": "estado", "estado": "REPOSO", "z": 0.0139, "alarmas": 0}
+{"t": 268.25, "evento": "llamada_pasillo", "piso": 2, "sentido": "sube"}
+{"t": 268.317, "evento": "estado", "estado": "MARCHA", "z": 0.0145, "alarmas": 0}
+{"t": 268.442, "evento": "confirmacion_contactor", "contactor": "K1_subir", "latencia_ms": 62.6}
+{"t": 277.3, "evento": "estado", "estado": "LLEGADA", "z": 5.3931, "alarmas": 0}
+{"t": 277.359, "evento": "estado", "estado": "APERTURA", "z": 5.3931, "alarmas": 0}
+{"t": 280.044, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 5.3936, "alarmas": 0}
+{"t": 284.052, "evento": "estado", "estado": "CIERRE", "z": 5.3943, "alarmas": 0}
+{"t": 287.428, "evento": "estado", "estado": "REPOSO", "z": 5.395, "alarmas": 0}
+{"t": 297.738, "evento": "llamada_panel", "piso": 5}
+{"t": 297.745, "evento": "estado", "estado": "PREPARACION_VIAJE", "z": 5.3969, "alarmas": 0}
+{"t": 297.807, "evento": "estado", "estado": "MARCHA", "z": 5.3969, "alarmas": 0}
+{"t": 297.865, "evento": "confirmacion_contactor", "contactor": "K1_subir", "latencia_ms": 63.0}
+{"t": 310.079, "evento": "estado", "estado": "LLEGADA", "z": 13.4921, "alarmas": 0}
+{"t": 310.142, "evento": "estado", "estado": "APERTURA", "z": 13.4921, "alarmas": 0}
+{"t": 312.808, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 13.4926, "alarmas": 0}
+{"t": 316.863, "evento": "estado", "estado": "CIERRE", "z": 13.4934, "alarmas": 0}
+{"t": 320.164, "evento": "estado", "estado": "REPOSO", "z": 13.494, "alarmas": 0}
+{"t": 570.25, "evento": "resumen", "enlace": "CODESYS por OPC UA", "viajes_pedidos": "", "llegadas": [], "viajes_completos": 0, "error_nivel_mm_max": null, "latencia_contactor_ms": {"n": 7, "min": 62.0, "max": 63.3}, "violacion_invariante": false, "alarmas_final": 0}

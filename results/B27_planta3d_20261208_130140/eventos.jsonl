@@ -1,0 +1,10 @@
+{"t": 23.136, "evento": "inicio", "enlace": "CODESYS por OPC UA", "edad_anios": 3.0, "friccion_puerta_N": 69.0, "kt": 0.0576, "carga_kg": 150.0, "salud_estimada": {"T01_engranajes": 0.9, "T02_aceite": 0.48, "T03_rodamientos": 0.84, "T04_devanado": 0.88, "T05_contactores": 0.17, "P01_motor_puerta": 0.64, "P02_correa": 0.73, "P03_rodillos": 0.13, "P04_contacto_enclavamiento": 0.87}}
+{"t": 24.579, "evento": "estado", "estado": "FALLO", "z": 0.0, "alarmas": 4}
+{"t": 25.953, "evento": "reconocer_arranque", "alarmas": 4}
+{"t": 26.013, "evento": "estado", "estado": "INICIALIZACION", "z": 0.0003, "alarmas": 0}
+{"t": 32.002, "evento": "reconocer_arranque", "alarmas": 1}
+{"t": 32.002, "evento": "estado", "estado": "FALLO", "z": 0.0014, "alarmas": 1}
+{"t": 32.439, "evento": "reconocer_arranque", "alarmas": 1}
+{"t": 32.498, "evento": "estado", "estado": "INICIALIZACION", "z": 0.0015, "alarmas": 0}
+{"t": 38.542, "evento": "estado", "estado": "FALLO", "z": 0.0026, "alarmas": 1}
+{"t": 169.745, "evento": "resumen", "enlace": "CODESYS por OPC UA", "viajes_pedidos": "3,0,5,2", "llegadas": [], "viajes_completos": 0, "error_nivel_mm_max": null, "latencia_contactor_ms": {"n": 0, "min": null, "max": null}, "violacion_invariante": false, "alarmas_final": 1, "aprobado": false}

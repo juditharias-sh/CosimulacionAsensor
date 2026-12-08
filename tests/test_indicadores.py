@@ -26,7 +26,7 @@ def test_disponibilidad_por_tiempo_en_estado():
 def test_referencia_b29_tiene_todas_las_politicas():
     ref = I.cargar_referencia_b29()
     pols = {r["politica"] for r in ref if r["horizonte"] == 10}
-    assert {"correctiva", "preventiva", "condicion", "predictiva"} <= pols
+    assert {"correctiva", "preventiva_tablas", "preventiva_sintetica", "condicion", "predictiva"} <= pols
     assert all(0.9 < r["disponibilidad"] <= 1 for r in ref)
 
 
@@ -59,5 +59,17 @@ def test_vida_vencida_pide_sustituir():
 
 def test_energia_no_cuenta_dos_veces_los_auxiliares():
     cfg = I.cargar_energia()
-    # energía del motor sola (≈ 4,9 Wh), menor que la media de red con auxiliares (≈ 5,5 Wh)
+    # energía del motor sola: menor que la media de red con auxiliares (5,5 Wh)
     assert 0.004 < cfg["kwh_viaje"] < 0.0055
+
+
+def test_sustitucion_reinicia_la_vida_del_mecanismo(tmp_path):
+    mec, uso = M.cargar_mecanismos(), M.cargar_uso()
+    antes = {f["mecanismo"]: f for f in M.vida_consumida(mec, uso, 3.0, 0, 0, 0)}
+    ruta = tmp_path / "reg.json"
+    I.registrar_sustitucion("T05_contactores", antes["T05_contactores"]["exposicion_total"], "prueba", ruta)
+    sust = I.ultima_sustitucion(I.cargar_sustituciones(ruta))
+    despues = {f["mecanismo"]: f for f in M.vida_consumida(mec, uso, 3.0, 0, 0, 1000, sust)}
+    assert despues["T05_contactores"]["fraccion"] == 1000 / 1e6
+    assert despues["T02_aceite"]["fraccion"] == antes["T02_aceite"]["fraccion"]
+    assert despues["T05_contactores"]["sustituido"]

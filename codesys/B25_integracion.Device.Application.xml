@@ -24,65 +24,65 @@
   <NodeList>
     <Node name="Application">
       <Node name="GVL_FS">
-        <Node name="bSalidasFS" type="T_BYTE" access="ReadWrite" />
+        <Node name="bSalidasFS" type="T_BYTE" access="Read" />
         <Node name="iEntradasFS" type="T_INT" access="ReadWrite" />
       </Node>
       <Node name="GVL_HMI">
         <Node name="aLlamadaBajar" type="T_ARRAY__0__5__OF_BOOL" access="ReadWrite" />
         <Node name="aLlamadaSubir" type="T_ARRAY__0__5__OF_BOOL" access="ReadWrite" />
-        <Node name="aRegistro" type="T_ARRAY__0__9__OF_STRING_48_" access="ReadWrite" />
+        <Node name="aRegistro" type="T_ARRAY__0__9__OF_STRING_48_" access="Read" />
         <Node name="aSolicitud" type="T_ARRAY__0__5__OF_BOOL" access="ReadWrite" />
-        <Node name="dwAlarmas" type="T_DWORD" access="ReadWrite" />
-        <Node name="dwAlarmasActivas" type="T_DWORD" access="ReadWrite" />
-        <Node name="iIrA" type="T_INT" access="ReadWrite" />
-        <Node name="iPisoActual" type="T_INT" access="ReadWrite" />
-        <Node name="iReintentosPuerta" type="T_INT" access="ReadWrite" />
-        <Node name="sUsuario" type="T_STRING_20_" access="ReadWrite" />
-        <Node name="sUsuarioActivo" type="T_STRING_20_" access="ReadWrite" />
-        <Node name="udiCiclosPuerta" type="T_UDINT" access="ReadWrite" />
-        <Node name="udiIngresos" type="T_UDINT" access="ReadWrite" />
-        <Node name="udiManiobrasKM" type="T_UDINT" access="ReadWrite" />
-        <Node name="udiViajes" type="T_UDINT" access="ReadWrite" />
-        <Node name="xAvisoMarchaRechazada" type="T_BOOL" access="ReadWrite" />
+        <Node name="dwAlarmas" type="T_DWORD" access="Read" />
+        <Node name="dwAlarmasActivas" type="T_DWORD" access="Read" />
+        <Node name="iIrA" type="T_INT" access="Read" />
+        <Node name="iPisoActual" type="T_INT" access="Read" />
+        <Node name="iReintentosPuerta" type="T_INT" access="Read" />
+        <Node name="sUsuario" type="T_STRING_20_" access="Read" />
+        <Node name="sUsuarioActivo" type="T_STRING_20_" access="Read" />
+        <Node name="udiCiclosPuerta" type="T_UDINT" access="Read" />
+        <Node name="udiIngresos" type="T_UDINT" access="Read" />
+        <Node name="udiManiobrasKM" type="T_UDINT" access="Read" />
+        <Node name="udiViajes" type="T_UDINT" access="Read" />
+        <Node name="xAvisoMarchaRechazada" type="T_BOOL" access="Read" />
         <Node name="xBotonAbrir" type="T_BOOL" access="ReadWrite" />
         <Node name="xBotonCerrar" type="T_BOOL" access="ReadWrite" />
         <Node name="xFinMantenimiento" type="T_BOOL" access="ReadWrite" />
-        <Node name="xFlCadena" type="T_BOOL" access="ReadWrite" />
-        <Node name="xFlContactor" type="T_BOOL" access="ReadWrite" />
-        <Node name="xFlDatoPlanta" type="T_BOOL" access="ReadWrite" />
-        <Node name="xFlFinalesPuerta" type="T_BOOL" access="ReadWrite" />
-        <Node name="xFlObstaculo" type="T_BOOL" access="ReadWrite" />
-        <Node name="xFlPuertaTiempo" type="T_BOOL" access="ReadWrite" />
-        <Node name="xFlSobrerrecorrido" type="T_BOOL" access="ReadWrite" />
-        <Node name="xIngresar" type="T_BOOL" access="ReadWrite" />
-        <Node name="xIrAdmin" type="T_BOOL" access="ReadWrite" />
-        <Node name="xIrFallas" type="T_BOOL" access="ReadWrite" />
-        <Node name="xIrMantenimiento" type="T_BOOL" access="ReadWrite" />
-        <Node name="xIrOperacion" type="T_BOOL" access="ReadWrite" />
-        <Node name="xIrRegistro" type="T_BOOL" access="ReadWrite" />
+        <Node name="xFlCadena" type="T_BOOL" access="Read" />
+        <Node name="xFlContactor" type="T_BOOL" access="Read" />
+        <Node name="xFlDatoPlanta" type="T_BOOL" access="Read" />
+        <Node name="xFlFinalesPuerta" type="T_BOOL" access="Read" />
+        <Node name="xFlObstaculo" type="T_BOOL" access="Read" />
+        <Node name="xFlPuertaTiempo" type="T_BOOL" access="Read" />
+        <Node name="xFlSobrerrecorrido" type="T_BOOL" access="Read" />
+        <Node name="xIngresar" type="T_BOOL" access="Read" />
+        <Node name="xIrAdmin" type="T_BOOL" access="Read" />
+        <Node name="xIrFallas" type="T_BOOL" access="Read" />
+        <Node name="xIrMantenimiento" type="T_BOOL" access="Read" />
+        <Node name="xIrOperacion" type="T_BOOL" access="Read" />
+        <Node name="xIrRegistro" type="T_BOOL" access="Read" />
         <Node name="xModoMantenimiento" type="T_BOOL" access="ReadWrite" />
         <Node name="xModoPrueba" type="T_BOOL" access="ReadWrite" />
-        <Node name="xPilBajando" type="T_BOOL" access="ReadWrite" />
-        <Node name="xPilFalla" type="T_BOOL" access="ReadWrite" />
-        <Node name="xPilMant" type="T_BOOL" access="ReadWrite" />
-        <Node name="xPilPuertas" type="T_BOOL" access="ReadWrite" />
-        <Node name="xPilReposo" type="T_BOOL" access="ReadWrite" />
-        <Node name="xPilSubiendo" type="T_BOOL" access="ReadWrite" />
-        <Node name="xPilViaje" type="T_BOOL" access="ReadWrite" />
+        <Node name="xPilBajando" type="T_BOOL" access="Read" />
+        <Node name="xPilFalla" type="T_BOOL" access="Read" />
+        <Node name="xPilMant" type="T_BOOL" access="Read" />
+        <Node name="xPilPuertas" type="T_BOOL" access="Read" />
+        <Node name="xPilReposo" type="T_BOOL" access="Read" />
+        <Node name="xPilSubiendo" type="T_BOOL" access="Read" />
+        <Node name="xPilViaje" type="T_BOOL" access="Read" />
         <Node name="xReconocer" type="T_BOOL" access="ReadWrite" />
-        <Node name="xSalir" type="T_BOOL" access="ReadWrite" />
-        <Node name="xSesionActiva" type="T_BOOL" access="ReadWrite" />
-        <Node name="xViolacionInvariante" type="T_BOOL" access="ReadWrite" />
+        <Node name="xSalir" type="T_BOOL" access="Read" />
+        <Node name="xSesionActiva" type="T_BOOL" access="Read" />
+        <Node name="xViolacionInvariante" type="T_BOOL" access="Read" />
       </Node>
       <Node name="GVL_Ordenes">
-        <Node name="iEstado" type="T_INT" access="ReadWrite" />
-        <Node name="iPisoDestino" type="T_INT" access="ReadWrite" />
-        <Node name="udiIdLoteEco" type="T_UDINT" access="ReadWrite" />
-        <Node name="udiLatido" type="T_UDINT" access="ReadWrite" />
-        <Node name="xOrdenAbrir" type="T_BOOL" access="ReadWrite" />
-        <Node name="xOrdenBajar" type="T_BOOL" access="ReadWrite" />
-        <Node name="xOrdenCerrar" type="T_BOOL" access="ReadWrite" />
-        <Node name="xOrdenSubir" type="T_BOOL" access="ReadWrite" />
+        <Node name="iEstado" type="T_INT" access="Read" />
+        <Node name="iPisoDestino" type="T_INT" access="Read" />
+        <Node name="udiIdLoteEco" type="T_UDINT" access="Read" />
+        <Node name="udiLatido" type="T_UDINT" access="Read" />
+        <Node name="xOrdenAbrir" type="T_BOOL" access="Read" />
+        <Node name="xOrdenBajar" type="T_BOOL" access="Read" />
+        <Node name="xOrdenCerrar" type="T_BOOL" access="Read" />
+        <Node name="xOrdenSubir" type="T_BOOL" access="Read" />
       </Node>
       <Node name="GVL_Planta">
         <Node name="rPosCabina" type="T_REAL" access="ReadWrite" />

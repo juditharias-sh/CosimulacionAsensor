@@ -1,0 +1,12 @@
+hora,t_s,tipo,detalle
+13:01:38,3.93,estado,FALLO
+13:01:38,3.93,alarma,Dato de planta caducado
+13:02:06,31.74,estado,INICIALIZACION
+13:02:06,31.74,alarmas,reconocidas (0x0000)
+13:02:12,37.68,estado,FALLO
+13:02:12,37.68,alarma,Puerta fuera de tiempo
+13:02:13,38.12,estado,INICIALIZACION
+13:02:13,38.12,alarmas,reconocidas (0x0000)
+13:02:19,44.12,estado,FALLO
+13:02:19,44.12,alarma,Puerta fuera de tiempo
+13:04:30,175.74,alarma,Dato de planta caducado

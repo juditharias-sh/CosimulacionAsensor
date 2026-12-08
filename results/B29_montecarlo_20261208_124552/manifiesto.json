@@ -1,0 +1,40 @@
+{
+  "run_id": "B29_montecarlo_20261208_124552",
+  "etiqueta_evidencia": "resultado de campaña Monte Carlo (datos simulados)",
+  "argumentos": {
+    "replicas": null,
+    "sensibilidad": true,
+    "replicas_sensibilidad": 150,
+    "salida": "results"
+  },
+  "replicas": 400,
+  "politicas": [
+    "correctiva",
+    "preventiva_tablas",
+    "preventiva_sintetica",
+    "condicion",
+    "predictiva",
+    "sin_informacion",
+    "predictiva_sin_stock",
+    "edad_sin_stock"
+  ],
+  "config_sha256_12": {
+    "politicas.yaml": "a7c582b4bdb9",
+    "degradacion.yaml": "bc1d439ae3f8",
+    "parametros_caso.yaml": "2ecffb9fc5a8"
+  },
+  "simulacion": {
+    "replicas": 400,
+    "horizontes_anios": [
+      5,
+      10
+    ],
+    "calentamiento_anios": 5,
+    "semilla": 20261206
+  },
+  "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "so": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+  "duracion_s": 81.9
+}

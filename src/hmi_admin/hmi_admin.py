@@ -137,8 +137,13 @@ class HMIAdmin:
         self.disp = I.Disponibilidad()
         self.t_ult = None
         self.viajes0 = None
+        self.cont_viajes = I.ContadorSesion()  # D07: un reinicio del contador no reduce la energía
         self.interv_sesion = collections.deque(maxlen=6)
         self.ultimo = {}
+        # en demostración se usa un registro aparte para no mezclar cambios ficticios con los reales
+        self.ruta_sust = (I.RUTA_SUSTITUCIONES.with_name("registro_sustituciones_demo.json")
+                          if isinstance(lector, LectorDemo) else I.RUTA_SUSTITUCIONES)
+        self.sustituciones = I.ultima_sustitucion(I.cargar_sustituciones(self.ruta_sust))
 
         raiz.title("HMI administrativa — Ascensor residencial B25 (solo lectura)")
         raiz.configure(bg=BG)
@@ -304,8 +309,33 @@ class HMIAdmin:
         self.l_ap = tk.Label(ap, text="", bg=CARD, fg=TXT, font=("Consolas", 9), justify="left", anchor="nw")
         self.l_ap.pack(fill="both", expand=True, anchor="nw")
         it = self.tarjeta(ge, "Intervenciones de mantenimiento", row=1, column=2)
+        from tkinter import ttk
+        sel = tk.Frame(it, bg=CARD)
+        sel.pack(fill="x", pady=(0, 4))
+        tk.Label(sel, text="Pieza cambiada:", bg=CARD, fg=SUB, font=(FUENTE, 9)).pack(side="left")
+        self.mec_nombres = {I.NOMBRES[k]: k for k in self.mec}
+        self.sel_pieza = tk.StringVar(value="")
+        ttk.Combobox(sel, textvariable=self.sel_pieza, values=list(self.mec_nombres), state="readonly",
+                     width=24, font=(FUENTE, 9)).pack(side="left", padx=4)
+        tk.Button(sel, text="Registrar sustitución", command=self.registrar_sustitucion, font=(FUENTE, 9),
+                  bg=INFO, fg="white", relief="flat", padx=6).pack(side="left")
         self.l_it = tk.Label(it, text="", bg=CARD, fg=TXT, font=("Consolas", 9), justify="left", anchor="nw")
         self.l_it.pack(fill="both", expand=True, anchor="nw")
+
+    def registrar_sustitucion(self):
+        """Registra en un archivo local que se cambió una pieza; la vida consumida de ese mecanismo vuelve a 0.
+        No escribe en el PLC (R-04): el registro vive en data/registro_sustituciones.json."""
+        nombre = self.sel_pieza.get()
+        clave = self.mec_nombres.get(nombre)
+        fila = next((f for f in self.ultimo.get("vida", []) if f["mecanismo"] == clave), None)
+        if clave is None or fila is None:
+            return
+        usuario = (self.ultimo.get("usuario") or "").strip()
+        ev = I.registrar_sustitucion(clave, fila["exposicion_total"], usuario, self.ruta_sust)
+        self.sustituciones[clave] = ev["exposicion_total"]
+        self.evento("sustitucion", f"{nombre} (exposición {ev['exposicion_total']:.0f})")
+        self.interv_sesion.appendleft(f"{dt.datetime.now():%H:%M:%S}  cambio: {nombre}")
+        self.sel_pieza.set("")
 
     # ---------- eventos
     def evento(self, tipo, detalle):
@@ -353,12 +383,28 @@ class HMIAdmin:
         d = self.lector.leer()
         self.l_reloj.configure(text=dt.datetime.now().strftime("%Y-%m-%d  %H:%M:%S"))
         self.l_con.configure(text=self.lector.estado)
-        if d:
+        calidad = I.calidad_muestra(d, time.monotonic()) if isinstance(self.lector, LectorOPCUA) else (
+            "valido" if d else "ausente")
+        if calidad == "valido":
             self.detectar(d)
             self.pintar(d)
         else:
-            self.l_estado.configure(text="SIN DATOS", bg=APAG)
+            self.sin_dato(calidad)
         self.raiz.after(200, self.refrescar)
+
+    def sin_dato(self, calidad):
+        """Enlace caído o muestra caducada (D07): no se conservan tarjetas viejas ni se imputa el hueco."""
+        ahora = time.monotonic()
+        if self.t_ult is not None:
+            self.disp.sin_observacion(ahora - self.t_ult)
+        self.t_ult = ahora
+        self.l_estado.configure(text="SIN DATOS" if calidad == "ausente" else "DATO CADUCADO", bg=APAG)
+        for k in self.kpis:
+            self.kpis[k].configure(text="—")
+        self.l_alarmas.configure(text="Sin dato de alarmas", fg=SUB, font=(FUENTE, 12, "bold"))
+        for k in self.luces:
+            c, o = self.luces[k]
+            c.itemconfigure(o, fill=APAG)
 
     def pintar(self, d):
         g = d.get
@@ -376,10 +422,8 @@ class HMIAdmin:
         if self.t_ult is not None:
             self.disp.actualizar(est, ahora - self.t_ult, g("GVL_Planta.xCadenaSeguridad"))
         self.t_ult = ahora
-        viajes = float(g("GVL_HMI.udiViajes") or 0)
-        if self.viajes0 is None or viajes < self.viajes0:
-            self.viajes0 = viajes
-        self.ultimo["energia"] = I.energia(self.cfg_e, viajes - self.viajes0, (ahora - self.t0) / 3600.0)
+        viajes_ses = self.cont_viajes.actualizar(g("GVL_HMI.udiViajes"))
+        self.ultimo["energia"] = I.energia(self.cfg_e, viajes_ses, (ahora - self.t0) / 3600.0)
         e_s, dv = self.ultimo["energia"]["sesion_kwh"], self.disp.valor
         val["energia"] = None if e_s is None else f"{e_s:.3f}"
         val["disp"] = None if dv is None else f"{100 * dv:.1f} %"
@@ -404,7 +448,10 @@ class HMIAdmin:
 
         # alarmas
         en, ac = g("GVL_HMI.dwAlarmas"), g("GVL_HMI.dwAlarmasActivas")
-        if not en and not ac:
+        ea = I.estado_alarmas(en, ac)
+        if ea == "sin_dato":
+            self.l_alarmas.configure(text="Sin dato de alarmas", fg=SUB, font=(FUENTE, 12, "bold"))
+        elif ea == "sin_alarmas":
             self.l_alarmas.configure(text="✔  Sin alarmas", fg=OK, font=(FUENTE, 12, "bold"))
         else:
             act = set(M.decodificar_alarmas(ac))
@@ -426,7 +473,9 @@ class HMIAdmin:
             edad = 0.0
         filas_vida = M.vida_consumida(self.mec, self.uso, edad, float(g("GVL_HMI.udiViajes") or 0),
                                       float(g("GVL_HMI.udiCiclosPuerta") or 0),
-                                      float(g("GVL_HMI.udiManiobrasKM") or 0))
+                                      float(g("GVL_HMI.udiManiobrasKM") or 0), self.sustituciones)
+        self.ultimo["vida"] = filas_vida
+        self.ultimo["usuario"] = g("GVL_HMI.sUsuarioActivo")
         self.dibujar_vida(filas_vida)
         self.pintar_gestion(I.pronostico(filas_vida, self.mec, self.uso, self.pol))
         # accesos
@@ -453,12 +502,16 @@ class HMIAdmin:
                 f"{1000 * self.cfg_e['kwh_viaje']:.1f} Wh por viaje (motor, media de seis casos de B22);\n"
                 f"auxiliares {1000 * self.cfg_e['kw_aux']:.0f} W todo el tiempo. Estimación del modelo, no medición."))
         dv = self.disp.valor
+        cb = self.disp.cobertura
         self.l_disp.configure(text=("Sesión observada: " + ("—" if dv is None else f"{100 * dv:.2f} %") +
-                                    "\n(tiempo fuera de FALLO, MANTENIMIENTO y cadena abierta)"),
+                                    "\n(tiempo fuera de FALLO, MANTENIMIENTO y cadena abierta)" +
+                                    "\nCobertura temporal: " + ("—" if cb is None else f"{100 * cb:.1f} %")),
                               fg=OK if (dv or 0) >= 0.98 else AVISO if dv else TXT)
         if self.ref_b29:
-            nom = {"correctiva": "Correctiva", "preventiva": "Preventiva", "condicion": "Por condición",
-                   "predictiva": "Predictiva+inv.", "sin_informacion": "Sin información"}
+            nom = {"correctiva": "Correctiva", "preventiva_tablas": "Prev. tablas", "preventiva_sintetica": "Prev. sintética",
+                   "preventiva": "Prev. sintética", "condicion": "Por condición",
+                   "predictiva": "Predictiva+inv.", "sin_informacion": "Edad+inv.",
+                   "predictiva_sin_stock": "Predictiva s/st", "edad_sin_stock": "Edad s/stock"}
             lin = ["Escenario Monte Carlo B29 (10 años):", "Política          Disp.   Parada  Interv/año"]
             for r in self.ref_b29:
                 if r["horizonte"] == 10:
@@ -468,10 +521,10 @@ class HMIAdmin:
         else:
             self.l_b29.configure(text="(sin resultados B29)")
         self.dibujar_pronostico(pron)
-        cob = [f"{k[:3]} {v:.2f}" for k, v in self.cob_b24.items()]
-        self.l_cob.configure(text=("Intervalo por dispersión del proceso gamma sobre el daño estimado por conteo "
-                                   "(misma regla que la política predictiva de B29). Cobertura del intervalo de 80 % "
-                                   "del modelo con sensores en B24 (datos sintéticos): " + ", ".join(cob)))
+        # D07: el intervalo de la HMI no es el del bosque B24; no se muestra la cobertura de B24 como si lo validara
+        self.l_cob.configure(text=("Intervalo P10-P90 por la dispersión del proceso gamma sobre la vida consumida "
+                                   "estimada por conteo y edad; misma regla de pedido que la política predictiva de "
+                                   "B29. Su cobertura no está validada con datos."))
         urg = sorted(pron, key=lambda r: (-r["nivel"], r["fecha_pedido"]))
         lin = [f"Plazo {self.pol['plazo']:.0f} d · pedir si P10 ≤ plazo + {self.pol['margen']:.0f} d", "",
                f"  {'Repuesto':<25} Fecha de pedido"]
@@ -484,7 +537,7 @@ class HMIAdmin:
         lin = ["Próximas sustituciones recomendadas:"]
         for r in I.proximas_intervenciones(pron, 5):
             lin.append(f"  {r['fecha_intervencion']:%Y-%m-%d}  {r['nombre']}")
-        lin += ["", "Modo mantenimiento en esta sesión:"]
+        lin += ["", "Mantenimiento y cambios en esta sesión:"]
         lin += [f"  {x}" for x in self.interv_sesion] or ["  (sin entradas)"]
         self.l_it.configure(text="\n".join(lin))
 

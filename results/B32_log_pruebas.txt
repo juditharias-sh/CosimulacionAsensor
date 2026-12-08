@@ -1,0 +1,8 @@
+Pruebas B32 lun 07/12/2026  7:18:11,26 
+C:\Users\sh110\AppData\Local\Programs\Python\Python314\python.exe: No module named pytest
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\sh110\OneDrive\Documentos\TESIS\src\analisis\generar_matriz_oe1.py", line 15, in <module>
+    from openpyxl import Workbook
+ModuleNotFoundError: No module named 'openpyxl'

@@ -1,0 +1,2 @@
+{"t": 2.355, "escenario": "inicio", "evento": "inicio", "url": "opc.tcp://localhost:4840", "escenarios": "E0,E1,E2,E3,E4,E5,E6"}
+{"t": 12.381, "escenario": "E0", "evento": "reconocer", "alarmas": ["dato caducado"], "activas": []}

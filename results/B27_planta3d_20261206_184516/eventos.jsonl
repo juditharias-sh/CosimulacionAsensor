@@ -1,0 +1,4 @@
+{"t": 3.157, "evento": "inicio", "enlace": "CODESYS por OPC UA", "edad_anios": 0.0, "friccion_puerta_N": 15.0, "kt": 0.06, "carga_kg": 150.0, "salud_estimada": null}
+{"t": 4.064, "evento": "estado", "estado": "FALLO", "z": 0.0, "alarmas": 4}
+{"t": 65.068, "evento": "llamada_panel", "piso": 5}
+{"t": 72.689, "evento": "llamada_pasillo", "piso": 5, "sentido": "baja"}

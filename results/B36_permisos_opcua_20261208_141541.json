@@ -1,0 +1,435 @@
+{
+  "fecha": "2026-12-08T14:15:39",
+  "url": "opc.tcp://localhost:4840",
+  "variables": [
+    {
+      "variable": "GVL_FS.bSalidasFS",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_FS.iEntradasFS",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.aLlamadaBajar",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.aLlamadaSubir",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.aRegistro",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.aSolicitud",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.dwAlarmas",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.dwAlarmasActivas",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.iIrA",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.iPisoActual",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.iReintentosPuerta",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.sUsuario",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.sUsuarioActivo",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.udiCiclosPuerta",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.udiIngresos",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.udiManiobrasKM",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.udiViajes",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xAvisoMarchaRechazada",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xBotonAbrir",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xBotonCerrar",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xFinMantenimiento",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xFlCadena",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xFlContactor",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xFlDatoPlanta",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xFlFinalesPuerta",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xFlObstaculo",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xFlPuertaTiempo",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xFlSobrerrecorrido",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xIngresar",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xIrAdmin",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xIrFallas",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xIrMantenimiento",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xIrOperacion",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xIrRegistro",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xModoMantenimiento",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xModoPrueba",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xPilBajando",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xPilFalla",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xPilMant",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xPilPuertas",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xPilReposo",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xPilSubiendo",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xPilViaje",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xReconocer",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xSalir",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xSesionActiva",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.xViolacionInvariante",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Ordenes.iEstado",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Ordenes.iPisoDestino",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Ordenes.udiIdLoteEco",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Ordenes.udiLatido",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Ordenes.xOrdenAbrir",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Ordenes.xOrdenBajar",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Ordenes.xOrdenCerrar",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Ordenes.xOrdenSubir",
+      "escribible": false,
+      "esperado": false,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Planta.rPosCabina",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Planta.rVelCabina",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Planta.udiIdLote",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Planta.xCadenaSeguridad",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Planta.xConfKMBajar",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Planta.xConfKMSubir",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Planta.xEnZonaPuerta",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Planta.xObstaculo",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Planta.xPuertaAbiertaFC",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    },
+    {
+      "variable": "GVL_Planta.xPuertaCerradaFC",
+      "escribible": true,
+      "esperado": true,
+      "ok": true
+    }
+  ],
+  "escrituras": [
+    {
+      "variable": "GVL_Ordenes.xOrdenSubir",
+      "resultado": "BadNotWritable",
+      "ok": true
+    },
+    {
+      "variable": "GVL_Ordenes.iEstado",
+      "resultado": "BadNotWritable",
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.dwAlarmas",
+      "resultado": "BadNotWritable",
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.udiViajes",
+      "resultado": "BadNotWritable",
+      "ok": true
+    },
+    {
+      "variable": "GVL_HMI.sUsuarioActivo",
+      "resultado": "BadNotWritable",
+      "ok": true
+    },
+    {
+      "variable": "GVL_FS.bSalidasFS",
+      "resultado": "BadNotWritable",
+      "ok": true
+    }
+  ],
+  "aprobado": true,
+  "resumen": {
+    "variables": 65,
+    "acceso_correcto": 65,
+    "escrituras_rechazadas": 6,
+    "escrituras_probadas": 6
+  }
+}

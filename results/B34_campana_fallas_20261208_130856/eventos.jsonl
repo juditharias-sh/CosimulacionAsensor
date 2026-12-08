@@ -1,0 +1,36 @@
+{"t": 2.515, "escenario": "inicio", "evento": "inicio", "url": "opc.tcp://localhost:4840", "escenarios": "E0,E1,E2,E3,E4,E5,E6"}
+{"t": 12.562, "escenario": "E0", "evento": "reconocer", "alarmas": ["dato caducado"], "activas": []}
+{"t": 12.939, "escenario": "E0", "evento": "llamada", "pisos": [2], "via": "IndexRange"}
+{"t": 24.483, "escenario": "E0", "evento": "resultado", "llego": true, "error_nivel_mm": -6.18, "resultado": "aprobado"}
+{"t": 32.29, "escenario": "E1", "evento": "llamada", "pisos": [4, 0], "via": "IndexRange"}
+{"t": 43.832, "escenario": "E1", "evento": "resultado", "solicitudes": [4, 0], "primer_destino": 0, "ordenes_opuestas_simultaneas": 0, "resultado": "aprobado"}
+{"t": 77.644, "escenario": "E2", "evento": "llamada", "pisos": [0], "via": "IndexRange"}
+{"t": 78.198, "escenario": "E2", "evento": "en_marcha", "ok": true, "x": 10.722, "v": -0.32}
+{"t": 78.198, "escenario": "E2", "evento": "inyeccion", "conf": "invertida"}
+{"t": 82.202, "escenario": "E2", "evento": "retirada"}
+{"t": 90.255, "escenario": "E2", "evento": "reconocer", "alarmas": ["contactor sin confirmación"], "activas": ["contactor sin confirmación"]}
+{"t": 98.11, "escenario": "E2", "evento": "reconocer", "alarmas": ["contactor sin confirmación"], "activas": []}
+{"t": 100.49, "escenario": "E2", "evento": "resultado", "t_ordenes_off_ms": 1122, "t_fallo_ms": 1122, "alarmas": ["contactor sin confirmación"], "estado_final": "FALLO", "alarmas_enclavadas": ["contactor sin confirmación"], "v_final": 0.0, "reposo": true, "sin_marcha_sin_solicitud": true, "alarma_esperada": "contactor sin confirmación", "resultado": "no_aprobado"}
+{"t": 100.554, "escenario": "E3", "evento": "llamada", "pisos": [0], "via": "IndexRange"}
+{"t": 101.116, "escenario": "E3", "evento": "en_marcha", "ok": true, "x": 10.65, "v": -0.32}
+{"t": 101.116, "escenario": "E3", "evento": "inyeccion", "conf": "ambas"}
+{"t": 105.165, "escenario": "E3", "evento": "retirada"}
+{"t": 113.265, "escenario": "E3", "evento": "reconocer", "alarmas": ["contactor sin confirmación"], "activas": ["contactor sin confirmación"]}
+{"t": 121.137, "escenario": "E3", "evento": "reconocer", "alarmas": ["contactor sin confirmación"], "activas": []}
+{"t": 123.512, "escenario": "E3", "evento": "resultado", "t_ordenes_off_ms": 1121, "t_fallo_ms": 1121, "alarmas": ["contactor sin confirmación"], "estado_final": "FALLO", "alarmas_enclavadas": ["contactor sin confirmación"], "v_final": 0.0, "reposo": true, "sin_marcha_sin_solicitud": true, "alarma_esperada": "contactor sin confirmación", "resultado": "no_aprobado"}
+{"t": 123.594, "escenario": "E4", "evento": "llamada", "pisos": [0], "via": "IndexRange"}
+{"t": 124.149, "escenario": "E4", "evento": "en_marcha", "ok": true, "x": 10.0, "v": -0.32}
+{"t": 124.149, "escenario": "E4", "evento": "inyeccion", "conf": null, "cae_fc_cerrada": true}
+{"t": 128.206, "escenario": "E4", "evento": "retirada"}
+{"t": 155.246, "escenario": "E4", "evento": "resultado", "t_ordenes_off_ms": 127, "t_fallo_ms": null, "alarmas": [], "estado_final": "MARCHA", "alarmas_enclavadas": [], "v_final": 0.0, "reposo": true, "sin_marcha_sin_solicitud": true, "alarma_esperada": null, "resultado": "aprobado"}
+{"t": 155.308, "escenario": "E5", "evento": "inyeccion", "conf": null, "offset_pos": 13.790433968188024}
+{"t": 159.311, "escenario": "E5", "evento": "retirada"}
+{"t": 167.414, "escenario": "E5", "evento": "reconocer", "alarmas": ["sobrerrecorrido"], "activas": []}
+{"t": 169.846, "escenario": "E5", "evento": "resultado", "t_ordenes_off_ms": 64, "t_fallo_ms": 125, "alarmas": ["sobrerrecorrido"], "estado_final": "FALLO", "alarmas_enclavadas": ["sobrerrecorrido"], "v_final": 0.0, "reposo": true, "sin_marcha_sin_solicitud": true, "alarma_esperada": "sobrerrecorrido", "resultado": "aprobado"}
+{"t": 169.911, "escenario": "E6", "evento": "llamada", "pisos": [4], "via": "IndexRange"}
+{"t": 170.475, "escenario": "E6", "evento": "en_marcha", "ok": true, "x": 0.082, "v": 0.32}
+{"t": 170.475, "escenario": "E6", "evento": "pedir_stop"}
+{"t": 199.414, "escenario": "E6", "evento": "plc_congelado_detectado", "ultimo_latido": 41892, "eco": 3140, "lote": 3156, "v": 0.0, "x": 10.795}
+{"t": 200.478, "escenario": "E6", "evento": "pedir_start", "v_al_detectar": 0.0, "frenado": true}
+{"t": 220.695, "escenario": "E6", "evento": "latido_reanudado", "congelado_s": 22.29}
+{"t": 223.378, "escenario": "E6", "evento": "resultado", "deteccion_desde_pedido_s": 29.0, "frenado_1s": true, "reanudo": true, "reposo": true, "sin_marcha_sin_solicitud": true, "resultado": "aprobado"}

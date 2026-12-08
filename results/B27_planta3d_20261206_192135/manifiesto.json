@@ -1,0 +1,42 @@
+{
+  "run_id": "B27_planta3d_20261206_192135",
+  "etiqueta_evidencia": "salida de cosimulación integrada (planta 3D MuJoCo)",
+  "argumentos": {
+    "url": "opc.tcp://localhost:4840",
+    "sin_plc": false,
+    "edad": 0.0,
+    "semilla": 7,
+    "carga": 150.0,
+    "camara": "seguimiento",
+    "viajes": "",
+    "tiempo_max": 0.0,
+    "sin_panel": false,
+    "contactos_python": true,
+    "salida": "results"
+  },
+  "dt_io_s": 0.05,
+  "dt_fisica_s": 0.002,
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "mujoco": "4.1.0",
+  "so": "Windows-11-10.0.26300-SP0",
+  "puerta": {
+    "friccion_N": 15.0,
+    "kt": 0.06
+  },
+  "salud_estimada": null,
+  "resumen": {
+    "enlace": "CODESYS por OPC UA",
+    "viajes_pedidos": "",
+    "llegadas": [],
+    "viajes_completos": 0,
+    "error_nivel_mm_max": null,
+    "latencia_contactor_ms": {
+      "n": 7,
+      "min": 62.0,
+      "max": 63.3
+    },
+    "violacion_invariante": false,
+    "alarmas_final": 0
+  },
+  "contactos": "emulados en Python a partir de bSalidasFS (D-19); FluidSIM solo lectura"
+}

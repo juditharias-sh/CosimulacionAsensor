@@ -1,0 +1,53 @@
+{
+  "run_id": "B27_planta3d_20261208_130140",
+  "etiqueta_evidencia": "salida de cosimulación integrada (planta 3D MuJoCo)",
+  "argumentos": {
+    "url": "opc.tcp://localhost:4840",
+    "sin_plc": false,
+    "edad": 3.0,
+    "semilla": 7,
+    "carga": 150.0,
+    "camara": "seguimiento",
+    "viajes": "3,0,5,2",
+    "tiempo_max": 300.0,
+    "sin_panel": false,
+    "contactos_python": true,
+    "salida": "results"
+  },
+  "dt_io_s": 0.05,
+  "dt_fisica_s": 0.002,
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "mujoco": "4.1.0",
+  "so": "Windows-11-10.0.26300-SP0",
+  "puerta": {
+    "friccion_N": 69.0,
+    "kt": 0.057587222077461385
+  },
+  "salud_estimada": {
+    "T01_engranajes": 0.9,
+    "T02_aceite": 0.48,
+    "T03_rodamientos": 0.84,
+    "T04_devanado": 0.88,
+    "T05_contactores": 0.17,
+    "P01_motor_puerta": 0.64,
+    "P02_correa": 0.73,
+    "P03_rodillos": 0.13,
+    "P04_contacto_enclavamiento": 0.87
+  },
+  "resumen": {
+    "enlace": "CODESYS por OPC UA",
+    "viajes_pedidos": "3,0,5,2",
+    "llegadas": [],
+    "viajes_completos": 0,
+    "error_nivel_mm_max": null,
+    "latencia_contactor_ms": {
+      "n": 0,
+      "min": null,
+      "max": null
+    },
+    "violacion_invariante": false,
+    "alarmas_final": 1,
+    "aprobado": false
+  },
+  "contactos": "emulados en Python a partir de bSalidasFS (D-19); FluidSIM solo lectura"
+}

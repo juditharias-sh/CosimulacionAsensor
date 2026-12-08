@@ -1,0 +1,57 @@
+horizonte_anios,A,B,efecto,metrica,media_dif,ic95_inf,ic95_sup,semiancho
+5,predictiva,sin_informacion,información (estimador vs edad) con el mismo inventario,costo_total,4410.6696,4042.4886,4778.8506,368.1810
+5,predictiva,sin_informacion,información (estimador vs edad) con el mismo inventario,parada_dias,-11.4761,-13.4560,-9.4963,1.9798
+5,predictiva,sin_informacion,información (estimador vs edad) con el mismo inventario,fallas,-1.6225,-1.7348,-1.5102,0.1123
+5,predictiva,sin_informacion,información (estimador vs edad) con el mismo inventario,disponibilidad,0.0063,0.0052,0.0074,0.0011
+5,predictiva,predictiva_sin_stock,stock mínimo dentro de la regla predictiva,costo_total,641.9792,509.4594,774.4990,132.5198
+5,predictiva,predictiva_sin_stock,stock mínimo dentro de la regla predictiva,parada_dias,-2.8370,-3.9646,-1.7094,1.1276
+5,predictiva,predictiva_sin_stock,stock mínimo dentro de la regla predictiva,fallas,-0.0675,-0.0921,-0.0429,0.0246
+5,predictiva,predictiva_sin_stock,stock mínimo dentro de la regla predictiva,disponibilidad,0.0016,0.0009,0.0022,0.0006
+5,sin_informacion,edad_sin_stock,stock mínimo dentro de la regla por edad,costo_total,-762.0179,-1014.1314,-509.9045,252.1135
+5,sin_informacion,edad_sin_stock,stock mínimo dentro de la regla por edad,parada_dias,-14.5466,-16.6193,-12.4738,2.0727
+5,sin_informacion,edad_sin_stock,stock mínimo dentro de la regla por edad,fallas,0.0075,-0.0010,0.0160,0.0085
+5,sin_informacion,edad_sin_stock,stock mínimo dentro de la regla por edad,disponibilidad,0.0080,0.0068,0.0091,0.0011
+5,predictiva_sin_stock,edad_sin_stock,información sin stock mínimo,costo_total,3006.6725,2545.3047,3468.0402,461.3678
+5,predictiva_sin_stock,edad_sin_stock,información sin stock mínimo,parada_dias,-23.1857,-26.2144,-20.1571,3.0286
+5,predictiva_sin_stock,edad_sin_stock,información sin stock mínimo,fallas,-1.5475,-1.6573,-1.4377,0.1098
+5,predictiva_sin_stock,edad_sin_stock,información sin stock mínimo,disponibilidad,0.0127,0.0110,0.0144,0.0017
+5,predictiva,preventiva_sintetica,predictiva frente a preventiva sintética,costo_total,3701.1546,3267.6297,4134.6796,433.5249
+5,predictiva,preventiva_sintetica,predictiva frente a preventiva sintética,parada_dias,-27.1350,-29.9787,-24.2913,2.8437
+5,predictiva,preventiva_sintetica,predictiva frente a preventiva sintética,fallas,-1.2050,-1.3081,-1.1019,0.1031
+5,predictiva,preventiva_sintetica,predictiva frente a preventiva sintética,disponibilidad,0.0149,0.0133,0.0164,0.0016
+5,predictiva,preventiva_tablas,predictiva frente a preventiva por tablas,costo_total,2414.7421,1987.4009,2842.0834,427.3413
+5,predictiva,preventiva_tablas,predictiva frente a preventiva por tablas,parada_dias,-45.6803,-48.2228,-43.1379,2.5424
+5,predictiva,preventiva_tablas,predictiva frente a preventiva por tablas,fallas,-2.9975,-3.1129,-2.8821,0.1154
+5,predictiva,preventiva_tablas,predictiva frente a preventiva por tablas,disponibilidad,0.0250,0.0236,0.0264,0.0014
+5,preventiva_tablas,preventiva_sintetica,intervalos de tabla frente a regla sintética del 70 %,costo_total,1286.4125,876.2536,1696.5714,410.1589
+5,preventiva_tablas,preventiva_sintetica,intervalos de tabla frente a regla sintética del 70 %,parada_dias,18.5453,15.4365,21.6541,3.1088
+5,preventiva_tablas,preventiva_sintetica,intervalos de tabla frente a regla sintética del 70 %,fallas,1.7925,1.6839,1.9011,0.1086
+5,preventiva_tablas,preventiva_sintetica,intervalos de tabla frente a regla sintética del 70 %,disponibilidad,-0.0102,-0.0119,-0.0085,0.0017
+10,predictiva,sin_informacion,información (estimador vs edad) con el mismo inventario,costo_total,9549.6018,9036.1528,10063.0507,513.4490
+10,predictiva,sin_informacion,información (estimador vs edad) con el mismo inventario,parada_dias,-22.7764,-25.4156,-20.1371,2.6392
+10,predictiva,sin_informacion,información (estimador vs edad) con el mismo inventario,fallas,-3.2250,-3.3918,-3.0582,0.1668
+10,predictiva,sin_informacion,información (estimador vs edad) con el mismo inventario,disponibilidad,0.0062,0.0055,0.0070,0.0007
+10,predictiva,predictiva_sin_stock,stock mínimo dentro de la regla predictiva,costo_total,537.7811,300.7241,774.8381,237.0570
+10,predictiva,predictiva_sin_stock,stock mínimo dentro de la regla predictiva,parada_dias,-7.9400,-9.9274,-5.9526,1.9874
+10,predictiva,predictiva_sin_stock,stock mínimo dentro de la regla predictiva,fallas,-0.1400,-0.1805,-0.0995,0.0405
+10,predictiva,predictiva_sin_stock,stock mínimo dentro de la regla predictiva,disponibilidad,0.0022,0.0016,0.0027,0.0005
+10,sin_informacion,edad_sin_stock,stock mínimo dentro de la regla por edad,costo_total,-2224.2680,-2578.0894,-1870.4467,353.8214
+10,sin_informacion,edad_sin_stock,stock mínimo dentro de la regla por edad,parada_dias,-30.4376,-33.3556,-27.5196,2.9180
+10,sin_informacion,edad_sin_stock,stock mínimo dentro de la regla por edad,fallas,0.0075,-0.0127,0.0277,0.0202
+10,sin_informacion,edad_sin_stock,stock mínimo dentro de la regla por edad,disponibilidad,0.0083,0.0075,0.0091,0.0008
+10,predictiva_sin_stock,edad_sin_stock,información sin stock mínimo,costo_total,6787.5526,6144.5928,7430.5124,642.9598
+10,predictiva_sin_stock,edad_sin_stock,información sin stock mínimo,parada_dias,-45.2740,-49.5561,-40.9918,4.2822
+10,predictiva_sin_stock,edad_sin_stock,información sin stock mínimo,fallas,-3.0775,-3.2411,-2.9139,0.1636
+10,predictiva_sin_stock,edad_sin_stock,información sin stock mínimo,disponibilidad,0.0124,0.0112,0.0136,0.0012
+10,predictiva,preventiva_sintetica,predictiva frente a preventiva sintética,costo_total,3283.7143,2710.0300,3857.3987,573.6844
+10,predictiva,preventiva_sintetica,predictiva frente a preventiva sintética,parada_dias,-60.2826,-64.3316,-56.2336,4.0490
+10,predictiva,preventiva_sintetica,predictiva frente a preventiva sintética,fallas,-2.5850,-2.7410,-2.4290,0.1560
+10,predictiva,preventiva_sintetica,predictiva frente a preventiva sintética,disponibilidad,0.0165,0.0154,0.0176,0.0011
+10,predictiva,preventiva_tablas,predictiva frente a preventiva por tablas,costo_total,861.9268,291.3283,1432.5254,570.5985
+10,predictiva,preventiva_tablas,predictiva frente a preventiva por tablas,parada_dias,-107.6765,-110.9839,-104.3690,3.3075
+10,predictiva,preventiva_tablas,predictiva frente a preventiva por tablas,fallas,-6.5450,-6.6949,-6.3951,0.1499
+10,predictiva,preventiva_tablas,predictiva frente a preventiva por tablas,disponibilidad,0.0295,0.0286,0.0304,0.0009
+10,preventiva_tablas,preventiva_sintetica,intervalos de tabla frente a regla sintética del 70 %,costo_total,2421.7875,1848.6506,2994.9244,573.1369
+10,preventiva_tablas,preventiva_sintetica,intervalos de tabla frente a regla sintética del 70 %,parada_dias,47.3939,43.0966,51.6911,4.2973
+10,preventiva_tablas,preventiva_sintetica,intervalos de tabla frente a regla sintética del 70 %,fallas,3.9600,3.8252,4.0948,0.1348
+10,preventiva_tablas,preventiva_sintetica,intervalos de tabla frente a regla sintética del 70 %,disponibilidad,-0.0130,-0.0142,-0.0118,0.0012

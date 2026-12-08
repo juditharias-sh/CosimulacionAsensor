@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import json
 import math
 from pathlib import Path
 
@@ -44,7 +45,7 @@ def cargar_energia(ruta_b22: Path | None = None, ruta_caso: Path | None = None) 
     """Energía de red del motor por viaje (media de los casos de B22) y potencia auxiliar (supuesto).
 
     Se usa la energía del motor sola (E_red_motor_kWh) porque los auxiliares se suman aparte durante todo el
-    tiempo; así no se cuentan dos veces durante los viajes.
+    tiempo; así no se cuentan dos veces durante los viajes (corrección B33).
     """
     carpeta = ruta_b22 or _ultima("B22_verificacion_planta_*")
     e_viaje = None
@@ -71,11 +72,25 @@ def energia(cfg: dict, viajes_sesion: float, horas_sesion: float) -> dict:
 
 # ------------------------------------------------------------------ disponibilidad
 class Disponibilidad:
-    """Fracción del tiempo observado en que el ascensor presta servicio (no FALLO / MANTENIMIENTO)."""
+    """Fracción del tiempo observado en que el ascensor presta servicio (no FALLO / MANTENIMIENTO).
+
+    Rev. 2026-12-07 (D07): el tiempo sin observación (enlace caído o muestra caducada) no se imputa a ningún
+    estado; se acumula en t_sin_obs y se informa la cobertura temporal = observado / (observado + sin observar).
+    """
 
     def __init__(self):
         self.t_total = 0.0
         self.t_fuera = 0.0
+        self.t_sin_obs = 0.0
+
+    def sin_observacion(self, dt_s: float):
+        if dt_s > 0:
+            self.t_sin_obs += dt_s
+
+    @property
+    def cobertura(self):
+        tot = self.t_total + self.t_sin_obs
+        return None if tot <= 0 else self.t_total / tot
 
     def actualizar(self, estado, dt_s: float, cadena_ok=True):
         if estado is None or dt_s <= 0:
@@ -87,6 +102,58 @@ class Disponibilidad:
     @property
     def valor(self):
         return None if self.t_total <= 0 else 1.0 - self.t_fuera / self.t_total
+
+
+# ------------------------------------------------------------------ calidad del dato (D07)
+CADUCIDAD_S = 2.0   # una muestra más vieja que esto no se pinta como vigente
+
+
+def calidad_muestra(datos: dict, ahora: float, caducidad_s: float = CADUCIDAD_S) -> str:
+    """'ausente' sin datos; 'caducado' si la última lectura del cliente (marca _t, reloj monótono) es vieja;
+    'valido' en otro caso. No revisa la marca de tiempo del servidor OPC UA (pendiente)."""
+    if not datos:
+        return "ausente"
+    t = datos.get("_t")
+    if t is None or ahora - float(t) > caducidad_s:
+        return "caducado"
+    return "valido"
+
+
+def estado_alarmas(habilitadas, activas) -> str:
+    """'sin_dato' si falta cualquiera de las dos palabras de alarma; nunca se convierte un dato ausente en sano."""
+    if habilitadas is None or activas is None:
+        return "sin_dato"
+    return "sin_alarmas" if not int(habilitadas) and not int(activas) else "alarmas"
+
+
+class ContadorSesion:
+    """Viajes de la sesión a partir de un contador del PLC que puede reiniciarse (D07).
+
+    Si el contador baja, se conserva lo contado hasta ese momento y se sigue sumando desde el nuevo valor;
+    así la energía acumulada de la sesión no disminuye."""
+
+    def __init__(self):
+        self.base = None
+        self.ultimo = None
+        self.acumulado = 0.0
+        self.reinicios = 0
+
+    def actualizar(self, valor) -> float:
+        if valor is None:
+            return self.total
+        v = float(valor)
+        if self.base is None:
+            self.base = self.ultimo = v
+        elif v < self.ultimo:
+            self.acumulado += self.ultimo - self.base
+            self.base = v
+            self.reinicios += 1
+        self.ultimo = v
+        return self.total
+
+    @property
+    def total(self) -> float:
+        return 0.0 if self.base is None else self.acumulado + self.ultimo - self.base
 
 
 def cargar_referencia_b29(ruta: Path | None = None) -> list[dict]:
@@ -172,6 +239,49 @@ def pronostico(filas_vida: list[dict], mecanismos: dict, uso: dict, pol: dict,
                     "fecha_intervencion": hoy + dt.timedelta(days=max(dias_interv, 0.0)),
                     "accion": accion, "nivel": nivel, "precio": pol["precio"].get(f["mecanismo"])})
     return out
+
+
+# ------------------------------------------------------------------ registro de sustituciones (B33)
+RUTA_SUSTITUCIONES = RAIZ / "data" / "registro_sustituciones.json"
+
+
+def cargar_sustituciones(ruta: Path | None = None) -> list[dict]:
+    ruta = ruta or RUTA_SUSTITUCIONES
+    if not ruta.exists():
+        return []
+    try:
+        return json.loads(ruta.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return []
+
+
+def ultima_sustitucion(registro: list[dict]) -> dict:
+    """{mecanismo: exposición total cuando se cambió} con la última sustitución de cada mecanismo."""
+    out = {}
+    for ev in registro:
+        out[ev["mecanismo"]] = float(ev["exposicion_total"])
+    return out
+
+
+SUPUESTO_RESTAURACION = "sustitucion_perfecta"  # la pieza nueva empieza con daño 0; no modela reparación parcial
+
+
+def registrar_sustitucion(mecanismo: str, exposicion_total: float, usuario: str = "", ruta: Path | None = None,
+                          ahora: dt.datetime | None = None) -> dict:
+    """Agrega una sustitución de UN mecanismo al registro local (no escribe en el PLC).
+
+    usuario: texto leído de GVL_HMI.sUsuarioActivo (sesión de la WebVisu); la HMI administrativa no autentica
+    por su cuenta. tipo: siempre sustitución completa bajo el supuesto de restauración perfecta."""
+    ruta = ruta or RUTA_SUSTITUCIONES
+    registro = cargar_sustituciones(ruta)
+    ev = {"fecha": (ahora or dt.datetime.now()).isoformat(timespec="seconds"), "mecanismo": mecanismo,
+          "nombre": NOMBRES.get(mecanismo, mecanismo), "exposicion_total": round(float(exposicion_total), 3),
+          "usuario": usuario, "usuario_fuente": "texto de sesion WebVisu (no autenticado por la HMI)",
+          "tipo": "sustitucion", "supuesto_restauracion": SUPUESTO_RESTAURACION}
+    registro.append(ev)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(json.dumps(registro, indent=2, ensure_ascii=False), encoding="utf-8")
+    return ev
 
 
 def proximas_intervenciones(pron: list[dict], n: int = 5) -> list[dict]:
