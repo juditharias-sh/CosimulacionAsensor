@@ -25,3 +25,4 @@ results/B35_captura_hmi_gestion.png
 results/B31_video/captura_prueba.png
 # Archivos temporales de CODESYS
 *.~u
+results/FS6_video/*.mp4

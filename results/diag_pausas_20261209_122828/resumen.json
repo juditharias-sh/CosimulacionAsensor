@@ -1,0 +1,16 @@
+{
+  "ciclos": 1455,
+  "periodo_ms": {
+    "mediana": 62.4,
+    "max": 64.4
+  },
+  "lectura_ms": {
+    "mediana": 2.7,
+    "max": 7.4
+  },
+  "escritura_ms": {
+    "mediana": 1.3,
+    "max": 14.2
+  },
+  "pausas_mayores_300ms": []
+}
