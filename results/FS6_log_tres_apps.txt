@@ -1,0 +1,22 @@
+    7.97s  inicio: {'enlace': 'CODESYS por OPC UA', 'edad_anios': 1.0, 'friccion_puerta_N': 21.04, 'kt': 0.0597, 'carga_kg': 150.0, 'salud_estimada': {'T01_engranajes': 1.0, 'T02_aceite': 0.83, 'T03_rodamientos': 0.97, 'T04_devanado': 0.97, 'T05_contactores': 0.73, 'P01_motor_puerta': 0.9, 'P02_correa': 0.96, 'P03_rodillos': 0.89, 'P04_contacto_enclavamiento': 0.94}}
+   11.25s  estado: {'estado': 'FALLO', 'z': 0.0, 'alarmas': 4}
+   12.48s  reconocer_arranque: {'alarmas': 4}
+   12.53s  estado: {'estado': 'INICIALIZACION', 'z': 0.0003, 'alarmas': 0}
+   15.45s  estado: {'estado': 'REPOSO', 'z': 0.0009, 'alarmas': 0}
+   15.45s  llamada_secuencia: {'piso': 3, 'via': 'IndexRange'}
+   15.52s  estado: {'estado': 'MARCHA', 'z': 0.0009, 'alarmas': 0}
+   15.70s  confirmacion_contactor: {'contactor': 'K1_subir', 'latencia_ms': 188.0}
+   27.50s  estado: {'estado': 'LLEGADA', 'z': 8.0923, 'alarmas': 0}
+   27.56s  estado: {'estado': 'APERTURA', 'z': 8.0924, 'alarmas': 0}
+   28.91s  reconocer_arranque: {'alarmas': 4}
+   28.91s  estado: {'estado': 'FALLO', 'z': 8.0924, 'alarmas': 4}
+   28.97s  estado: {'estado': 'INICIALIZACION', 'z': 8.0925, 'alarmas': 0}
+   29.77s  estado: {'estado': 'REPOSO', 'z': 8.0926, 'alarmas': 0}
+   54.47s  reconocer_arranque: {'alarmas': 4}
+   54.47s  estado: {'estado': 'FALLO', 'z': 8.0974, 'alarmas': 4}
+   54.53s  estado: {'estado': 'REPOSO', 'z': 8.0974, 'alarmas': 0}
+   90.98s  estado: {'estado': 'FALLO', 'z': 8.1044, 'alarmas': 4}
+  312.00s  resumen: {'enlace': 'CODESYS por OPC UA', 'viajes_pedidos': '3,0,5,2', 'llegadas': [], 'viajes_completos': 0, 'error_nivel_mm_max': None, 'latencia_contactor_ms': {'n': 1, 'min': 188.0, 'max': 188.0}, 'violacion_invariante': False, 'alarmas_final': 4, 'aprobado': False}
+
+Registro guardado en: D:\SOFIA\TESIS\results\B27_planta3d_20261209_120333
+Tcl_AsyncDelete: async handler deleted by the wrong thread
