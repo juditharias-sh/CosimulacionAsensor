@@ -1,0 +1,63 @@
+==== mi‚. 09/12/2026 12:24:27,30 1) enlace OPC UA 
+Conectado en 4.00 s. Midiendo 90 s...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\SOFIA\TESIS\src\adaptadores\diag_pausas_opcua.py", line 80, in <module>
+    asyncio.run(main(ap.parse_args()))
+  File "C:\Program Files\Python311\Lib\asyncio\runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "D:\SOFIA\TESIS\src\adaptadores\diag_pausas_opcua.py", line 36, in main
+    latido_ant = int(o["GVL_Ordenes.udiLatido"])
+                     ~^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'GVL_Ordenes.udiLatido'
+==== mi‚. 09/12/2026 12:24:33,64 2) planta 3D sin PLC 
+    5.06s  inicio: {'enlace': 'PLC emulado en Python (demostración, sin CODESYS/FluidSIM)', 'edad_anios': 1.0, 'friccion_puerta_N': 21.04, 'kt': 0.0597, 'carga_kg': 150.0, 'salud_estimada': {'T01_engranajes': 1.0, 'T02_aceite': 0.83, 'T03_rodamientos': 0.97, 'T04_devanado': 0.97, 'T05_contactores': 0.73, 'P01_motor_puerta': 0.9, 'P02_correa': 0.96, 'P03_rodillos': 0.89, 'P04_contacto_enclavamiento': 0.94}}
+    7.95s  estado: {'estado': 'CIERRE', 'z': 0.0, 'alarmas': 0}
+   11.22s  estado: {'estado': 'REPOSO', 'z': 0.0006, 'alarmas': 0}
+   11.22s  llamada_secuencia: {'piso': 3, 'via': 'IndexRange'}
+   11.28s  estado: {'estado': 'CIERRE', 'z': 0.0006, 'alarmas': 0}
+   11.34s  estado: {'estado': 'PREPARACION_VIAJE', 'z': 0.0007, 'alarmas': 0}
+   11.66s  confirmacion_contactor: {'contactor': 'K1_subir', 'latencia_ms': 0.0}
+   11.66s  estado: {'estado': 'MARCHA', 'z': 0.0006, 'alarmas': 0}
+   24.05s  estado: {'estado': 'LLEGADA', 'z': 8.0984, 'alarmas': 0}
+   24.11s  estado: {'estado': 'APERTURA', 'z': 8.0985, 'alarmas': 0}
+   27.09s  estado: {'estado': 'PUERTA_ABIERTA', 'z': 8.099, 'alarmas': 0}
+   27.09s  llegada: {'piso': 3, 'error_nivel_mm': -1.04}
+   32.12s  estado: {'estado': 'CIERRE', 'z': 8.0999, 'alarmas': 0}
+   35.42s  estado: {'estado': 'REPOSO', 'z': 8.1005, 'alarmas': 0}
+   35.42s  llamada_secuencia: {'piso': 0, 'via': 'IndexRange'}
+   35.48s  estado: {'estado': 'CIERRE', 'z': 8.1006, 'alarmas': 0}
+   35.55s  estado: {'estado': 'PREPARACION_VIAJE', 'z': 8.1006, 'alarmas': 0}
+   35.86s  confirmacion_contactor: {'contactor': 'K2_bajar', 'latencia_ms': 0.0}
+   35.86s  estado: {'estado': 'MARCHA', 'z': 8.1004, 'alarmas': 0}
+   48.78s  estado: {'estado': 'LLEGADA', 'z': -0.0014, 'alarmas': 0}
+   48.84s  estado: {'estado': 'APERTURA', 'z': -0.0014, 'alarmas': 0}
+   52.03s  estado: {'estado': 'PUERTA_ABIERTA', 'z': -0.0008, 'alarmas': 0}
+   52.03s  llegada: {'piso': 0, 'error_nivel_mm': -0.85}
+   57.95s  estado: {'estado': 'CIERRE', 'z': 0.0001, 'alarmas': 0}
+   61.22s  estado: {'estado': 'REPOSO', 'z': 0.0007, 'alarmas': 0}
+   61.22s  llamada_secuencia: {'piso': 5, 'via': 'IndexRange'}
+   61.28s  estado: {'estado': 'CIERRE', 'z': 0.0007, 'alarmas': 0}
+   61.34s  estado: {'estado': 'PREPARACION_VIAJE', 'z': 0.0008, 'alarmas': 0}
+   61.66s  confirmacion_contactor: {'contactor': 'K1_subir', 'latencia_ms': 0.0}
+   61.66s  estado: {'estado': 'MARCHA', 'z': 0.0007, 'alarmas': 0}
+   81.98s  estado: {'estado': 'LLEGADA', 'z': 13.4984, 'alarmas': 0}
+   82.05s  estado: {'estado': 'APERTURA', 'z': 13.4985, 'alarmas': 0}
+   84.70s  estado: {'estado': 'PUERTA_ABIERTA', 'z': 13.499, 'alarmas': 0}
+   84.70s  llegada: {'piso': 5, 'error_nivel_mm': -1.04}
+   90.33s  estado: {'estado': 'CIERRE', 'z': 13.4999, 'alarmas': 0}
+   93.62s  estado: {'estado': 'REPOSO', 'z': 13.5005, 'alarmas': 0}
+   93.62s  fin_secuencia: {}
+   94.34s  resumen: {'enlace': 'PLC emulado en Python (demostración, sin CODESYS/FluidSIM)', 'viajes_pedidos': '3,0,5', 'llegadas': [{'piso': 3, 'error_nivel_mm': -1.04, 't_s': 27.09}, {'piso': 0, 'error_nivel_mm': -0.85, 't_s': 52.03}, {'piso': 5, 'error_nivel_mm': -1.04, 't_s': 84.7}], 'viajes_completos': 3, 'error_nivel_mm_max': 1.04, 'latencia_contactor_ms': {'n': 3, 'min': 0.0, 'max': 0.0}, 'violacion_invariante': False, 'alarmas_final': 0, 'aprobado': True}
+
+Registro guardado en: D:\SOFIA\TESIS\results\B27_planta3d_20261209_122434
+Tcl_AsyncDelete: async handler deleted by the wrong thread
+FIN 

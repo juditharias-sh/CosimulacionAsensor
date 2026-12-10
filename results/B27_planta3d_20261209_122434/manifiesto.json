@@ -1,0 +1,69 @@
+{
+  "run_id": "B27_planta3d_20261209_122434",
+  "etiqueta_evidencia": "salida de cosimulación integrada (planta 3D MuJoCo)",
+  "argumentos": {
+    "url": "opc.tcp://localhost:4840",
+    "sin_plc": true,
+    "edad": 1.0,
+    "semilla": 7,
+    "carga": 150.0,
+    "camara": "seguimiento",
+    "viajes": "3,0,5",
+    "tiempo_max": 90.0,
+    "sin_panel": false,
+    "contactos_python": false,
+    "salida": "results"
+  },
+  "dt_io_s": 0.05,
+  "dt_fisica_s": 0.002,
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "mujoco": "4.1.0",
+  "so": "Windows-10-10.0.22631-SP0",
+  "puerta": {
+    "friccion_N": 21.037134793546606,
+    "kt": 0.059699812650842496
+  },
+  "salud_estimada": {
+    "T01_engranajes": 1.0,
+    "T02_aceite": 0.83,
+    "T03_rodamientos": 0.97,
+    "T04_devanado": 0.97,
+    "T05_contactores": 0.73,
+    "P01_motor_puerta": 0.9,
+    "P02_correa": 0.96,
+    "P03_rodillos": 0.89,
+    "P04_contacto_enclavamiento": 0.94
+  },
+  "resumen": {
+    "enlace": "PLC emulado en Python (demostración, sin CODESYS/FluidSIM)",
+    "viajes_pedidos": "3,0,5",
+    "llegadas": [
+      {
+        "piso": 3,
+        "error_nivel_mm": -1.04,
+        "t_s": 27.09
+      },
+      {
+        "piso": 0,
+        "error_nivel_mm": -0.85,
+        "t_s": 52.03
+      },
+      {
+        "piso": 5,
+        "error_nivel_mm": -1.04,
+        "t_s": 84.7
+      }
+    ],
+    "viajes_completos": 3,
+    "error_nivel_mm_max": 1.04,
+    "latencia_contactor_ms": {
+      "n": 3,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "violacion_invariante": false,
+    "alarmas_final": 0,
+    "aprobado": true
+  },
+  "contactos": "FluidSIM por OPC DA"
+}

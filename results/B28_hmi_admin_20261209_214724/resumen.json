@@ -1,0 +1,11 @@
+{
+  "fuente": "CODESYS por OPC UA (opc.tcp://localhost:4840)",
+  "duracion_s": 2.3,
+  "eventos": 0,
+  "estados_observados": {},
+  "edad_instalacion_anios": 1.0,
+  "solo_lectura": true,
+  "disponibilidad_sesion": null,
+  "energia_sesion_kwh": null,
+  "pronostico": []
+}

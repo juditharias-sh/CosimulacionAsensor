@@ -1,0 +1,14 @@
+hora,t_s,tipo,detalle
+12:00:48,2.61,estado,FALLO
+12:00:48,2.61,alarma,Dato de planta caducado
+12:00:49,3.48,estado,INICIALIZACION
+12:00:49,3.48,alarmas,reconocidas (0x0000)
+12:00:52,6.81,estado,MARCHA
+12:01:04,18.78,estado,APERTURA
+12:01:07,21.2,estado,PUERTA_ABIERTA
+12:01:11,25.36,estado,CIERRE
+12:01:14,28.2,estado,MARCHA
+12:01:25,39.94,estado,APERTURA
+12:01:28,42.56,estado,PUERTA_ABIERTA
+12:01:30,44.31,estado,FALLO
+12:01:30,44.31,alarma,Dato de planta caducado

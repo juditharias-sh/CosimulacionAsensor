@@ -1,0 +1,84 @@
+==== mi‚. 09/12/2026 11:48:25,00 
+C:\Windows\py.exe
+C:\Program Files\Python311\python.exe
+C:\Users\salas\AppData\Local\Microsoft\WindowsApps\python.exe
+Python 3.11.9
+Requirement already satisfied: pip in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (26.3)
+Requirement already satisfied: numpy in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (2.4.6)
+Requirement already satisfied: scipy in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (1.15.2)
+Requirement already satisfied: pandas in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (3.1.2)
+Requirement already satisfied: matplotlib in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (3.10.1)
+Requirement already satisfied: pyyaml in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (6.0.4)
+Requirement already satisfied: pytest in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (9.2.0)
+Requirement already satisfied: asyncua in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (2.2.0)
+Requirement already satisfied: openpyxl in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (3.1.5)
+Requirement already satisfied: mujoco in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (4.1.0)
+Requirement already satisfied: imageio in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (2.38.2)
+Requirement already satisfied: imageio-ffmpeg in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (0.8.2)
+Requirement already satisfied: pillow in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (10.1.0)
+Collecting scikit-learn
+  Downloading scikit_learn-1.9.1-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+Requirement already satisfied: python-dateutil>=2.9.0 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from pandas) (2.9.0.post0)
+Requirement already satisfied: tzdata in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from pandas) (2026.6)
+Requirement already satisfied: contourpy>=1.0.1 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from matplotlib) (1.3.1)
+Requirement already satisfied: cycler>=0.10 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from matplotlib) (0.12.1)
+Requirement already satisfied: fonttools>=4.22.0 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from matplotlib) (4.56.0)
+Requirement already satisfied: kiwisolver>=1.3.1 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from matplotlib) (1.4.8)
+Requirement already satisfied: packaging>=20.0 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from matplotlib) (26.4)
+Requirement already satisfied: pyparsing>=2.3.1 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from matplotlib) (3.2.3)
+Requirement already satisfied: colorama>=0.4 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from pytest) (0.4.6)
+Requirement already satisfied: iniconfig>=2 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from pytest) (2.3.1)
+Requirement already satisfied: pluggy<2,>=1.6 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from pytest) (1.7.0)
+Requirement already satisfied: pygments>=2.15 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from pytest) (2.21.0)
+Requirement already satisfied: aiosqlite in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from asyncua) (0.22.1)
+Requirement already satisfied: anyio in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from asyncua) (4.16.0)
+Requirement already satisfied: cryptography>=45.0.0 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from asyncua) (51.0.1)
+Requirement already satisfied: pytz in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from asyncua) (2026.6)
+Requirement already satisfied: sortedcontainers in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from asyncua) (2.4.0)
+Requirement already satisfied: wait-for2 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from asyncua) (0.4.1)
+Requirement already satisfied: et-xmlfile in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from openpyxl) (2.0.0)
+Requirement already satisfied: glfw in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from mujoco) (2.11.1)
+Requirement already satisfied: mujoco-core==4.1.0 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from mujoco) (4.1.0)
+Requirement already satisfied: mujoco-studio==4.1.0 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from mujoco) (4.1.0)
+Requirement already satisfied: pyopengl in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from mujoco) (3.1.10)
+Requirement already satisfied: mujoco-studio-wasm==4.1.0 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from mujoco-studio==4.1.0->mujoco) (4.1.0)
+Requirement already satisfied: websockets>=13 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from mujoco-studio==4.1.0->mujoco) (17.4)
+Collecting joblib>=1.4.0 (from scikit-learn)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn)
+  Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Requirement already satisfied: cffi>=2.0.0 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from cryptography>=45.0.0->asyncua) (2.1.1)
+Requirement already satisfied: pycparser in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from cffi>=2.0.0->cryptography>=45.0.0->asyncua) (2.22)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Requirement already satisfied: six>=1.5 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from python-dateutil>=2.9.0->pandas) (1.16.0)
+Requirement already satisfied: idna>=2.8 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from anyio->asyncua) (3.4)
+Requirement already satisfied: typing_extensions>=4.16.0 in C:\Users\salas\AppData\Roaming\Python\Python311\site-packages (from anyio->asyncua) (4.16.0)
+Downloading scikit_learn-1.9.1-cp311-cp311-win_amd64.whl (8.3 MB)
+   ---------------------------------------- 8.3/8.3 MB 1.2 MB/s  0:00:07
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Installing collected packages: threadpoolctl, narwhals, cloudpickle, joblib, scikit-learn
+
+Successfully installed cloudpickle-3.1.3 joblib-1.6.0 narwhals-2.31.0 scikit-learn-1.9.1 threadpoolctl-3.8.0
+==== Verificacion 
+Python 3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+numpy 2.4.6
+scipy 1.15.2
+pandas 3.1.2
+matplotlib 3.10.1
+yaml 6.0.4
+openpyxl 3.1.5
+mujoco 4.1.0
+imageio 2.38.2
+PIL 10.1.0
+sklearn 1.9.1
+asyncua OK
+==== Pruebas del modelo 
+......................................................................   [100%]
+70 passed in 43.14s
+FIN 

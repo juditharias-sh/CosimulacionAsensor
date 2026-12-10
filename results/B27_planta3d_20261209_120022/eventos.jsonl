@@ -1,0 +1,22 @@
+{"t": 21.953, "evento": "inicio", "enlace": "CODESYS por OPC UA", "edad_anios": 1.0, "friccion_puerta_N": 21.04, "kt": 0.0597, "carga_kg": 150.0, "salud_estimada": {"T01_engranajes": 1.0, "T02_aceite": 0.83, "T03_rodamientos": 0.97, "T04_devanado": 0.97, "T05_contactores": 0.73, "P01_motor_puerta": 0.9, "P02_correa": 0.96, "P03_rodillos": 0.89, "P04_contacto_enclavamiento": 0.94}}
+{"t": 25.219, "evento": "estado", "estado": "FALLO", "z": 0.0, "alarmas": 4}
+{"t": 27.203, "evento": "reconocer_arranque", "alarmas": 4}
+{"t": 27.266, "evento": "estado", "estado": "INICIALIZACION", "z": 0.0003, "alarmas": 0}
+{"t": 30.344, "evento": "estado", "estado": "REPOSO", "z": 0.0009, "alarmas": 0}
+{"t": 30.344, "evento": "llamada_secuencia", "piso": 3, "via": "IndexRange"}
+{"t": 30.406, "evento": "estado", "estado": "MARCHA", "z": 0.0009, "alarmas": 0}
+{"t": 30.656, "evento": "confirmacion_contactor", "contactor": "K1_subir", "latencia_ms": 187.0}
+{"t": 42.375, "evento": "estado", "estado": "LLEGADA", "z": 8.0923, "alarmas": 0}
+{"t": 42.438, "evento": "estado", "estado": "APERTURA", "z": 8.0924, "alarmas": 0}
+{"t": 44.953, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 8.0929, "alarmas": 0}
+{"t": 44.953, "evento": "llegada", "piso": 3, "error_nivel_mm": -7.13}
+{"t": 48.969, "evento": "estado", "estado": "CIERRE", "z": 8.0937, "alarmas": 0}
+{"t": 52.016, "evento": "estado", "estado": "REPOSO", "z": 8.0943, "alarmas": 0}
+{"t": 52.016, "evento": "llamada_secuencia", "piso": 0, "via": "IndexRange"}
+{"t": 52.078, "evento": "estado", "estado": "MARCHA", "z": 8.0943, "alarmas": 0}
+{"t": 52.266, "evento": "confirmacion_contactor", "contactor": "K2_bajar", "latencia_ms": 188.0}
+{"t": 63.625, "evento": "estado", "estado": "LLEGADA", "z": 0.0076, "alarmas": 0}
+{"t": 63.672, "evento": "estado", "estado": "APERTURA", "z": 0.0076, "alarmas": 0}
+{"t": 66.375, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 0.0081, "alarmas": 0}
+{"t": 66.375, "evento": "llegada", "piso": 0, "error_nivel_mm": 8.13}
+{"t": 68.0, "evento": "estado", "estado": "FALLO", "z": 0.0084, "alarmas": 4}

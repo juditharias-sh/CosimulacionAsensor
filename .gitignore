@@ -13,9 +13,6 @@ __pycache__/
 *.part
 # Video B31 sin editar (muestra una ventana ajena a la prueba); solo se versiona el editado
 results/B31_video/B31_cosimulacion_*[0-9].mp4
-# Datos de red del PC
-results/ipconfig.txt
-results/direccion_hmi_celular.txt
 # Documento final y borradores: se publican solo por instrucción de la autora (D-25)
 docs/documento_final/*
 !docs/documento_final/Documento_Final_07-12.docx

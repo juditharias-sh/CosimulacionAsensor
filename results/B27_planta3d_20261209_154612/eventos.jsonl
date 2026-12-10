@@ -1,0 +1,13 @@
+{"t": 16.641, "evento": "inicio", "enlace": "CODESYS por OPC UA", "edad_anios": 1.0, "friccion_puerta_N": 21.04, "kt": 0.0597, "carga_kg": 150.0, "salud_estimada": {"T01_engranajes": 1.0, "T02_aceite": 0.83, "T03_rodamientos": 0.97, "T04_devanado": 0.97, "T05_contactores": 0.73, "P01_motor_puerta": 0.9, "P02_correa": 0.96, "P03_rodillos": 0.89, "P04_contacto_enclavamiento": 0.94}}
+{"t": 17.719, "evento": "estado", "estado": "FALLO", "z": 0.0, "alarmas": 4}
+{"t": 18.844, "evento": "reconocer_arranque", "alarmas": 4}
+{"t": 18.875, "evento": "estado", "estado": "INICIALIZACION", "z": 0.0003, "alarmas": 0}
+{"t": 21.953, "evento": "estado", "estado": "REPOSO", "z": 0.0009, "alarmas": 0}
+{"t": 21.953, "evento": "llamada_secuencia", "piso": 3, "via": "IndexRange"}
+{"t": 22.016, "evento": "estado", "estado": "MARCHA", "z": 0.0009, "alarmas": 0}
+{"t": 22.141, "evento": "confirmacion_contactor", "contactor": "K1_subir", "latencia_ms": 125.0}
+{"t": 36.063, "evento": "estado", "estado": "LLEGADA", "z": 8.0923, "alarmas": 0}
+{"t": 36.188, "evento": "estado", "estado": "APERTURA", "z": 8.0924, "alarmas": 0}
+{"t": 38.563, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 8.0929, "alarmas": 0}
+{"t": 38.563, "evento": "llegada", "piso": 3, "error_nivel_mm": -7.12}
+{"t": 42.578, "evento": "estado", "estado": "CIERRE", "z": 8.0937, "alarmas": 0}

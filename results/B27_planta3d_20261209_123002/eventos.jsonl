@@ -1,0 +1,38 @@
+{"t": 3.625, "evento": "inicio", "enlace": "PLC emulado en Python (demostración, sin CODESYS/FluidSIM)", "edad_anios": 1.0, "friccion_puerta_N": 21.04, "kt": 0.0597, "carga_kg": 150.0, "salud_estimada": {"T01_engranajes": 1.0, "T02_aceite": 0.83, "T03_rodamientos": 0.97, "T04_devanado": 0.97, "T05_contactores": 0.73, "P01_motor_puerta": 0.9, "P02_correa": 0.96, "P03_rodillos": 0.89, "P04_contacto_enclavamiento": 0.94}}
+{"t": 5.843, "evento": "estado", "estado": "CIERRE", "z": 0.0, "alarmas": 0}
+{"t": 9.125, "evento": "estado", "estado": "REPOSO", "z": 0.0006, "alarmas": 0}
+{"t": 9.125, "evento": "llamada_secuencia", "piso": 3, "via": "IndexRange"}
+{"t": 9.187, "evento": "estado", "estado": "CIERRE", "z": 0.0006, "alarmas": 0}
+{"t": 9.25, "evento": "estado", "estado": "PREPARACION_VIAJE", "z": 0.0007, "alarmas": 0}
+{"t": 9.562, "evento": "confirmacion_contactor", "contactor": "K1_subir", "latencia_ms": 0.0}
+{"t": 9.562, "evento": "estado", "estado": "MARCHA", "z": 0.0006, "alarmas": 0}
+{"t": 22.062, "evento": "estado", "estado": "LLEGADA", "z": 8.0984, "alarmas": 0}
+{"t": 22.125, "evento": "estado", "estado": "APERTURA", "z": 8.0985, "alarmas": 0}
+{"t": 24.875, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 8.099, "alarmas": 0}
+{"t": 24.875, "evento": "llegada", "piso": 3, "error_nivel_mm": -1.04}
+{"t": 29.922, "evento": "estado", "estado": "CIERRE", "z": 8.0999, "alarmas": 0}
+{"t": 34.062, "evento": "estado", "estado": "REPOSO", "z": 8.1005, "alarmas": 0}
+{"t": 34.062, "evento": "llamada_secuencia", "piso": 0, "via": "IndexRange"}
+{"t": 34.125, "evento": "estado", "estado": "CIERRE", "z": 8.1006, "alarmas": 0}
+{"t": 34.187, "evento": "estado", "estado": "PREPARACION_VIAJE", "z": 8.1006, "alarmas": 0}
+{"t": 34.5, "evento": "confirmacion_contactor", "contactor": "K2_bajar", "latencia_ms": 0.0}
+{"t": 34.5, "evento": "estado", "estado": "MARCHA", "z": 8.1004, "alarmas": 0}
+{"t": 46.968, "evento": "estado", "estado": "LLEGADA", "z": -0.0014, "alarmas": 0}
+{"t": 47.031, "evento": "estado", "estado": "APERTURA", "z": -0.0014, "alarmas": 0}
+{"t": 49.718, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": -0.0008, "alarmas": 0}
+{"t": 49.718, "evento": "llegada", "piso": 0, "error_nivel_mm": -0.85}
+{"t": 55.672, "evento": "estado", "estado": "CIERRE", "z": 0.0001, "alarmas": 0}
+{"t": 58.968, "evento": "estado", "estado": "REPOSO", "z": 0.0007, "alarmas": 0}
+{"t": 58.968, "evento": "llamada_secuencia", "piso": 5, "via": "IndexRange"}
+{"t": 59.015, "evento": "estado", "estado": "CIERRE", "z": 0.0007, "alarmas": 0}
+{"t": 59.078, "evento": "estado", "estado": "PREPARACION_VIAJE", "z": 0.0008, "alarmas": 0}
+{"t": 59.375, "evento": "confirmacion_contactor", "contactor": "K1_subir", "latencia_ms": 0.0}
+{"t": 59.375, "evento": "estado", "estado": "MARCHA", "z": 0.0007, "alarmas": 0}
+{"t": 79.687, "evento": "estado", "estado": "LLEGADA", "z": 13.4984, "alarmas": 0}
+{"t": 79.75, "evento": "estado", "estado": "APERTURA", "z": 13.4985, "alarmas": 0}
+{"t": 82.39, "evento": "estado", "estado": "PUERTA_ABIERTA", "z": 13.499, "alarmas": 0}
+{"t": 82.39, "evento": "llegada", "piso": 5, "error_nivel_mm": -1.04}
+{"t": 87.422, "evento": "estado", "estado": "CIERRE", "z": 13.4999, "alarmas": 0}
+{"t": 90.765, "evento": "estado", "estado": "REPOSO", "z": 13.5005, "alarmas": 0}
+{"t": 90.781, "evento": "fin_secuencia"}
+{"t": 90.812, "evento": "resumen", "enlace": "PLC emulado en Python (demostración, sin CODESYS/FluidSIM)", "viajes_pedidos": "3,0,5", "llegadas": [{"piso": 3, "error_nivel_mm": -1.04, "t_s": 24.88}, {"piso": 0, "error_nivel_mm": -0.85, "t_s": 49.72}, {"piso": 5, "error_nivel_mm": -1.04, "t_s": 82.39}], "viajes_completos": 3, "error_nivel_mm_max": 1.04, "latencia_contactor_ms": {"n": 3, "min": 0.0, "max": 0.0}, "violacion_invariante": false, "alarmas_final": 0, "aprobado": true}

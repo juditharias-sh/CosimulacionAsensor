@@ -1,0 +1,72 @@
+hora,t_s,tipo,detalle
+15:56:09,5.5,estado,FALLO
+15:56:09,5.5,alarma,Dato de planta caducado
+15:56:26,22.38,estado,INICIALIZACION
+15:56:26,22.38,alarmas,reconocidas (0x0000)
+15:56:29,25.69,estado,MARCHA
+15:56:34,30.73,estado,FALLO
+15:56:34,30.73,alarma,Dato de planta caducado
+15:56:34,30.97,estado,REPOSO
+15:56:34,30.97,alarmas,reconocidas (0x0000)
+15:56:37,33.2,estado,FALLO
+15:56:37,33.2,alarma,Dato de planta caducado
+15:56:37,33.91,estado,REPOSO
+15:56:37,33.91,alarmas,reconocidas (0x0000)
+15:56:53,49.14,estado,MARCHA
+15:57:07,63.66,estado,LLEGADA
+15:57:07,63.88,estado,APERTURA
+15:57:10,66.52,estado,PUERTA_ABIERTA
+15:57:14,70.64,estado,CIERRE
+15:57:17,73.73,estado,MARCHA
+15:57:26,82.27,estado,LLEGADA
+15:57:26,82.72,estado,APERTURA
+15:57:29,85.23,estado,PUERTA_ABIERTA
+15:57:33,89.45,estado,CIERRE
+15:57:36,92.88,estado,MARCHA
+15:57:45,101.7,estado,APERTURA
+15:57:48,104.78,estado,PUERTA_ABIERTA
+15:57:52,108.72,estado,CIERRE
+15:57:56,112.22,estado,MARCHA
+15:58:12,128.19,estado,LLEGADA
+15:58:12,128.41,estado,APERTURA
+15:58:15,131.28,estado,PUERTA_ABIERTA
+15:58:19,135.47,estado,CIERRE
+15:58:22,138.56,estado,MARCHA
+15:58:35,151.67,estado,APERTURA
+15:58:37,153.84,estado,PUERTA_ABIERTA
+15:58:41,157.16,estado,FALLO
+15:58:41,157.16,alarma,Dato de planta caducado
+15:59:12,188.44,estado,MANTENIMIENTO
+15:59:12,188.44,mantenimiento,entrada a modo mantenimiento
+15:59:34,210.56,alarmas,reconocidas (0x0000)
+15:59:35,211.86,estado,INICIALIZACION
+15:59:35,211.86,mantenimiento,fin de modo mantenimiento
+15:59:38,214.73,estado,PREPARACION_VIAJE
+15:59:38,214.95,estado,MARCHA
+15:59:47,223.27,estado,LLEGADA
+15:59:47,223.72,estado,APERTURA
+15:59:50,226.12,estado,CIERRE
+15:59:53,229.62,estado,MARCHA
+16:00:11,247.77,estado,LLEGADA
+16:00:12,248.2,estado,APERTURA
+16:00:14,250.86,estado,PUERTA_ABIERTA
+16:00:19,255.02,estado,CIERRE
+16:00:21,257.83,estado,MARCHA
+16:00:30,266.78,estado,LLEGADA
+16:00:30,267.0,estado,APERTURA
+16:00:34,270.11,estado,PUERTA_ABIERTA
+16:00:38,274.06,estado,CIERRE
+16:00:41,277.34,estado,MARCHA
+16:00:47,283.28,estado,APERTURA
+16:00:50,286.12,estado,PUERTA_ABIERTA
+16:00:54,290.06,estado,CIERRE
+16:00:57,293.36,estado,MARCHA
+16:01:03,299.05,estado,APERTURA
+16:01:05,301.91,estado,PUERTA_ABIERTA
+16:01:09,305.84,estado,CIERRE
+16:01:13,309.34,estado,MARCHA
+16:01:18,314.16,estado,LLEGADA
+16:01:18,314.61,estado,APERTURA
+16:01:20,316.8,estado,PUERTA_ABIERTA
+16:01:26,322.89,estado,FALLO
+16:01:26,322.89,alarma,Dato de planta caducado
