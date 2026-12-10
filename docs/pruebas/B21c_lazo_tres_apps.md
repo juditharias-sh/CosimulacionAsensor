@@ -12,7 +12,7 @@ Python escribe `GVL_IO.xCmdPython` por **OPC UA** → el PLC copia el valor en `
 | Runtime | CODESYS Control Win V3 3.5.9.10 (SOLECITO) |
 | Servidor OPC UA | integrado en el runtime, `opc.tcp://localhost:4840` |
 | Servidor OPC DA | `CoDeSys.OPC.DA` (OPC Server de SP9), conexión `PLC_GW3` |
-| FluidSIM | 4.2 (Pneumatics, EN), *OPC mode*, *Enable event buffer* **desactivado** |
+| FluidSIM | *OPC mode*, *Enable event buffer* **desactivado** |
 | Circuito | `fluidsim/B21_lazo_opc_codesys.ct` |
 | Proyecto PLC | `codesys/B21_conectividad.project` (`bEntradasFS : INT`) |
 | Cliente | Python 3.14.7 + asyncua 2.1.0, `src/adaptadores/prueba_conectividad_opcua.py` vía `ejecutar_prueba_tres_apps.bat` |

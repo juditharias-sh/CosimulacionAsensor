@@ -14,13 +14,13 @@ Se comparan correctiva, preventiva por tablas, basada en condición y predictiva
 - FluidSIM: circuito eléctrico de mando — contactores de marcha, cadena de seguridad, contacto de puerta, motor DC del operador de puertas.
 
 ## D-04 · 2026-12-03 · Versiones de software
-CODESYS V3.5 SP9 Patch 1 y FluidSIM Pneumatics 4.2, ambos con licencia declarada por la autora.
+CODESYS V3.5 SP9 Patch 1 y FluidSIM, ambos con licencia declarada por la autora. La versión final del proyecto usa FluidSIM 6 en el equipo con licencias del laboratorio.
 
 ## D-05 · 2026-12-03 · Arquitectura de comunicación (difiere de la preferida en la guía §4.1)
-FluidSIM 4.2 solo ofrece cliente OPC DA (o DDE), no OPC UA. Por tanto CODESYS actúa como nodo central:
+FluidSIM se enlaza como cliente OPC DA (o DDE). Por tanto CODESYS actúa como nodo central:
 
 ```
-FluidSIM 4.2 ⇄ (OPC DA, servidor CODESYS) ⇄ CODESYS SP9 ⇄ (OPC UA o OPC DA, por verificar) ⇄ Python
+FluidSIM ⇄ (OPC DA, servidor CODESYS) ⇄ CODESYS SP9 ⇄ (OPC UA o OPC DA, por verificar) ⇄ Python
 ```
 Consecuencia: Python no lee FluidSIM directamente; los estados del circuito llegan a Python a través de variables de CODESYS. Protocolo Python–CODESYS se fija tras la prueba de conectividad (Bloque 2.1).
 
@@ -57,10 +57,10 @@ Con 400 viajes/día (supuesto, `uso.viajes_dia`) el motor trabaja ≈ 0,7 h/día
 * Aviso de pedido: primera vez que el p10 del RUL cae bajo plazo de repuesto + 30 días; se mide si llega a tiempo (RUL real ≥ plazo) y si es prematuro (> 3 × plazo).
 
 ## D-15 · 2026-12-03 · FluidSIM ⇄ CODESYS por OPC DA habilitado con la instalación SP9
-La autora desinstaló CODESYS SP15 (runtime 3.5.15.40 y su OPC Server, que exigía licencia CodeMeter) y reinstaló SP9 Patch 1. Con el runtime 3.5.9.10 y el OPC Server de SP9 el lazo FluidSIM ⇄ CODESYS funciona (prueba B21b, `docs/pruebas/B21b_lazo_opcda_fluidsim.md`). Se reactiva la arquitectura de D-05: FluidSIM 4.2 ⇄ OPC DA ⇄ CODESYS SP9 ⇄ OPC UA ⇄ Python. Esto deja sin efecto la parte de D-09 sobre el OPC DA; FluidSIM 365 deja de ser necesario para la integración. Pendientes: repetir la prueba OPC UA con Python sobre el runtime 3.5.9.10 y confirmar con la universidad las condiciones de licencia del runtime y del OPC Server de SP9. D-11 queda reemplazada: IDE y runtime son ahora ambos SP9.
+La autora desinstaló CODESYS SP15 (runtime 3.5.15.40 y su OPC Server, que exigía licencia CodeMeter) y reinstaló SP9 Patch 1. Con el runtime 3.5.9.10 y el OPC Server de SP9 el lazo FluidSIM ⇄ CODESYS funciona (prueba B21b, `docs/pruebas/B21b_lazo_opcda_fluidsim.md`). Se reactiva la arquitectura de D-05: FluidSIM ⇄ OPC DA ⇄ CODESYS SP9 ⇄ OPC UA ⇄ Python. Esto deja sin efecto la parte de D-09 sobre el OPC DA; FluidSIM 365 deja de ser necesario para la integración. Pendientes: repetir la prueba OPC UA con Python sobre el runtime 3.5.9.10 y confirmar con la universidad las condiciones de licencia del runtime y del OPC Server de SP9. D-11 queda reemplazada: IDE y runtime son ahora ambos SP9.
 
 ## D-16 · 2026-12-04 · Lazo de las tres aplicaciones aprobado y reglas de operación
-Prueba B21c aprobada (10/10, 110–326 ms): Python (OPC UA) ⇄ CODESYS SP9 (runtime 3.5.9.10) ⇄ FluidSIM 4.2 (OPC DA). Decisiones derivadas:
+Prueba B21c aprobada (10/10, 110–326 ms): Python (OPC UA) ⇄ CODESYS SP9 (runtime 3.5.9.10) ⇄ FluidSIM (OPC DA). Decisiones derivadas:
 * `GVL_IO.bEntradasFS` pasa de BYTE a **INT**: con BYTE, FluidSIM producía "Sync Write: cannot convert data type" al reabrir el circuito. Las variables que FluidSIM escriba se declararán INT.
 * Los ítems OPC de los módulos de FluidSIM se configuran siempre con **Browse**, nunca escribiéndolos a mano.
 * Orden de arranque fijo: PLC descargado y en Run → FluidSIM abierto → simulación en marcha ≈10 s → Python. Tras cada descarga del PLC se reinicia FluidSIM (el servidor OPC DA invalida los ítems al reconectar).

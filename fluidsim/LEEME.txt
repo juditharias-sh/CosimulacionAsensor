@@ -1,1 +1,5 @@
-Circuitos de FluidSIM de la prueba de conectividad OPC DA (CODESYS SP9 <-> FluidSIM 4.2).
+Circuitos de FluidSIM enlazados con CODESYS SP9 por OPC DA. La version final usa FluidSIM 6 con el primero de la lista.
+- B25_circuito_traccion.ct: circuito de mando de la version final, con los modulos FluidSIM In (bobinas K1 y K2) y FluidSIM Out (contactos auxiliares y cadena de seguridad hacia GVL_FS.iEntradasFS). Se usa con src\visualizacion\prueba_tres_apps_FluidSIM6.bat.
+- B25_circuito_traccion.prj: proyecto de FluidSIM 6 que agrupa el circuito.
+- B25_circuito_traccion_lectura.ct: variante de solo lectura usada mientras los contactos se emularon en Python (D-19).
+- B21_lazo_opc_codesys.ct: circuito de la prueba de conectividad OPC DA (B21b y B21c).

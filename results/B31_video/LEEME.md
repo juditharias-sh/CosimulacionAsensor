@@ -12,7 +12,7 @@
 **Aplicaciones en pantalla:**
 * PLC CODESYS Control Win 3.5.9.10 con `B25_integracion` (aplicación de inicio).
 * CODESYS IDE en línea (VIS_Operacion, VIS_Fallas, VIS_Admin).
-* FluidSIM 4.2 con `B25_circuito_traccion_lectura.ct`.
+* FluidSIM con `B25_circuito_traccion_lectura.ct`.
 * Planta 3D MuJoCo con su panel de pasillo.
 * HMI administrativa en Python.
 

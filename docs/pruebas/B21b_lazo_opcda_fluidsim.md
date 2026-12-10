@@ -6,7 +6,7 @@
 * CODESYS V3.5 SP9 Patch 1 reinstalado por la autora (se desinstaló la instalación SP15 / runtime 3.5.15.40).
 * Runtime CODESYS Control Win V3 **3.5.9.10**, dispositivo SOLECITO (0001), gateway localhost:1217.
 * Servidor OPC DA: `CoDeSys.OPC.DA` (WinCoDeSysOPC.exe de SP9). Configuración `C:\ProgramData\CoDeSysOPC\OPCServer.ini`: conexión `PLC_GW3`, TCP/IP a 127.0.0.1:11740.
-* FluidSIM-P 4.2 (reinstalado por la autora), *Options → EasyPort/OPC/DDE → OPC mode*.
+* FluidSIM (reinstalado por la autora), *Options → EasyPort/OPC/DDE → OPC mode*.
 * Proyecto `B21_conectividad.project`: dispositivo actualizado de 3.5.15.40 a 3.5.9.10 para coincidir con el runtime; `GVL_IO` publicada por *Symbol configuration*.
 
 ## Montaje

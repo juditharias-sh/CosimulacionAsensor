@@ -63,9 +63,10 @@ En Windows: `src/visualizacion/instalar_y_probar_B26.bat`, `ver_simulacion_3d.ba
 | HMI administrativa (PC, solo lectura) | `src/hmi_admin/hmi_admin.bat` · demostración sin PLC: `hmi_admin_demo.bat` |
 | HMI del celular (WebVisu) | `http://<IP del PC>:8080/webvisu.htm` — IP con `src/visualizacion/mostrar_direccion_hmi.bat`. Pantallas: Operación (pisos, pasillo ▲▼, puertas, sentido), Administración, Fallas / Pilotos (D-23) |
 | Prueba de botonera, pilotos y fallas | `docs/pruebas/B30_botonera_pilotos_fallas.md` (11/11) |
-| FluidSIM (visualización de bobinas) | `fluidsim/B25_circuito_traccion_lectura.ct` en OPC mode (D-19) |
+| FluidSIM 6 (circuito de mando con retorno al PLC) | `fluidsim/B25_circuito_traccion.ct` en marcha, con los módulos OPC In y Out |
+| Prueba de las tres aplicaciones con FluidSIM 6 | `src/visualizacion/prueba_tres_apps_FluidSIM6.bat` → `results/FS6_log_tres_apps.txt`; videos en `results/FS6_video/` |
 
-Orden de arranque: Start PLC → FluidSIM con el circuito y Play → lanzador. El runtime demo se detiene a las ≈ 2 h (Stop/Start PLC). Decisiones D-18 a D-21 y D-23.
+Orden de arranque: Start PLC → FluidSIM 6 con el circuito en marcha → lanzador. El runtime demo se detiene a las ≈ 2 h (Stop/Start PLC). Decisiones D-18 a D-21 y D-23.
 
 ### B31 — Video y capturas de la cosimulación completa
 | Qué | Dónde |

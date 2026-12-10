@@ -1,6 +1,6 @@
 # Pruebas con el PLC en el equipo de la autora, 8 de diciembre de 2026
 
-Entorno: CODESYS V3.5 SP9 Patch 1 con CODESYS Control Win V3, proyecto `codesys/B25_integracion.project` en ejecución y sin cambios respecto al programa descargado; FluidSIM 4.2 con `fluidsim/B25_circuito_traccion_lectura.ct` en modo simulación; Python 3.14. Ejecutadas por el asistente con control del equipo, a pedido de la autora.
+Entorno: CODESYS V3.5 SP9 Patch 1 con CODESYS Control Win V3, proyecto `codesys/B25_integracion.project` en ejecución y sin cambios respecto al programa descargado; FluidSIM con `fluidsim/B25_circuito_traccion_lectura.ct` en modo simulación; Python 3.14. Ejecutadas por el asistente con control del equipo, a pedido de la autora.
 
 ## 1. Tres aplicaciones conectadas (B28)
 
